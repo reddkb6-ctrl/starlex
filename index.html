@@ -3,77 +3,81 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>STARLEX — Daily Transmission</title>
-  <!-- Google Fonts: Space Grotesk (Logo/Headings) & Libre Franklin (Tiles/Keys) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <title>Starlex — The Word Guessing Game</title>
+  <!-- Data-URI SVG Favicon featuring the minimalist orbital Starlex logo -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23e2e5e9'/%3E%3Cstop offset='100%25' stop-color='%236c727c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230e0f12'/%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='50' cy='50' r='19'/%3E%3Ccircle cx='50' cy='50' r='6.5'/%3E%3Cg%3E%3Cpath d='M50 31 L50 18 A32 32 0 0 1 77.5 38'/%3E%3Ccircle cx='81' cy='43' r='6'/%3E%3C/g%3E%3Cg transform='rotate(120 50 50)'%3E%3Cpath d='M50 31 L50 18 A32 32 0 0 1 77.5 38'/%3E%3Ccircle cx='81' cy='43' r='6'/%3E%3C/g%3E%3Cg transform='rotate(240 50 50)'%3E%3Cpath d='M50 31 L50 18 A32 32 0 0 1 77.5 38'/%3E%3Ccircle cx='81' cy='43' r='6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" />
   <style>
     /* =====================================================================
-       STARLEX COSMIC THEME PALETTES (Dark Default + Daylight Observatory)
+       1. DESIGN TOKENS — DEFAULT DARK SPACE & OPTIONAL DAYLIGHT
        ===================================================================== */
     :root {
-      --bg-base: #080c16;
-      --bg-radial: radial-gradient(ellipse at 50% 0%, #16203d 0%, #0d1326 48%, #080c16 100%);
-      --fg: #f1f5f9;
-      --fg-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-glow: rgba(56, 189, 248, 0.35);
-      --border: #25304d;
-      --border-active: #38bdf8;
-      --tile-bg-empty: rgba(15, 23, 42, 0.55);
-      --tile-text-empty: #f8fafc;
-      --tile-text-filled: #ffffff;
-      --key-bg: #1e293b;
-      --key-bg-hover: #2d3c56;
-      --key-fg: #f1f5f9;
-      --modal-bg: #0f172a;
-      --modal-border: #293656;
-      --modal-overlay: rgba(5, 8, 17, 0.78);
-      --toast-bg: #f1f5f9;
-      --toast-fg: #080c16;
-      --header-border: rgba(56, 189, 248, 0.16);
-      --surface-subtle: #141e33;
-      --star-opacity: 0.75;
+      /* Default: Deep Obsidian Space / Observatory UI */
+      --bg: #0e0f12;
+      --surface: #16181d;
+      --surface-elevated: #1d2027;
+      --fg: #f1f3f5;
+      --fg-muted: #8b929e;
+      --border: #2a2d35;
+      --border-strong: #464b57;
 
-      --color-correct: #10b981;
-      --color-correct-glow: rgba(16, 185, 129, 0.38);
-      --color-present: #f59e0b;
-      --color-present-glow: rgba(245, 158, 11, 0.28);
-      --color-absent: #232b42;
+      /* Matte Cosmic Tile Palette */
+      --color-correct: #2f9e6f;
+      --color-present: #d19a2a;
+      --color-absent: #2c3038;
+
+      /* Keyboard */
+      --key-bg: #262a33;
+      --key-bg-hover: #323743;
+      --key-fg: #f1f3f5;
+
+      /* Buttons */
+      --btn-primary-bg: #f1f3f5;
+      --btn-primary-fg: #0e0f12;
+      --btn-primary-hover: #d8dce2;
+
+      /* Toast & Overlay */
+      --toast-bg: #f1f3f5;
+      --toast-fg: #0e0f12;
+      --overlay-bg: rgba(7, 8, 10, 0.72);
+      --star-rgb: 226, 232, 240;
     }
 
     html.light {
-      --bg-base: #f1f5f9;
-      --bg-radial: radial-gradient(ellipse at 50% 0%, #e0f2fe 0%, #f1f5f9 55%, #e2e8f0 100%);
-      --fg: #0f172a;
-      --fg-muted: #475569;
-      --accent: #0284c7;
-      --accent-glow: rgba(2, 132, 199, 0.18);
-      --border: #cbd5e1;
-      --border-active: #0284c7;
-      --tile-bg-empty: rgba(255, 255, 255, 0.85);
-      --tile-text-empty: #0f172a;
-      --tile-text-filled: #ffffff;
-      --key-bg: #e2e8f0;
-      --key-bg-hover: #cbd5e1;
-      --key-fg: #0f172a;
-      --modal-bg: #ffffff;
-      --modal-border: #cbd5e1;
-      --modal-overlay: rgba(241, 245, 249, 0.78);
-      --toast-bg: #0f172a;
-      --toast-fg: #f8fafc;
-      --header-border: #cbd5e1;
-      --surface-subtle: #f8fafc;
-      --star-opacity: 0;
+      /* Optional: Daylight Mode */
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --surface-elevated: #eef0f4;
+      --fg: #181a1f;
+      --fg-muted: #5c6370;
+      --border: #d8dce3;
+      --border-strong: #9aa2b1;
 
-      --color-correct: #059669;
-      --color-correct-glow: rgba(5, 150, 105, 0.15);
-      --color-present: #d97706;
-      --color-present-glow: rgba(217, 119, 6, 0.15);
-      --color-absent: #64748b;
+      --color-correct: #2b8a62;
+      --color-present: #c48e20;
+      --color-absent: #787c82;
+
+      --key-bg: #dce0e6;
+      --key-bg-hover: #cdd2da;
+      --key-fg: #181a1f;
+
+      --btn-primary-bg: #181a1f;
+      --btn-primary-fg: #ffffff;
+      --btn-primary-hover: #2d313a;
+
+      --toast-bg: #181a1f;
+      --toast-fg: #ffffff;
+      --overlay-bg: rgba(24, 26, 31, 0.42);
+      --star-rgb: 70, 80, 98;
     }
 
+    html.high-contrast {
+      --color-correct: #e07a24;
+      --color-present: #4b9cd3;
+    }
+
+    /* =====================================================================
+       2. RESET & BASE LAYOUT
+       ===================================================================== */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -84,143 +88,239 @@
     html, body {
       height: 100%;
       width: 100%;
-      background-color: var(--bg-base);
-      background-image: var(--bg-radial);
-      background-attachment: fixed;
+      background-color: var(--bg);
       color: var(--fg);
-      font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      overflow: hidden;
       transition: background-color 0.25s ease, color 0.25s ease;
-      overflow-x: hidden;
     }
 
-    /* Subtle CSS Twinkling Starfield */
-    .starfield {
+    /* Subtle Ambient Starfield Canvas */
+    #starfield {
       position: fixed;
       inset: 0;
-      pointer-events: none;
+      width: 100%;
+      height: 100%;
       z-index: 0;
-      opacity: var(--star-opacity);
-      transition: opacity 0.3s ease;
-      overflow: hidden;
+      pointer-events: none;
     }
 
-    .stars-layer {
-      position: absolute;
+    /* Reusable Orbital Logo Styling */
+    .orbital-logo {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .orbital-logo-spin {
+      animation: orbitalDrift 48s linear infinite;
+    }
+
+    @keyframes orbitalDrift {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* =====================================================================
+       3. START MENU (LANDING SCREEN)
+       ===================================================================== */
+    .start-screen {
+      position: fixed;
       inset: 0;
-      background-repeat: repeat;
+      z-index: 400;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background-color: var(--bg);
+      transition: opacity 0.28s ease, visibility 0.28s ease;
     }
 
-    .stars-1 {
-      background-image:
-        radial-gradient(1.2px 1.2px at 14% 18%, rgba(255,255,255,0.9), transparent),
-        radial-gradient(1px 1px at 32% 44%, rgba(186,230,253,0.8), transparent),
-        radial-gradient(1.5px 1.5px at 56% 12%, rgba(255,255,255,0.85), transparent),
-        radial-gradient(1px 1px at 78% 28%, rgba(125,211,252,0.75), transparent),
-        radial-gradient(1.2px 1.2px at 88% 66%, rgba(255,255,255,0.7), transparent),
-        radial-gradient(1px 1px at 22% 76%, rgba(255,255,255,0.65), transparent),
-        radial-gradient(1.3px 1.3px at 64% 82%, rgba(186,230,253,0.75), transparent),
-        radial-gradient(1px 1px at 42% 91%, rgba(255,255,255,0.6), transparent);
-      background-size: 320px 320px;
-      animation: twinkle 6s ease-in-out infinite alternate;
+    .start-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
     }
 
-    .stars-2 {
-      background-image:
-        radial-gradient(1px 1px at 8% 62%, rgba(255,255,255,0.65), transparent),
-        radial-gradient(1.4px 1.4px at 48% 26%, rgba(167,243,208,0.6), transparent),
-        radial-gradient(1px 1px at 71% 52%, rgba(255,255,255,0.7), transparent),
-        radial-gradient(1.2px 1.2px at 92% 14%, rgba(253,230,138,0.55), transparent),
-        radial-gradient(1px 1px at 18% 36%, rgba(255,255,255,0.5), transparent),
-        radial-gradient(1.2px 1.2px at 82% 88%, rgba(186,230,253,0.65), transparent);
-      background-size: 460px 460px;
-      animation: twinkle 9s ease-in-out infinite alternate-reverse;
+    .start-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 380px;
+      width: 100%;
     }
 
-    @keyframes twinkle {
-      0% { opacity: 0.45; }
-      100% { opacity: 1; }
+    .start-logo-wrap {
+      margin-bottom: 24px;
+      width: 88px;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
+    .start-title {
+      font-size: clamp(1.85rem, 6.5vw, 2.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--fg);
+      margin-bottom: 8px;
+    }
+
+    .start-subtitle {
+      font-size: clamp(0.95rem, 3.6vw, 1.05rem);
+      color: var(--fg-muted);
+      font-weight: 400;
+      margin-bottom: 32px;
+      letter-spacing: 0.01em;
+    }
+
+    .start-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 240px;
+      margin-bottom: 32px;
+    }
+
+    .pill-btn {
+      width: 100%;
+      padding: 13px 28px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.1s ease;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.985);
+    }
+
+    .pill-btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border: 1px solid var(--btn-primary-bg);
+    }
+
+    .pill-btn-primary:hover {
+      background: var(--btn-primary-hover);
+      border-color: var(--btn-primary-hover);
+    }
+
+    .pill-btn-secondary {
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid var(--border-strong);
+    }
+
+    .pill-btn-secondary:hover {
+      background: var(--surface-elevated);
+      border-color: var(--fg-muted);
+    }
+
+    .start-footer {
+      font-size: 0.8rem;
+      color: var(--fg-muted);
+      letter-spacing: 0.03em;
+    }
+
+    /* =====================================================================
+       4. MAIN IN-GAME SHELL
+       ===================================================================== */
     .app {
       position: relative;
       z-index: 1;
       display: flex;
       flex-direction: column;
-      height: 100dvh;
-      max-height: 100dvh;
-      width: 100%;
-      align-items: center;
+      height: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 10px;
     }
 
-    /* Header */
     header {
-      width: 100%;
-      height: 62px;
-      border-bottom: 1px solid var(--header-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 12px;
-      position: relative;
+      height: 58px;
+      border-bottom: 1px solid var(--border);
       flex-shrink: 0;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
     }
 
-    .header-left, .header-right {
+    .header-left {
       display: flex;
       align-items: center;
-      gap: 2px;
-      z-index: 2;
+      gap: 6px;
     }
 
-    .title-wrap {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
+    .brand-link {
+      display: inline-flex;
       align-items: center;
-      pointer-events: none;
-    }
-
-    .title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 700;
-      font-size: clamp(1.35rem, 4.6vw, 1.95rem);
-      letter-spacing: 0.22em;
-      text-indent: 0.22em;
-      line-height: 1;
-      color: var(--fg);
-      text-shadow: 0 0 18px var(--accent-glow);
-    }
-
-    .mode-badge {
-      font-size: 0.58rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-top: 4px;
-    }
-
-    .icon-btn {
-      background: transparent;
+      gap: 8px;
+      background: none;
       border: none;
       color: var(--fg);
       cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 8px;
+    }
+
+    .brand-link:hover {
+      background: var(--surface-elevated);
+    }
+
+    .brand-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+
+    .mode-badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 3px 7px;
+      border-radius: 999px;
+      user-select: none;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .icon-btn {
       width: 36px;
       height: 36px;
+      border: none;
       border-radius: 8px;
+      background: transparent;
+      color: var(--fg-muted);
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .icon-btn:hover {
-      background-color: rgba(148, 163, 184, 0.18);
-      color: var(--accent);
+      background: var(--surface-elevated);
+      color: var(--fg);
     }
 
     .icon-btn svg {
@@ -228,34 +328,13 @@
       height: 19px;
     }
 
-    .mode-btn {
-      font-family: inherit;
-      font-size: 0.64rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 6px 9px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface-subtle);
-      color: var(--fg);
-      cursor: pointer;
-      transition: all 0.15s ease;
-      margin-left: 3px;
-    }
-
-    .mode-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
     /* Toast Notifications */
-    #toast-container {
+    .toast-container {
       position: fixed;
       top: 72px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 1000;
+      z-index: 900;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -264,199 +343,149 @@
     }
 
     .toast {
-      background-color: var(--toast-bg);
+      background: var(--toast-bg);
       color: var(--toast-fg);
-      padding: 11px 16px;
+      padding: 9px 16px;
       border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-weight: 600;
+      font-size: 0.84rem;
       letter-spacing: 0.02em;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-      opacity: 1;
-      transition: opacity 0.25s ease;
-      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
     }
 
-    .toast.fade-out {
-      opacity: 0;
-    }
-
-    /* Main Board Area */
-    main {
+    /* Game Board */
+    .board-wrapper {
       flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      max-width: 500px;
-      padding: 8px 10px 4px;
-      min-height: 0;
-    }
-
-    .board-container {
       display: flex;
       align-items: center;
       justify-content: center;
-      flex: 1;
-      width: 100%;
       min-height: 0;
+      padding: 14px 0;
     }
 
     .board {
       display: grid;
       grid-template-rows: repeat(6, 1fr);
-      grid-gap: 6px;
-      width: min(332px, 86vw, 48dvh);
-      aspect-ratio: 5 / 6;
-      padding: 4px;
+      gap: 6px;
+      width: min(334px, 100%);
+      height: min(400px, 100%);
+      max-height: 100%;
     }
 
     .row {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      grid-gap: 6px;
+      gap: 6px;
     }
 
     .tile {
       width: 100%;
       height: 100%;
       display: inline-flex;
-      justify-content: center;
       align-items: center;
-      font-family: 'Libre Franklin', sans-serif;
-      font-size: clamp(1.5rem, 6vw, 2rem);
-      font-weight: 800;
-      line-height: 1;
+      justify-content: center;
+      font-size: clamp(1.45rem, 6vw, 1.9rem);
+      font-weight: 700;
       text-transform: uppercase;
+      border-radius: 7px;
+      border: 1.5px solid var(--border);
+      background: rgba(22, 24, 29, 0.55);
+      color: var(--fg);
       user-select: none;
-      border-radius: 6px;
-      border: 2px solid var(--border);
-      background-color: var(--tile-bg-empty);
-      color: var(--tile-text-empty);
-      transition: border-color 0.1s ease, box-shadow 0.2s ease;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
     }
 
-    .tile[data-state="tbd"] {
-      border-color: var(--border-active);
-      box-shadow: 0 0 10px var(--accent-glow);
-      animation: pop 0.1s ease-in-out;
+    html.light .tile {
+      background: rgba(255, 255, 255, 0.85);
     }
 
-    .tile[data-state="correct"] {
-      background-color: var(--color-correct);
+    .tile.filled {
+      border-color: var(--border-strong);
+      animation: pop 0.09s ease;
+    }
+
+    .tile.correct {
+      background: var(--color-correct);
       border-color: var(--color-correct);
-      color: var(--tile-text-filled);
-      box-shadow: 0 0 14px var(--color-correct-glow);
+      color: #ffffff;
     }
 
-    .tile[data-state="present"] {
-      background-color: var(--color-present);
+    .tile.present {
+      background: var(--color-present);
       border-color: var(--color-present);
-      color: var(--tile-text-filled);
-      box-shadow: 0 0 12px var(--color-present-glow);
+      color: #ffffff;
     }
 
-    .tile[data-state="absent"] {
-      background-color: var(--color-absent);
+    .tile.absent {
+      background: var(--color-absent);
       border-color: var(--color-absent);
-      color: var(--tile-text-filled);
-      box-shadow: none;
+      color: #ffffff;
     }
 
-    /* Animations */
     @keyframes pop {
       0% { transform: scale(1); }
-      50% { transform: scale(1.1); }
+      50% { transform: scale(1.07); }
       100% { transform: scale(1); }
     }
 
-    .row.shake {
-      animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    @keyframes flip {
+      0% { transform: rotateX(0deg); }
+      50% { transform: rotateX(90deg); }
+      100% { transform: rotateX(0deg); }
+    }
+
+    .tile.flip {
+      animation: flip 0.44s ease forwards;
     }
 
     @keyframes shake {
       10%, 90% { transform: translateX(-2px); }
       20%, 80% { transform: translateX(4px); }
-      30%, 50%, 70% { transform: translateX(-6px); }
-      40%, 60% { transform: translateX(6px); }
+      30%, 50%, 70% { transform: translateX(-5px); }
+      40%, 60% { transform: translateX(5px); }
     }
 
-    .tile.flip-in {
-      animation: flipIn 0.24s ease-in forwards;
+    .row.shake {
+      animation: shake 0.4s ease both;
     }
 
-    .tile.flip-out {
-      animation: flipOut 0.24s ease-out forwards;
-    }
-
-    @keyframes flipIn {
-      0% { transform: rotateX(0deg); }
-      100% { transform: rotateX(-90deg); }
-    }
-
-    @keyframes flipOut {
-      0% { transform: rotateX(-90deg); }
-      100% { transform: rotateX(0deg); }
-    }
-
-    .tile.bounce {
-      animation: bounce 0.9s ease forwards;
-    }
-
-    @keyframes bounce {
-      0%, 20% { transform: translateY(0); }
-      40% { transform: translateY(-22px); }
-      50% { transform: translateY(4px); }
-      60% { transform: translateY(-12px); }
-      80% { transform: translateY(2px); }
-      100% { transform: translateY(0); }
-    }
-
-    /* Keyboard */
+    /* On-Screen Keyboard */
     .keyboard {
-      width: 100%;
-      max-width: 500px;
-      padding: 6px 8px 14px;
+      flex-shrink: 0;
+      padding-bottom: max(12px, env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      flex-shrink: 0;
+      gap: 6px;
       user-select: none;
     }
 
     .kb-row {
       display: flex;
-      width: 100%;
       justify-content: center;
-      gap: 6px;
-    }
-
-    .kb-spacer {
-      flex: 0.5;
+      gap: 5px;
     }
 
     .key {
-      font-family: 'Libre Franklin', sans-serif;
-      font-weight: 700;
-      font-size: clamp(0.75rem, 3.2vw, 0.88rem);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      padding: 0;
-      height: clamp(46px, 7.2dvh, 56px);
-      border-radius: 6px;
-      cursor: pointer;
-      background-color: var(--key-bg);
-      color: var(--key-fg);
       flex: 1;
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
+      height: 52px;
+      max-width: 44px;
+      border: none;
+      border-radius: 6px;
+      background: var(--key-bg);
+      color: var(--key-fg);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
       text-transform: uppercase;
-      transition: background-color 0.2s ease, color 0.2s ease, transform 0.05s ease, border-color 0.2s ease;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.14s ease, color 0.14s ease, transform 0.08s ease;
     }
 
     .key:hover {
-      background-color: var(--key-bg-hover);
+      background: var(--key-bg-hover);
     }
 
     .key:active {
@@ -465,146 +494,190 @@
 
     .key.wide {
       flex: 1.5;
-      font-size: clamp(0.62rem, 2.5vw, 0.76rem);
+      max-width: 68px;
+      font-size: 0.7rem;
       letter-spacing: 0.04em;
     }
 
-    .key[data-state="correct"] {
-      background-color: var(--color-correct);
-      border-color: var(--color-correct);
-      color: #ffffff;
-    }
+    .key.correct { background: var(--color-correct); color: #ffffff; }
+    .key.present { background: var(--color-present); color: #ffffff; }
+    .key.absent { background: var(--color-absent); color: #c7ccd4; }
+    html.light .key.absent { color: #ffffff; }
 
-    .key[data-state="present"] {
-      background-color: var(--color-present);
-      border-color: var(--color-present);
-      color: #ffffff;
-    }
-
-    .key[data-state="absent"] {
-      background-color: var(--color-absent);
-      border-color: transparent;
-      color: #94a3b8;
-    }
-
-    html.light .key[data-state="absent"] {
-      color: #ffffff;
-    }
-
-    /* Modals */
+    /* =====================================================================
+       5. MODALS (SETTINGS, STATS, HOW TO PLAY)
+       ===================================================================== */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background-color: var(--modal-overlay);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      display: none;
+      z-index: 600;
+      display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 500;
       padding: 16px;
+      background: var(--overlay-bg);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
     }
 
     .modal-overlay.open {
-      display: flex;
+      opacity: 1;
+      visibility: visible;
     }
 
     .modal {
-      background-color: var(--modal-bg);
-      color: var(--fg);
       width: 100%;
-      max-width: 460px;
-      max-height: 90dvh;
+      max-width: 440px;
+      max-height: 88vh;
       overflow-y: auto;
-      border-radius: 12px;
-      border: 1px solid var(--modal-border);
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.4);
-      padding: 22px 24px 24px;
-      position: relative;
-      animation: modalIn 0.18s ease-out;
+      background: var(--surface);
+      color: var(--fg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.35);
     }
 
-    @keyframes modalIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
     }
 
-    .modal-close {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: transparent;
+    .modal-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .close-btn {
+      width: 30px;
+      height: 30px;
       border: none;
+      background: transparent;
       color: var(--fg-muted);
+      font-size: 1.4rem;
+      line-height: 1;
       cursor: pointer;
-      width: 32px;
-      height: 32px;
-      border-radius: 6px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1rem;
+      border-radius: 6px;
     }
 
-    .modal-close:hover {
-      color: var(--fg);
-      background: rgba(148, 163, 184, 0.16);
-    }
-
-    .modal h2 {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      text-align: center;
-      margin-bottom: 14px;
+    .close-btn:hover {
+      background: var(--surface-elevated);
       color: var(--fg);
     }
 
-    .modal p, .modal li {
-      font-size: 0.87rem;
-      line-height: 1.5;
-      margin-bottom: 8px;
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 14px;
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .setting-label {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .setting-desc {
+      font-size: 0.78rem;
+      color: var(--fg-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 40px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: var(--border-strong);
+      border-radius: 999px;
+      transition: background-color 0.2s ease;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background: #ffffff;
+      border-radius: 50%;
+      transition: transform 0.2s ease;
+    }
+
+    input:checked + .slider {
+      background: var(--color-correct);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(18px);
+    }
+
+    .manage-btn {
+      background: transparent;
+      border: 1px solid var(--border-strong);
       color: var(--fg);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    .modal ul {
-      padding-left: 18px;
-      margin-bottom: 12px;
+    .manage-btn:hover {
+      background: var(--surface-elevated);
     }
 
-    .divider {
-      border: none;
-      border-top: 1px solid var(--border);
-      margin: 14px 0;
-    }
-
-    /* Help Examples */
+    /* Example Tiles in How To Play */
     .example-row {
       display: flex;
       gap: 5px;
       margin: 10px 0 6px;
     }
 
-    .example-tile {
-      width: 38px;
-      height: 38px;
-      border-radius: 5px;
+    .ex-tile {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Libre Franklin', sans-serif;
-      font-weight: 800;
-      font-size: 1.15rem;
-      border: 2px solid var(--border);
-      color: var(--fg);
-      background-color: var(--tile-bg-empty);
+      font-weight: 700;
+      font-size: 1rem;
     }
 
-    .example-tile.correct { background: var(--color-correct); border-color: var(--color-correct); color: #fff; }
-    .example-tile.present { background: var(--color-present); border-color: var(--color-present); color: #fff; }
-    .example-tile.absent { background: var(--color-absent); border-color: var(--color-absent); color: #fff; }
+    .ex-tile.correct { background: var(--color-correct); border-color: var(--color-correct); color: #fff; }
+    .ex-tile.present { background: var(--color-present); border-color: var(--color-present); color: #fff; }
+    .ex-tile.absent { background: var(--color-absent); border-color: var(--color-absent); color: #fff; }
 
     /* Stats */
     .stats-grid {
@@ -612,526 +685,466 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
       text-align: center;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .stat-num {
-      font-family: 'Space Grotesk', sans-serif;
-      font-size: 1.85rem;
-      font-weight: 700;
+      font-size: 1.75rem;
+      font-weight: 600;
       line-height: 1.1;
-      color: var(--accent);
     }
 
-    .stat-label {
-      font-size: 0.68rem;
+    .stat-lbl {
+      font-size: 0.7rem;
       color: var(--fg-muted);
       margin-top: 3px;
-    }
-
-    .dist-title {
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-bottom: 8px;
-      text-align: center;
-      color: var(--fg-muted);
     }
 
     .dist-row {
       display: flex;
       align-items: center;
       gap: 8px;
-      margin-bottom: 5px;
+      margin-bottom: 6px;
       font-size: 0.8rem;
       font-weight: 700;
     }
 
     .dist-bar-wrap {
       flex: 1;
-      display: flex;
     }
 
     .dist-bar {
-      background-color: var(--color-absent);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      min-width: 24px;
+      background: var(--color-absent);
+      color: #ffffff;
       text-align: right;
-      border-radius: 3px;
-      transition: width 0.3s ease;
+      padding: 2px 8px;
+      border-radius: 4px;
+      min-width: 24px;
+      font-size: 0.76rem;
     }
 
     .dist-bar.highlight {
-      background-color: var(--color-correct);
+      background: var(--color-correct);
     }
 
-    /* Buttons */
-    .btn-row {
+    .modal-actions {
       display: flex;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 20px;
     }
 
-    .btn-primary, .btn-secondary {
-      flex: 1;
-      font-family: inherit;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      padding: 11px 14px;
-      border-radius: 7px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border: none;
-      transition: opacity 0.15s ease, transform 0.05s ease;
-    }
-
-    .btn-primary {
-      background-color: var(--color-correct);
-      color: #fff;
-    }
-
-    .btn-secondary {
-      background-color: var(--key-bg);
-      color: var(--key-fg);
+    /* =====================================================================
+       6. COOKIE CONSENT BANNER
+       ===================================================================== */
+    .cookie-banner {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: max(16px, env(safe-area-inset-bottom));
+      z-index: 800;
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
+      padding: 16px 18px;
+      transform: translateY(120%);
+      opacity: 0;
+      visibility: hidden;
+      transition: transform 0.28s ease, opacity 0.28s ease, visibility 0.28s ease;
     }
 
-    .btn-primary:hover, .btn-secondary:hover { opacity: 0.9; }
-    .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
+    .cookie-banner.show {
+      transform: translateY(0);
+      opacity: 1;
+      visibility: visible;
+    }
 
-    /* Scheduler Modal */
-    .scheduler-form {
+    .cookie-main {
       display: flex;
-      gap: 8px;
-      margin: 10px 0 12px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
-    .input-field {
-      font-family: inherit;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 9px 10px;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background-color: var(--surface-subtle);
-      color: var(--fg);
-    }
-
-    .input-date {
-      flex: 1.2;
-      min-width: 140px;
-    }
-
-    .input-word {
-      flex: 1;
-      min-width: 100px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      font-weight: 800;
-    }
-
-    .schedule-list {
-      max-height: 150px;
-      overflow-y: auto;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background-color: var(--surface-subtle);
-      margin-bottom: 12px;
-    }
-
-    .schedule-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--border);
+    .cookie-copy {
+      flex: 1 1 320px;
       font-size: 0.82rem;
+      line-height: 1.48;
+      color: var(--fg-muted);
     }
 
-    .schedule-item:last-child {
-      border-bottom: none;
-    }
-
-    .schedule-date {
+    .cookie-copy strong {
+      color: var(--fg);
       font-weight: 600;
-      color: var(--fg-muted);
     }
 
-    .schedule-word {
-      font-weight: 800;
-      letter-spacing: 0.12em;
-    }
-
-    .schedule-tag {
-      font-size: 0.6rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background-color: var(--color-present);
-      color: #fff;
-      margin-left: 6px;
-    }
-
-    .schedule-tag.today {
-      background-color: var(--color-correct);
-    }
-
-    .delete-mini {
-      background: transparent;
+    .cookie-link {
+      background: none;
       border: none;
-      color: var(--fg-muted);
+      padding: 0;
+      color: var(--fg);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 2px;
       cursor: pointer;
       font-size: 0.8rem;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 4px;
+      margin-left: 4px;
     }
 
-    .delete-mini:hover {
-      color: #f87171;
-      background: rgba(248, 113, 113, 0.12);
-    }
-
-    .code-preview {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.72rem;
-      background-color: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 10px;
-      white-space: pre;
-      overflow-x: auto;
-      max-height: 120px;
-      color: var(--fg);
-      margin-top: 6px;
-    }
-
-    /* Settings Row */
-    .setting-row {
+    .cookie-actions {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-      gap: 12px;
-    }
-
-    .setting-row:last-child {
-      border-bottom: none;
-    }
-
-    .setting-title {
-      font-size: 0.9rem;
-      font-weight: 700;
-    }
-
-    .setting-desc {
-      font-size: 0.75rem;
-      color: var(--fg-muted);
-      margin-top: 2px;
-    }
-
-    .switch {
-      position: relative;
-      display: inline-block;
-      width: 42px;
-      height: 24px;
+      gap: 8px;
       flex-shrink: 0;
     }
 
-    .switch input { opacity: 0; width: 0; height: 0; }
-
-    .slider {
-      position: absolute;
+    .cookie-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
       cursor: pointer;
-      inset: 0;
-      background-color: #475569;
-      border-radius: 24px;
-      transition: 0.2s;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
     }
 
-    .slider:before {
-      content: "";
-      position: absolute;
-      height: 18px;
-      width: 18px;
-      left: 3px;
-      bottom: 3px;
-      background-color: #fff;
-      border-radius: 50%;
-      transition: 0.2s;
+    .cookie-btn-outline {
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid var(--border-strong);
     }
 
-    input:checked + .slider {
-      background-color: var(--color-correct);
+    .cookie-btn-outline:hover {
+      background: var(--surface-elevated);
     }
 
-    input:checked + .slider:before {
-      transform: translateX(18px);
+    .cookie-btn-solid {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-fg);
+      border: 1px solid var(--btn-primary-bg);
     }
 
-    @media (max-width: 400px) {
-      .mode-btn { display: none; }
-      .icon-btn { width: 32px; height: 32px; }
+    .cookie-btn-solid:hover {
+      background: var(--btn-primary-hover);
+    }
+
+    .cookie-details {
+      display: none;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--fg-muted);
+    }
+
+    .cookie-details.open {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .cookie-cat {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
+
+    .cookie-cat-title {
+      font-weight: 600;
+      color: var(--fg);
+      margin-bottom: 2px;
+    }
+
+    @media (max-width: 520px) {
+      .mode-badge { display: none; }
+      .cookie-banner { left: 10px; right: 10px; padding: 14px; }
+      .cookie-actions { width: 100%; }
+      .cookie-btn { flex: 1; text-align: center; }
+      .key { height: 48px; }
     }
   </style>
 </head>
 <body>
-  <!-- Subtle Cosmic Starfield -->
-  <div class="starfield" aria-hidden="true">
-    <div class="stars-layer stars-1"></div>
-    <div class="stars-layer stars-2"></div>
-  </div>
+  <!-- Reusable SVG Gradient Definition -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="starlex-silver-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#e5e8ec" />
+        <stop offset="55%" stop-color="#9ea4ae" />
+        <stop offset="100%" stop-color="#5d636d" />
+      </linearGradient>
+    </defs>
+  </svg>
 
-  <div class="app">
-    <!-- HEADER -->
-    <header>
-      <div class="header-left">
-        <button class="icon-btn" id="btn-help" title="How to Decode" aria-label="How to Play">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10"></circle>
-            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-            <line x1="12" y1="17" x2="12.01" y2="17"></line>
-          </svg>
-        </button>
-        <button class="icon-btn" id="btn-scheduler" title="Transmission Scheduler" aria-label="Word Scheduler">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-            <line x1="16" y1="2" x2="16" y2="6"></line>
-            <line x1="8" y1="2" x2="8" y2="6"></line>
-            <line x1="3" y1="10" x2="21" y2="10"></line>
-            <path d="M9 16l2 2 4-4"></path>
-          </svg>
-        </button>
-        <button class="mode-btn" id="btn-mode-toggle" title="Switch Daily / Unlimited Mode">Daily</button>
+  <!-- Subtle Drifting Starfield Canvas -->
+  <canvas id="starfield" aria-hidden="true"></canvas>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toasts" aria-live="polite"></div>
+
+  <!-- START MENU -->
+  <section class="start-screen" id="start-screen" aria-label="Welcome to Starlex">
+    <div class="start-content">
+      <div class="start-logo-wrap" aria-hidden="true">
+        <svg class="orbital-logo orbital-logo-spin" width="84" height="84" viewBox="0 0 100 100" fill="none" stroke="url(#starlex-silver-grad)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="50" cy="50" r="19" />
+          <circle cx="50" cy="50" r="6.5" />
+          <g>
+            <path d="M50 31 L50 18 A32 32 0 0 1 77.5 38" />
+            <circle cx="81" cy="43" r="5.6" />
+          </g>
+          <g transform="rotate(120 50 50)">
+            <path d="M50 31 L50 18 A32 32 0 0 1 77.5 38" />
+            <circle cx="81" cy="43" r="5.6" />
+          </g>
+          <g transform="rotate(240 50 50)">
+            <path d="M50 31 L50 18 A32 32 0 0 1 77.5 38" />
+            <circle cx="81" cy="43" r="5.6" />
+          </g>
+        </svg>
       </div>
 
-      <div class="title-wrap">
-        <h1 class="title">STARLEX</h1>
-        <span class="mode-badge" id="mode-badge">DAILY TRANSMISSION</span>
+      <h1 class="start-title">Welcome to Starlex</h1>
+      <p class="start-subtitle">The word guessing game.</p>
+
+      <div class="start-actions">
+        <button class="pill-btn pill-btn-primary" id="btn-play-now">Play Now</button>
+        <button class="pill-btn pill-btn-secondary" id="btn-start-settings">Settings</button>
+      </div>
+
+      <div class="start-footer" id="start-footer">Transmission #363 · Dec 29, 2026</div>
+    </div>
+  </section>
+
+  <!-- MAIN GAME INTERFACE -->
+  <div class="app">
+    <header>
+      <div class="header-left">
+        <button class="icon-btn" id="btn-home" title="Home" aria-label="Return to Start Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1V9.5"></path>
+          </svg>
+        </button>
+        <button class="brand-link" id="btn-brand-home" title="Starlex Menu">
+          <svg class="orbital-logo" width="22" height="22" viewBox="0 0 100 100" fill="none" stroke="url(#starlex-silver-grad)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="50" cy="50" r="19" />
+            <circle cx="50" cy="50" r="6.5" />
+            <g>
+              <path d="M50 31 L50 18 A32 32 0 0 1 77.5 38" />
+              <circle cx="81" cy="43" r="5.6" />
+            </g>
+            <g transform="rotate(120 50 50)">
+              <path d="M50 31 L50 18 A32 32 0 0 1 77.5 38" />
+              <circle cx="81" cy="43" r="5.6" />
+            </g>
+            <g transform="rotate(240 50 50)">
+              <path d="M50 31 L50 18 A32 32 0 0 1 77.5 38" />
+              <circle cx="81" cy="43" r="5.6" />
+            </g>
+          </svg>
+          <span class="brand-text">STARLEX</span>
+        </button>
+        <span class="mode-badge" id="mode-badge">DAILY</span>
       </div>
 
       <div class="header-right">
-        <button class="icon-btn" id="btn-stats" title="Telemetry & Stats" aria-label="Statistics">
+        <button class="icon-btn" id="btn-stats" title="Statistics" aria-label="Statistics">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="18" y1="20" x2="18" y2="10"></line>
             <line x1="12" y1="20" x2="12" y2="4"></line>
             <line x1="6" y1="20" x2="6" y2="14"></line>
           </svg>
         </button>
+        <button class="icon-btn" id="btn-help" title="How to Play" aria-label="How to Play">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
         <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"></circle>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
           </svg>
         </button>
       </div>
     </header>
 
-    <!-- TOASTS -->
-    <div id="toast-container"></div>
-
-    <!-- BOARD -->
-    <main>
-      <div class="board-container">
-        <div class="board" id="board"></div>
-      </div>
+    <main class="board-wrapper">
+      <div class="board" id="board" aria-label="Game Board"></div>
     </main>
 
-    <!-- KEYBOARD -->
-    <div class="keyboard" id="keyboard">
-      <div class="kb-row">
-        <button class="key" data-key="Q">Q</button>
-        <button class="key" data-key="W">W</button>
-        <button class="key" data-key="E">E</button>
-        <button class="key" data-key="R">R</button>
-        <button class="key" data-key="T">T</button>
-        <button class="key" data-key="Y">Y</button>
-        <button class="key" data-key="U">U</button>
-        <button class="key" data-key="I">I</button>
-        <button class="key" data-key="O">O</button>
-        <button class="key" data-key="P">P</button>
-      </div>
-      <div class="kb-row">
-        <div class="kb-spacer"></div>
-        <button class="key" data-key="A">A</button>
-        <button class="key" data-key="S">S</button>
-        <button class="key" data-key="D">D</button>
-        <button class="key" data-key="F">F</button>
-        <button class="key" data-key="G">G</button>
-        <button class="key" data-key="H">H</button>
-        <button class="key" data-key="J">J</button>
-        <button class="key" data-key="K">K</button>
-        <button class="key" data-key="L">L</button>
-        <div class="kb-spacer"></div>
-      </div>
-      <div class="kb-row">
-        <button class="key wide" data-key="ENTER">Enter</button>
-        <button class="key" data-key="Z">Z</button>
-        <button class="key" data-key="X">X</button>
-        <button class="key" data-key="C">C</button>
-        <button class="key" data-key="V">V</button>
-        <button class="key" data-key="B">B</button>
-        <button class="key" data-key="N">N</button>
-        <button class="key" data-key="M">M</button>
-        <button class="key wide" data-key="BACKSPACE" aria-label="Backspace">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
-            <line x1="18" y1="9" x2="12" y2="15"></line>
-            <line x1="12" y1="9" x2="18" y2="15"></line>
-          </svg>
-        </button>
-      </div>
-    </div>
+    <div class="keyboard" id="keyboard" aria-label="On-screen Keyboard"></div>
   </div>
 
-  <!-- MODAL: HOW TO PLAY -->
-  <div class="modal-overlay" id="modal-help">
+  <!-- HOW TO PLAY MODAL -->
+  <div class="modal-overlay" id="modal-help" role="dialog" aria-modal="true" aria-labelledby="help-title">
     <div class="modal">
-      <button class="modal-close" data-close="modal-help" aria-label="Close">✕</button>
-      <h2>How To Decode</h2>
-      <p>Decode the 5-letter <strong>STARLEX</strong> transmission in 6 attempts.</p>
-      <ul>
-        <li>Every daily transmission is picked from our expanded star-lexicon dictionary.</li>
-        <li>After each guess, the signal tiles shift color to reveal how close you are.</li>
-      </ul>
-      <hr class="divider" />
-      <p><strong>Signal Examples</strong></p>
-      <div class="example-row">
-        <div class="example-tile correct">S</div>
-        <div class="example-tile">T</div>
-        <div class="example-tile">A</div>
-        <div class="example-tile">R</div>
-        <div class="example-tile">S</div>
+      <div class="modal-header">
+        <div class="modal-title" id="help-title">How to Play</div>
+        <button class="close-btn" data-close="modal-help" aria-label="Close">&times;</button>
       </div>
-      <p><strong>S</strong> is locked in the correct orbital slot.</p>
-      <div class="example-row">
-        <div class="example-tile">C</div>
-        <div class="example-tile present">O</div>
-        <div class="example-tile">M</div>
-        <div class="example-tile">E</div>
-        <div class="example-tile">T</div>
-      </div>
-      <p><strong>O</strong> is in the transmission, but in a different position.</p>
-      <div class="example-row">
-        <div class="example-tile">L</div>
-        <div class="example-tile">U</div>
-        <div class="example-tile">N</div>
-        <div class="example-tile absent">A</div>
-        <div class="example-tile">R</div>
-      </div>
-      <p><strong>A</strong> is not detected in any position.</p>
-    </div>
-  </div>
-
-  <!-- MODAL: WORD SCHEDULER -->
-  <div class="modal-overlay" id="modal-scheduler">
-    <div class="modal">
-      <button class="modal-close" data-close="modal-scheduler" aria-label="Close">✕</button>
-      <h2>Transmission Scheduler</h2>
-      <p style="font-size:0.8rem; color:var(--fg-muted);">
-        By default, Starlex picks a random word every day from its 1,200+ word dictionary. Add a date override to preview locally, then copy the snippet into <code>CUSTOM_DAILY_WORDS</code> in your GitHub/Fusion file.
+      <p style="font-size:0.88rem; line-height:1.5; color:var(--fg-muted); margin-bottom:14px;">
+        Guess the 5-letter word in 6 attempts. After each guess, the color of the tiles will change to show how close your guess was.
       </p>
 
-      <div class="scheduler-form">
-        <input type="date" id="sched-date" class="input-field input-date" />
-        <input type="text" id="sched-word" class="input-field input-word" maxlength="5" placeholder="WORD" />
-        <button class="btn-primary" id="btn-sched-save" style="flex:0.8;">Save</button>
+      <div class="example-row">
+        <div class="ex-tile correct">O</div>
+        <div class="ex-tile">R</div>
+        <div class="ex-tile">B</div>
+        <div class="ex-tile">I</div>
+        <div class="ex-tile">T</div>
       </div>
+      <p style="font-size:0.82rem; color:var(--fg-muted); margin-bottom:10px;">
+        <strong>O</strong> is in the word and in the correct spot.
+      </p>
 
-      <div class="dist-title" style="text-align:left;">Custom Overrides</div>
-      <div class="schedule-list" id="schedule-list"></div>
-
-      <div class="dist-title" style="text-align:left;">Export Snippet (for GitHub / Fusion)</div>
-      <div class="code-preview" id="code-preview"></div>
-
-      <div class="btn-row">
-        <button class="btn-primary" id="btn-copy-snippet">Copy Snippet</button>
-        <button class="btn-secondary" id="btn-reset-overrides">Reset Local</button>
+      <div class="example-row">
+        <div class="ex-tile">S</div>
+        <div class="ex-tile present">O</div>
+        <div class="ex-tile">L</div>
+        <div class="ex-tile">A</div>
+        <div class="ex-tile">R</div>
       </div>
+      <p style="font-size:0.82rem; color:var(--fg-muted); margin-bottom:10px;">
+        <strong>O</strong> is in the word but in the wrong spot.
+      </p>
+
+      <div class="example-row">
+        <div class="ex-tile">L</div>
+        <div class="ex-tile">U</div>
+        <div class="ex-tile">N</div>
+        <div class="ex-tile absent">A</div>
+        <div class="ex-tile">R</div>
+      </div>
+      <p style="font-size:0.82rem; color:var(--fg-muted);">
+        <strong>A</strong> is not in the word in any spot.
+      </p>
     </div>
   </div>
 
-  <!-- MODAL: STATISTICS -->
-  <div class="modal-overlay" id="modal-stats">
+  <!-- SETTINGS MODAL -->
+  <div class="modal-overlay" id="modal-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
     <div class="modal">
-      <button class="modal-close" data-close="modal-stats" aria-label="Close">✕</button>
-      <h2>Telemetry</h2>
-      <div class="stats-grid">
-        <div>
-          <div class="stat-num" id="stat-played">0</div>
-          <div class="stat-label">Played</div>
-        </div>
-        <div>
-          <div class="stat-num" id="stat-win-pct">0</div>
-          <div class="stat-label">Win %</div>
-        </div>
-        <div>
-          <div class="stat-num" id="stat-streak">0</div>
-          <div class="stat-label">Streak</div>
-        </div>
-        <div>
-          <div class="stat-num" id="stat-max-streak">0</div>
-          <div class="stat-label">Max</div>
-        </div>
+      <div class="modal-header">
+        <div class="modal-title" id="settings-title">Settings</div>
+        <button class="close-btn" data-close="modal-settings" aria-label="Close">&times;</button>
       </div>
-
-      <div class="dist-title">Decode Distribution</div>
-      <div id="dist-container"></div>
-
-      <div class="btn-row">
-        <button class="btn-primary" id="btn-share">Share Grid</button>
-        <button class="btn-secondary" id="btn-new-unlimited">New Transmission</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL: SETTINGS -->
-  <div class="modal-overlay" id="modal-settings">
-    <div class="modal">
-      <button class="modal-close" data-close="modal-settings" aria-label="Close">✕</button>
-      <h2>Settings</h2>
-
       <div class="setting-row">
         <div>
-          <div class="setting-title">Daylight Observatory</div>
-          <div class="setting-desc">Switch from Cosmic Dark mode to crisp light mode.</div>
+          <div class="setting-label">Daylight Theme</div>
+          <div class="setting-desc">Switch from Dark Space to a light observatory look</div>
         </div>
         <label class="switch">
           <input type="checkbox" id="toggle-light" />
           <span class="slider"></span>
         </label>
       </div>
-
       <div class="setting-row">
         <div>
-          <div class="setting-title">Unlimited Sector</div>
-          <div class="setting-desc">Decode random words anytime instead of today's daily signal.</div>
+          <div class="setting-label">Hard Mode</div>
+          <div class="setting-desc">Any revealed hints must be used in subsequent guesses</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-hard" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Unlimited Mode</div>
+          <div class="setting-desc">Play random words anytime instead of today’s daily puzzle</div>
         </div>
         <label class="switch">
           <input type="checkbox" id="toggle-unlimited" />
           <span class="slider"></span>
         </label>
       </div>
-
       <div class="setting-row">
         <div>
-          <div class="setting-title">Strict Dictionary</div>
-          <div class="setting-desc">Only accept guesses that exist in Starlex's built-in word list.</div>
+          <div class="setting-label">High Contrast Mode</div>
+          <div class="setting-desc">Alternate colorblind-friendly tile palette</div>
         </div>
         <label class="switch">
-          <input type="checkbox" id="toggle-strict" />
+          <input type="checkbox" id="toggle-contrast" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="setting-row">
+        <div>
+          <div class="setting-label">Cookie Settings</div>
+          <div class="setting-desc">Manage local storage and cookie preferences</div>
+        </div>
+        <button class="manage-btn" id="btn-open-cookies" type="button">Manage</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS MODAL -->
+  <div class="modal-overlay" id="modal-stats" role="dialog" aria-modal="true" aria-labelledby="stats-title">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title" id="stats-title">Statistics</div>
+        <button class="close-btn" data-close="modal-stats" aria-label="Close">&times;</button>
+      </div>
+      <div class="stats-grid">
+        <div><div class="stat-num" id="stat-played">0</div><div class="stat-lbl">Played</div></div>
+        <div><div class="stat-num" id="stat-winpct">0</div><div class="stat-lbl">Win %</div></div>
+        <div><div class="stat-num" id="stat-streak">0</div><div class="stat-lbl">Current Streak</div></div>
+        <div><div class="stat-num" id="stat-max">0</div><div class="stat-lbl">Max Streak</div></div>
+      </div>
+      <div style="font-size:0.75rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--fg-muted); margin-bottom:8px;">
+        Guess Distribution
+      </div>
+      <div id="dist-container"></div>
+      <div class="modal-actions">
+        <button class="pill-btn pill-btn-secondary" id="btn-new-unlimited" style="padding:10px 16px;">New Random</button>
+        <button class="pill-btn pill-btn-primary" id="btn-share" style="padding:10px 16px;">Share</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COOKIE CONSENT BANNER -->
+  <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie preferences">
+    <div class="cookie-main">
+      <div class="cookie-copy">
+        <strong>Your privacy matters.</strong> Starlex uses essential cookies and local storage to save your game progress, stats, streaks, and display preferences. Optional analytics help us improve the game.
+        <button class="cookie-link" id="btn-cookie-details" type="button">Cookie Details</button>
+      </div>
+      <div class="cookie-actions">
+        <button class="cookie-btn cookie-btn-outline" id="btn-cookie-essential" type="button">Accept Essential</button>
+        <button class="cookie-btn cookie-btn-solid" id="btn-cookie-accept" type="button">Accept All</button>
+      </div>
+    </div>
+    <div class="cookie-details" id="cookie-details">
+      <div class="cookie-cat">
+        <div>
+          <div class="cookie-cat-title">Essential Cookies &amp; Storage</div>
+          <div>Always active. Required to store daily progress, streaks, and theme preferences.</div>
+        </div>
+        <label class="switch" title="Always active">
+          <input type="checkbox" checked disabled />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <div class="cookie-cat">
+        <div>
+          <div class="cookie-cat-title">Analytics &amp; Preferences</div>
+          <div>Optional. Helps us understand gameplay usage to refine word lists and UI.</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-cookie-optional" checked />
           <span class="slider"></span>
         </label>
       </div>
@@ -1140,944 +1153,588 @@
 
   <script>
     /* =====================================================================
-       OPTIONAL MANUAL OVERRIDES (EDIT FOR GITHUB / FUSION)
+       1. SUBTLE DRIFTING STARFIELD (OBSERVATORY BACKGROUND)
        ===================================================================== */
-    const CUSTOM_DAILY_WORDS = {
-      // '2026-12-31': 'PARTY',
-      // '2027-01-01': 'ORBIT'
-    };
+    (function initStarfield() {
+      const canvas = document.getElementById('starfield');
+      const ctx = canvas.getContext('2d');
+      let width = 0, height = 0;
+      let stars = [];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+        const count = Math.min(95, Math.max(40, Math.floor((width * height) / 16000)));
+        stars = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 1.15 + 0.35,
+          vx: (Math.random() - 0.5) * 0.06,
+          vy: -Math.random() * 0.08 - 0.02,
+          alpha: Math.random() * 0.45 + 0.12
+        }));
+      }
+
+      function render() {
+        ctx.clearRect(0, 0, width, height);
+        const rgb = getComputedStyle(document.documentElement).getPropertyValue('--star-rgb').trim() || '226, 232, 240';
+        const isLight = document.documentElement.classList.contains('light');
+        const alphaScale = isLight ? 0.32 : 1;
+
+        for (const s of stars) {
+          s.x += s.vx;
+          s.y += s.vy;
+          if (s.y < -2) { s.y = height + 2; s.x = Math.random() * width; }
+          if (s.x < -2) s.x = width + 2;
+          if (s.x > width + 2) s.x = -2;
+
+          ctx.fillStyle = `rgba(${rgb}, ${(s.alpha * alphaScale).toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        requestAnimationFrame(render);
+      }
+
+      window.addEventListener('resize', resize);
+      window.addEventListener('load', () => {
+        resize();
+        render();
+      });
+    })();
 
     /* =====================================================================
-       EXPANDED CURATED GAME DICTIONARY (1,200+ 5-letter English words)
+       2. BUILT-IN 5-LETTER DICTIONARY (1,200+ VALID WORDS & ANSWERS)
        ===================================================================== */
-    const RAW_DICTIONARY = `
-      ABACK ABASE ABATE ABBEY ABBOT ABHOR ABIDE ABLED ABODE ABORT ABOUT ABOVE ABUSE ABYSS
-      ACORN ACRID ACTOR ACUTE ADAGE ADAPT ADDED ADDER ADEPT ADMIN ADMIT ADOBE ADOPT ADORE
-      ADORN ADULT AFFIX AFIRE AFOOT AFOUL AFTER AGAIN AGAPE AGATE AGENT AGILE AGING AGlow
-      AGONY AGREE AHEAD AIDER AISLE ALARM ALBUM ALERT ALGAE ALIBI ALIEN ALIGN ALIKE ALIVE
-      ALLAY ALLEY ALLOT ALLOW ALLOY ALOFT ALONE ALONG ALOOF ALOUD ALPHA ALTAR ALTER AMASS
-      AMAZE AMBER AMBLE AMEND AMISS AMONG AMPLE AMPLIFY AMUSE ANGEL ANGER ANGLE ANGRY ANGST
-      ANIME ANKLE ANNEX ANNOY ANNUL ANODE ANTIC ANVIL AORTA APART APHID APING APNEA APPLE
-      APPLY APRON APTLY ARBOR ARDOR ARENA ARGUE ARISE ARMOR AROMA AROUSE ARRAY ARROW ARSON
-      ARTSY ASCOT ASHEN ASIDE ASKED ASKEW ASPEN ASSAY ASSET ATOLL ATONE ATTIC AUDIO AUDIT
-      AUGUR AUNTY AVAIL AVERT AVIAN AVOID AWAIT AWAKE AWARD AWARE AWASH AWFUL AWKWARD AXIAL
-      AXIOM AZURE BACON BADGE BADLY BAGEL BAGGY BAKER BALER BALMY BANAL BANJO BARGE BARON
-      BASAL BASIC BASIL BASIN BASIS BASTE BATCH BATHE BATON BATTY BAWDY BAYOU BEACH BEADY
-      BEARD BEAST BEECH BEEFY BEFIT BEGAN BEGAT BEGET BEGIN BEGUN BEIGE BEING BELCH BELIE
-      BELLE BELLY BELOW BENCH BERET BERRY BERTH BESET BETEL BEVEL BEZEL BIBLE BICEP BIDDY
-      BIGOT BILGE BILLY BINGE BINGO BIOME BIRCH BIRTH BISON BITTY BLACK BLADE BLAME BLAND
-      BLANK BLARE BLAST BLAZE BLEAK BLEAT BLEED BLEEP BLEND BLESS BLIMP BLIND BLINK BLISS
-      BLITZ BLOAT BLOCK BLOKE BLOOD BLOOM BLOWN BLUER BLUFF BLUNT BLURB BLURT BLUSH BOARD
-      BOAST BOBBY BONEY BONGO BONUS BOOBY BOOST BOOTH BOOPY BOOZE BOOZY BORAX BORNE BOSOM
-      BOSSY BOTCH BOUGH BOULE BOUND BOWEL BOXER BRACE BRAID BRAIN BRAKE BRAND BRASH BRASS
-      BRAVE BRAVO BRAWL BRAWN BREAD BREAK BREED BRIAR BRIBE BRICK BRIDE BRIEF BRINE BRING
-      BRINK BRINY BRISK BROAD BROIL BROKE BROOD BROOK BROOM BROTH BROWN BRUNT BRUSH BRUTE
-      BUDDY BUDGE BUGGY BUGLE BUILD BUILT BULBS BULGE BULKY BULLY BUNCH BUNNY BURLY BURNT
-      BURST BUSED BUSHY BUYER BYLAW CABAL CABBY CABIN CABLE CACAO CACHE CACTI CADDY CADET
-      CAGEY CAIRN CAMEL CAMEO CANAL CANDY CANNY CANOE CANON CAPER CAPUT CARAT CARGO CAROL
-      CARRY CARVE CASTE CATCH CATER CATTY CAULK CAUSE CAVIL CEASE CEDAR CELLO CHAFE CHAFF
-      CHAIN CHAIR CHALK CHAMP CHANT CHAOS CHARD CHARM CHART CHASE CHASM CHEAP CHEAT CHECK
-      CHEEK CHEER CHESS CHEST CHICK CHIDE CHIEF CHILD CHILI CHILL CHIME CHINA CHIRP CHOCK
-      CHOIR CHOKE CHORD CHORE CHOSE CHUCK CHUMP CHUNK CHURN CHUTE CIDER CIGAR CINCH CIRCA
-      CIVIC CIVIL CLACK CLAIM CLAMP CLANG CLANK CLASH CLASP CLASS CLEAN CLEAR CLEAT CLEFT
-      CLERK CLICK CLIFF CLIMB CLING CLINK CLOAK CLOCK CLONE CLOSE CLOTH CLOUD CLOUT CLOVE
-      CLOWN CLUBS CLUCK CLUED CLUMP CLUNG COACH COAST COBRA COCOA COLON COLOR COMBO COMER
-      COMET COMFY COMIC COMMA CONCH CONDO CONIC COOED COOKE COPSE CORAL CORED CORER CORNY
-      COUCH COUGH COULD COUNT COUPE COURT COVEN COVER COVET COVEY COWER COYLY CRACK CRAFT
-      CRAMP CRANE CRANK CRASH CRASS CRATE CRAVE CRAWL CRAZE CRAZY CREAK CREAM CREDO CREED
-      CREEK CREEP CREME CREPE CREPT CRESS CREST CRICK CRIED CRIER CRIME CRIMP CRISP CROAK
-      CROFT CRONE CRONY CROOK CROON CROSS CROUP CROWD CROWN CRUDE CRUEL CRUMB CRUMP CRUSH
-      CRUST CRYPT CUBIC CUMIN CURIO CURLY CURRY CURSE CURVE CURVY CUSHY CUTER CUTIE CYBER
-      CYCLE CYNIC DADDY DAILY DAIRY DAISY DALLY DANCE DANDY DATED DATER DEALT DEATH DEBAR
-      DEBIT DEBUG DEBUT DECAL DECAY DECOR DECOY DECRY DEFER DEIGN DEITY DELAY DELTA DELVE
-      DEMON DEMUR DENIM DENSE DEPOT DEPTH DERBY DETER DETOX DEUCE DEVIL DIARY DICEY DIGIT
-      DILLY DIMLY DINER DINGO DINGY DIODE DIRGE DIRTY DISCO DITCH DITTO DITTY DIVER DIZZY
-      DODGE DODGY DOGMA DOILY DOING DOLLY DOLOR DONOR DONUT DOPEY DOUBT DOUGH DOWDY DOWEL
-      DOWRY DOZEN DRAFT DRAIN DRAKE DRAMA DRANK DRAPE DRAWL DRAWN DREAD DREAM DRESS DRIED
-      DRIER DRIFT DRILL DRINK DRIVE DROIT DROLL DRONE DROOL DROOP DROSS DROVE DROWN DRUID
-      DRUNK DRYER DRYLY DUCHY DULLY DUMMY DUMPS DUMPY DUNCE DUSKY DUSTY DUTCH DUvet DWARF
-      DWELL DWELT DYING EAGER EAGLE EARLY EARTH EASEL EATEN EATER EBONY ECLAT EDICT EDIFY
-      EERIE EGRET EIGHT EJECT EKING ELATE ELBOW ELDER ELECT ELEGY ELFIN ELIDE ELITE ELOPE
-      ELUDE EMAIL EMBED EMBER EMCEE EMERY EMOJI EMPIR EMPTy ENACT ENDOW ENEMA ENEMY ENJOY
-      ENNUI ENSUE ENTER ENTRY ENVOY EPOCH EPOXY EQUAL EQUIP ERASE ERECT ERGOT ERODE ERROR
-      ERUPT ESSAY ETHER ETHIC ETHOS ETUDE EVADE EVENT EVERY EVICT EVOKE EXACT EXALT EXCEL
-      EXERT EXILE EXIST EXPEL EXTOL EXTRA EXUDE EXULT EYING FABLE FACET FAINT FAIRY FAITH
-      FALSE FANCY FANNY FARCE FATAL FATTY FAULT FAUNA FAVOR FEAST FECAL FEIGN FELLA FELON
-      FEMME FEMUR FENCE FERAL FERRY FETAL FETCH FETID FETUS FEVER FEWER FIBER FICUS FIELD
-      FIEND FIERY FIFTH FIFTY FIGHT FILCH FILET FILLY FILMY FILTH FINAL FINCH FINER FIRST
-      FISHY FIXER FIZZY FJORD FLACK FLAIL FLAIR FLAKE FLAKY FLAME FLANK FLARE FLASH FLASK
-      FLECK FLEET FLESH FLICK FLIER FLING FLINT FLIRT FLOAT FLOCK FLOOD FLOOR FLORA FLOSS
-      FLOUR FLOUT FLOWN FLUFF FLUID FLUKE FLUME FLUNG FLUNK FLUSH FLUTE FOAMY FOCAL FOCUS
-      FOGGY FOIST FOLIO FOLKS FOLLY FORAY FORCE FORGE FORGO FORTE FORTH FORTY FORUM FOUND
-      FOYER FRAIL FRAME FRANK FRAUD FREAK FREED FREER FRESH FRIAR FRICTION FRIDGE FRIED
-      FRILL FRISK FRITZ FRIZZ FROCK FROND FRONT FROST FROTH FROWN FROZE FRUIT FUDGE FUGUE
-      FULLY FUNGI FUNKY FUNNY FUROR FURRY FUSSY FUZZY GAFFE GAILY GAMER GAMMA GAMUT GAPER
-      GAPPY GARDE GARish GARLIC GASPY GASSY GATED GATER GAUDY GAUGE GAUNT GAUZE GAVEL GAWKY
-      GAYER GAYLY GAZER GECKO GEEKY GEESE GENIE GENRE GHOST GHOUL GIANT GIDDY GIPSY GIRLY
-      GIRTH GIVEN GIVER GLADE GLAND GLARE GLASS GLAZE GLEAM GLEAN GLIDE GLINT GLOSS GLOVE
-      GLYPH GNARL GNASH GNOME GODLY GOING GOLEM GOLLY GONAD GONER GOODY GOOEY GOOFY GOOSE
-      GORGE GORSE GOUGE GOURD GRACE GRADE GRAFT GRAIL GRAIN GRAND GRANT GRAPE GRAPH GRASP
-      GRASS GRATE GRAVE GRAVY GRAZE GREAT GREED GREEN GREET GRIEF GRILL GRIME GRIMY GRIND
-      GRIPE GROAN GROIN GROOM GROPE GROSS GROUP GROUT GROVE GROWL GROWN GRUEL GRUFF GRUMP
-      GRUNT GUANO GUARD GUAVA GUESS GUEST GUIDE GUILD GUILE GUILT GUISE GULCH GULLY GUMBO
-      GUMMY GUPPY GURU GUSTO GUSTY GYPSY HABIT HAIRY HALAL HALVE HANDY HAPPY HARDY HAREM
-      HARPY HARRY HARSH HASTE HASTY HATCH HATER HAUNT HAVEN HAVOC HAWKS HAZEL HEADY HEARD
-      HEART HEATH HEAVE HEAVY HEDGE HEFTY HEIST HELIX HELLO HENCE HERON HERSH HIBER HICKY
-      HIDAL HIDER HIGHS HILLY HILTY HINGE HINNY HINTS HIPPO HIPPY HIRED HITCH HOARD HOBBY
-      HOIST HOKUM HOLLY HOMER HOMES HOMEY HONED HONEY HONOR HOOCH HOODW HOOEY HOOKY HOOPS
-      HOOTY HORDE HORNY HORSE HOTEL HOTLY HOUND HOUSE HOVEL HOVER HOWDY HUMAN HUMID HUMOR
-      HUMPH HUMUS HUNCH HUNKY HURRY HUSKY HUSSY HUTCH HYDRO HYENA HYMEN HYMNS HYPER ICING
-      IDEAL IDIOM IDIOT IDLER IDYLL IGLOO ILEUM IMAGE IMBUE IMPEL IMPLY INANE INBOX INCUR
-      INDEX INEPT INERT INFER INFIX INFRA INGOT INLAY INLET INNER INPUT INTER INTRO IONIC
-      IRATE IRISH IRONY ISLET ISSUE ITCHY IVORY JAUNT JAZZY JELLY JENNY JERKY JERRY JESTS
-      JETTY JEWEL JIFFY JIHAD JIMMY JINGO JINKS JIVED JIVES JOINT JOIST JOKER JOLLY JOUST
-      JUDGE JUICE JUICY JUMBO JUMPY JUNCO JUNTA JUNTO JUROR KAPPA KARMA KAYAK KAZOO KEBAB
-      KHAKI KINKY KIOSK KITTY KNACK KNAVE KNEAD KNEED KNEEL KNELT KNIFE KNOCK KNOLL KNOWN
-      KOALA KRILL LABEL LABOR LACEY LACKS LADEN LADLE LAGER LAITY LANCE LANKY LAPEL LAPSE
-      LARGE LARVA LASSO LATCH LATER LATHE LATTE LAUGH LAYER LEACH LEAFY LEAKY LEANT LEAPT
-      LEARN LEASE LEASH LEAST LEAVE LEDGE LEECH LEERY LEFTY LEGAL LEGGY LEMMA LEMON LEMUR
-      LEPER LEVEL LEVER LIBEL LIEGE LIGHT LIKEN LILAC LIMBO LIMIT LINEN LINER LINGO LIPID
-      LITHE LIVER LIVID LLAMA LOAMY LOATH LOBBY LOCAL LOCKS LOCUS LODGE LOFTY LOGIC LOGIN
-      LOOPY LOOSE LORIS LOSER LOTTO LOTUS LOUSE LOUVRE LOVER LOWER LOWLY LOYAL LUCID LUCKY
-      LUMEN LUMPY LUNAR LUNCH LUNGE LUPUS LURCH LUREL LURID LUSTY LUTES LYING LYMPH LYNCH
-      LYRIC MACAW MACHO MACRO MADAM MADLY MAFIA MAGIC MAGMA MAIZE MAJOR MAKER MAMBO MAMMA
-      MAMMY MANGA MANGE MANGO MANGY MANIA MANIC MANLY MANOR MAPLE MARCH MAREH MARRY MARSH
-      MASON MASSE MATCH MATEY MAUVE MAXIM MAYBE MAYOR MEALY MEANT MEATY MECUM MEDAL MEDIA
-      MEDIC MELEE MELON MERCY MERGE MERIT MERRY METAL METER METRO MICRO MIDGE MIDST MIGHT
-      MILCH MILKY MIMIC MINCE MINER MINIM MINOR MINTY MINUS MIRTH MISER MISSY MOCHA MODAL
-      MODEL MODEM MOGUL MOIST MOLAR MOLDY MONEY MONTH MOODY MOOSE MOPED MORAL MORAY MOREL
-      MORON MORPH MOSSY MOTEL MOTIF MOTOR MOTTO MOULT MOUND MOUNT MOURN MOUSE MOUSY MOUTH
-      MOVER MOVIE MOWER MUCUS MUDDY MULCH MUMMY MUNCH MURAL MURKY MUSHY MUSIC MUSKY MUSTY
-      MYRRH NADIR NAIVE NANNY NASAL NASTY NATAL NAVAL NAVEL NEEDY NEIGH NERDY NERVE NEVER
-      NEWER NEWLY NICER NICHE NIECE NIGHT NINJA NINNY NINTH NITRO NOBLE NOBLY NOISE NOISY
-      NOMAD NOOSE NORTH NOSEY NOTCH NOTED NOVEL NUDGE NURSE NUTTY NYLON NYMPH OAFISH OAKEN
-      OASIS OBESE OCCUR OCEAN OCTET ODDLY ODORS OFFAL OFFER OFTEN OILED OLDER OLIVE OMBRE
-      OMEGA ONION ONSET OPERA OPINE OPIUM OPTIC ORBIT ORDER ORGAN OTHER OTTER OUGHT OUNCE
-      OUTDO OUTER OUTGO OVARY OVATE OVERT OVINE OVULE OWING OWNER OXIDE OZONE PADDY PAGAN
-      PAINT PALER PALSY PANEL PANIC PANSY PAPAL PAPER PARER PARKA PARRY PARSE PARTY PASTA
-      PASTE PASTY PATCH PATIO PATSY PATTY PAUSE PAYEE PAYER PEACE PEACH PEARL PECAN PEDAL
-      PENAL PENCE PENNE PENNY PERCH PERIL PERKY PESKY PESTO PETAL PETIT PETTY PHASE PHONE
-      PHONY PHOTO PIANO PICKY PIECE PIETY PIGGY PILAF PILEH PILLOW PILOT PINCH PINEY PINKO
-      PINTO PINUP PIOUS PIPED PIPER PIQUE PITCH PITHY PITON PIXEL PIXIE PIZZA PLACE PLAID
-      PLAIN PLAIT PLANE PLANK PLANT PLATE PLAZA PLEAD PLEAT PLEBE PLIED PLIER PLUCK PLUMB
-      PLUME PLUMP PLUNK PLUSH POACH PODIUM POESY POINT POISE POKER POLAR POLKA POLYP POOCH
-      POPPY PORCH POSER POSIT POSSE POUCH POUND POUTY POWER PRANK PRAWN PREEN PRESS PRICE
-      PRICK PRIDE PRIED PRIME PRIMO PRIMP PRINT PRIOR PRISM PRIVY PRIZE PROBE PROEM PROLE
-      PRONE PRONG PROOF PROSE PROUD PROVE PROWL PROXY PRUDE PRUNE PSALM PUBIC PUDGY PUFFY
-      PUGIL PULPY PULSE PUNCH PUPAE PUPIL PUPPY PUREE PURER PURGE PURSE PUSHY PUTTY PYGMY
-      QUACK QUAFF QUAIL QUALM QUARK QUART QUASH QUASI QUEEN QUEER QUELL QUERY QUEST QUEUE
-      QUICK QUIET QUILL QUILT QUIRK QUITE QUOTA QUOTE QUOTH RABBI RABID RACER RADAR RADII
-      RADIO RADIX RADON RAFFLE RAGED RAGER RAINY RAISE RAJAH RALLY RALPH RAMEN RANCH RANDY
-      RANGE RAPID RARER RASPY RATIO RATTY RAVEN RAYON RAZOR REACH REACT READY REALM REARM
-      REBAR REBEL REBUS REBUT RECAP RECUR REDID REDOX REEDS REEDY REFER REFIT REGAL REHAB
-      REIGN REINS RELAX RELAY RELIC REMIT REMIX RENAL RENEW REPAY REPEL REPLY RERUN RESIN
-      RETCH RETRO RETRY REUSE REVEL REVUE RHINO RHYME RIDER RIDGE RIFLE RIGHT RIGID RIGOR
-      RINSE RIPEN RIPER RISEN RISER RISKY RIVAL RIVER RIVET ROACH ROAST ROBIN ROBOT ROCKY
-      RODEO ROGER ROGUE ROLEX ROOMA ROOMY ROOST ROTOR ROUGE ROUGH ROUND ROUSE ROUTE ROVER
-      ROWDY ROWEL ROYAL RUDDY RUDER RUGBY RULER RUMBA RUMMY RUMOR RUPTURE RURAL RUSTY SADLY
-      SAFER SAINT SALAD SALEM SALLE SALLY SALON SALSA SALTY SALVE SALVO SANDY SANER SAPPY
-      SASSY SATAY SATED SATIN SATYR SAUCE SAUCY SAUNA SAUTE SAVED SAVER SAVOR SAVVY SCALD
-      SCALE SCALP SCALY SCAMP SCANT SCARE SCARF SCARY SCENE SCENT SCHWA SCOFF SCOLD SCONE
-      SCOOP SCOPE SCORE SCORN SCOUT SCOWL SCRAM SCRAP SCREE SCREW SCRUB SCRUM SCUBA SEDGE
-      SEEDY SEGUE SEIZE SEMEN SENSE SEPIA SERIF SERUM SERVE SEVEN SEVER SEWED SHACK SHADE
-      SHADY SHAFT SHAKE SHAKY SHALL SHAME SHANK SHAPE SHARD SHARE SHARK SHARP SHAVE SHAWL
-      SHEAF SHEAR SHEDD SHEEN SHEEP SHEER SHEET SHEIK SHELF SHELL SHIED SHIFT SHILL SHINE
-      SHINY SHIRE SHIRK SHIRT SHOAL SHOCK SHOED SHOER SHONE SHOOK SHOOT SHORE SHORN SHORT
-      SHOUT SHOVE SHOWN SHOWY SHREW SHRUB SHRUG SHUCK SHUNT SHUSH SHYLY SIEGE SIEVE SIGHT
-      SIGMA SILKY SILLY SILTY SINCE SINEW SINGE SIREN SISSY SITAR SIXTH SIXTY SIZED SKATE
-      SKEAN SKEET SKEIN SKELF SKEWS SKIDS SKIER SKIFF SKILL SKIMP SKIRT SKITS SKULK SKULL
-      SKUNK SLABS SLACK SLAIN SLAKE SLANG SLANT SLAPS SLASH SLATE SLAVE SLEDS SLEEK SLEEP
-      SLEET SLEPT SLICE SLICK SLIDE SLIME SLIMY SLING SLINK SLIPS SLITS SLOAN SLOBS SLOES
-      SLOGS SLOPE SLOPS SLOSH SLOTH SLOTS SLOWS SLUGS SLUMP SLUMS SLUNG SLUNK SLURP SLUSH
-      SLUTS SLYLY SMACK SMALL SMART SMASH SMEAR SMELL SMELT SMILE SMIRK SMITE SMITH SMOCK
-      SMOKE SMOKY SMOLT SMORE SMOTE SNACK SNAFU SNAGS SNAIL SNAKE SNAKY SNAPS SNARE SNARL
-      SNEAK SNEER SNIDE SNIFF SNIPE SNIPS SNITS SNOBS SNOOD SNOOK SNOOP SNORE SNORT SNOUT
-      SNOWS SNOWY SNUBS SNUCK SNUFF SOAKS SOAPS SOAPY SOARS SOBER SOCKS SODAS SOFAS SOFTY
-      SOGGY SOILS SOLAR SOLED SOLID SOLOS SOLVE SONAR SONIC SOOTH SOOTY SOPHY SORRY SORTA
-      SOULS SOUND SOUPS SOUPY SOURS SOUTH SOWER SPACE SPADE SPANK SPANS SPARE SPARK SPARS
-      SPASM SPATE SPATS SPAWN SPEAK SPEAR SPECK SPECS SPEED SPELL SPEND SPENT SPERM SPICE
-      SPICY SPIED SPIEL SPIES SPIKE SPIKY SPILL SPILT SPINE SPINY SPIRE SPITE SPITS SPLAT
-      SPLIT SPOIL SPOKE SPOOF SPOOK SPOOL SPOON SPORE SPORT SPOTS SPOUT SPRAY SPREE SPRIG
-      SPUDS SPUNK SPURN SPURS SPURT SQUAB SQUAD SQUAT SQUAW SQUIB SQUID STABS STACK STAFF
-      STAGE STAGS STAID STAIN STAIR STAKE STALE STALK STALL STAMP STAND STANK STAPH STARE
-      STARK STARS START STASH STATE STATS STAVE STAYS STEAD STEAK STEAL STEAM STEED STEEL
-      STEEP STEER STEMS STENT STEPS STERN STEWS STICK STIFF STILL STILT STING STINK STINT
-      STIRS STOAT STOCK STOIC STOKE STOLE STOMP STONE STONY STOOD STOOL STOOP STOPS STORE
-      STORK STORM STORY STOUP STOUT STOVE STOWS STRAP STRAW STRAY STROP STRUM STRUT STUBS
-      STUCK STUDS STUDY STUFF STUMP STUNG STUNK STUNT STYES STYLE STYLI SUAVE SUBS SUCKS
-      SUDSY SUEDE SUGAR SUING SUITE SUITS SULKS SULKY SULLY SUMAC SUMMA SUMPS SUNNY SUPER
-      SURER SURFS SURGE SURLY SUSHI SWABS SWAGS SWAIN SWALE SWAMI SWAMP SWANG SWANK SWANS
-      SWAPS SWARM SWART SWATH SWATS SWAYS SWEAR SWEAT SWEDE SWEEP SWEET SWELL SWEPT SWIFT
-      SWIGS SWILL SWIMS SWINE SWING SWIPE SWIRL SWISH SWISS SWOBS SWOON SWOOP SWOPS SWORD
-      SWORE SWORN SWUNG SYLPH SYNOD SYRUP TABBY TABLE TABOO TACIT TACKS TACKY TACOS TAFFY
-      TAILS TAINT TAKEN TAKER TAKES TALES TALKS TALLY TALON TAMED TAMER TAMPS TANGO TANGS
-      TANGY TANKS TANSY TAPAS TAPED TAPER TAPES TAPIR TARDS TARES TARGE TARNS TAROT TARPS
-      TARRY TARTS TASKS TASTE TASTY TATTY TAUNT TAUPE TAWNY TAXED TAXER TAXES TAXIS TEACH
-      TEAKS TEALS TEAMS TEARS TEARY TEASE TEATS TECHS TECHY TEDDY TEEMS TEENS TEENY TEETH
-      TELLS TEMPI TEMPO TEMPS TENCH TENDS TENET TENOR TENSE TENTH TENTS TENTY TEPEE TEPID
-      TERMS TERNS TERRA TERSE TESTS TESTY TETRA TEXTS THANK THARS THAWS THEFT THEIR THEME
-      THENS THERE THESE THETA THEWS THICK THIEF THIGH THINE THING THINK THIRD THONG THORN
-      THOSE THREE THREW THROB THROE THROW THRUM THUGS THUMB THUMP THUNK TIARA TIBIA TICKS
-      TIDAL TIDED TIDES TIERS TIGER TIGHT TILDE TILED TILER TILES TILLS TILTH TILTS TIMED
-      TIMER TIMES TIMID TINCT TINED TINES TINGE TINGS TINNY TINTS TIPPY TIPSY TIRED TIRES
-      TIROS TITAN TITCH TITHE TITLE TITRE TOADS TOADY TOAST TODAY TODDY TOFFS TOFFY TOGAS
-      TOILS TOKED TOKEN TOKES TOLAN TOLAR TOLES TOLLS TOLUS TOMBS TOMES TONAL TONED TONER
-      TONES TONEY TONGA TONGS TONIC TONNE TONUS TOOKS TOOLS TOONS TOOTH TOOTS TOPAZ TOPED
-      TOPEE TOPER TOPES TOPIC TOPOI TOPOS TORAH TORCH TORCS TORES TORIC TORII TOROS TOROT
-      TORRS TORSE TORSI TORTS TOSSY TOTAL TOTED TOTEM TOTER TOTES TOUCH TOUGH TOURS TOUTS
-      TOWED TOWEL TOWER TOWIE TOWNS TOXIC TOXIN TOYED TOYER TRACT TRADE TRAIL TRAIN TRAIT
-      TRAMP TRAMS TRANK TRANQ TRANS TRAPS TRASH TRAVE TRAWL TRAYS TREAD TREAT TREED TREES
-      TREKS TREND TRESS TREST TRETS TREWS TREYS TRIAD TRIAL TRIBS TRICE TRICK TRIED TRIER
-      TRIES TRIGS TRILL TRIMS TRINE TRIOS TRIPA TRIPE TRIPS TRITE TROLL TROMP TRONA TRONE
-      TROOP TROPE TROTH TROTS TROUT TROVE TROWS TRUCE TRUCK TRUED TRUER TRUES TRULY TRUMP
-      TRUNK TRUSS TRUST TRUTH TRYMA TSKED TUBAE TUBAL TUBAS TUBBY TUBED TUBER TUBES TUCKS
-      TUFAS TUFFS TUFTS TUFTY TULES TULIP TULLE TUMID TUMMY TUMOR TUNAS TUNED TUNER TUNES
-      TUNGS TUNIC TUNNY TUPIK TUQUE TURBO TURDS TURFS TURFY TURKS TURNS TURPS TUSKS TUTOR
-      TWAIN TWANG TWATS TWEAK TWEED TWEEL TWEEN TWEET TWERP TWICE TWIGS TWILL TWINE TWINK
-      TWINS TWINY TWIRL TWIRP TWIST TWITS TWIXT TYING TYKES TYLER TYMES TYNES TYPES TYPOS
-      TYPPY TYRER TYRES TYROS TZARS UDDER UDONH UGLIE UGLYH UKASE ULANB ULCER ULLAG ULNAE
-      ULNAR ULUHS ULULU UMAMI UMBEL UMBER UMBOS UMPED UNAPT UNARM UNARY UNWED UNZIP UPBOW
-      UPBYE UPDOZ UPDRA UPDRY UPECK UPEND UPHAZ UPHILL UPHOLD UPLIT UPMOST UPONH UPPER
-      UPPRO UPRAN UPSET UPSID UPTER UPTIE URATE URBAN URDOS UREAS URGED URGER URGES URIAL
-      URINE URNSV URSID USAGE USERS USHER USING USQUE USUAL USURP USURY UTTER UVULA VACUA
-      VACUO VAGUE VAILS VAINL VALES VALET VALID VALOR VALUE VALVE VAMPS VANDA VANED VANES
-      VANGS VAPID VAPOR VARAS VARIA VARIX VARNA VARUS VASES VASTS VASTY VATIC VAULT VAUNT
-      VEALS VEALY VECCH VECTO VEDAS VEDIC VEERS VEERY VEGAN VEILS VEINS VEINY VELAR VELDS
-      VELDT VELUM VENAE VENAL VENDS VENGE VENIN VENOM VENTS VENUE VERBS VERGE VERSE VERSO
-      VERST VERTU VERVE VESTS VETCH VEXED VEXER VEXES VIAED VIAES VIAND VIBES VICAR VICES
-      VIDEO VIERS VIEWS VIEWY VIGAS VIGIL VIGOR VILER VILLA VILLI VIMEN VINAL VINAS VINCA
-      VINED VINES VINIC VINOS VINYL VIOLA VIOLS VIPER VIRAL VIREO VIRES VIRGA VIRGO VIRID
-      VIRLS VIRTU VIRUS VISAS VISED VISES VISIT VISOR VISTA VITAE VITAL VITAS VITTA VIVAS
-      VIVID VIXEN VIZIR VIZOR VOCAB VOCAL VOCES VODKA VODOU VOGUE VOICE VOIDH VOILA VOILE
-      VOLAR VOLED VOLES VOLET VOLKS VOLTA VOLTE VOLTI VOLTS VOMER VOMIT VOTED VOTER VOTES
-      VOUCH VOWED VOWEL VOWLS VOXEL VRAIC VRILS VROUW VUGGS VUGGY VULGO VULNA VULVA WACED
-      WACES WACKO WACKS WACKY WADED WADER WADES WADIS WAFER WAFTS WAGED WAGER WAGES WAGON
-      WAIFS WAILS WAINA WAINS WAIRS WAIST WAITS WAIVE WAKED WAKEN WAKER WAKES WALED WALES
-      WALKS WALLA WALLS WALLY WALTZ WAMES WAMUS WANDS WANED WANES WANEY WANKY WANLE WANLY
-      WANTS WARDS WARED WARES WARMS WARNS WARPS WARTS WARTY WASHY WASPS WASPY WASTS WATCH
-      WATER WATTS WAUKS WAULS WAURS WAVES WAVYH WAWLS WAXED WAXEN WAXER WAXES WEALD WEALS
-      WEANS WEARS WEARY WEAVE WEBBY WEBER WEDGE WEDGY WEEDS WEEDY WEEKS WEELS WEENS WEEPS
-      WEEPY WEERS WEEST WEETS WEFTS WEIGH WEIRD WEIRS WEKAS WELCH WELDS WELKS WELLS WELDS
-      WELSH WELTS WENDS WENNY WESTS WETLY WHACK WHALE WHAMS WHANG WHAPS WHARF WHATA WHATS
-      WHEAL WHEAT WHEEL WHEEN WHEEP WHELK WHELM WHELP WHERE WHETS WHEWS WHEYS WHICH WHIDS
-      WHIFF WHIGS WHILE WHIMS WHINE WHINY WHIPS WHIPT WHIRL WHIRR WHIRS WHIST WHITE WHITS
-      WHITY WHIZZ WHOAS WHOLE WHOMP WHOOP WHOPS WHORE WHORL WHOSE WHOSO WHUMP WHUPS WICKS
-      WIDEN WIDER WIDES WIDOW WIDTH WIELD WIFED WIFES WIFEY WIFTY WIGAN WIGGY WIGHT WILCO
-      WILDS WILED WILES WILLS WILLY WILTS WIMPS WIMPY WINCE WINCH WINDS WINDY WINED WINER
-      WINES WINEY WINGE WINGS WINGY WINKS WINNS WINOS WINZE WIPED WIPER WIPES WIRED WIRER
-      WIRES WIRRA WIRRI WIRRS WIRRY WISER WISES WISHA WISPS WISPY WISTS WITAN WITCH WITED
-      WITES WITHS WITHY WITTI WITYA WIVED WIVER WIVES WIZEn WIZEN Woads WOBLE WOCKS WODGE
-      WOEFS WOGUL WOIDS WOINS WOKEN WOKER WOKES WOLDS WOLFS WOMAN WOMBS WOMBY WOMEN WOMYN
-      WONGA WONKS WONKY WONTS WOODS WOODY WOOED WOOER WOOFS WOOLD WOOLS WOOLY WOONS WOOPS
-      WOOSH WOOTZ WORDS WORDY WORKS WORLD WORMS WORMY WORSE WORST WORTH WORTS WOULD WOUND
-      WOVEN WOWED WOWSE WRACK WRANG WRAPS WRAPT WRATH WREAK WRECK WRENS WREST WRICK WRIED
-      WRIER WRIES WRING WRIST WRITE WRITS WRONG WROTE WROTH WRUNG WRYER WRYLY WUDUS WURST
-      WUSSY WUXIA XYLIC XYLOL XYLOS YACHT YACKS YAFFS YAGIS YAHWE YAKOW YALAS YALEL YAMEN
-      YAMPH YAMUN YANGS YANKS YAPOK YAPON YAPPS YARDS YARER YARNS YAUDS YAULD YAUPS YAWED
-      YAWEY YAWLS YAWNS YAWPS YCLAD YDECK YEARN YEAST YEBOH YECCH YECHS YECHY YECKS YELKS
-      YELLS YELMS YELPS YENTA YENTE YERBA YERKS YESES YETIS YETTSS YEUKS YEUKY YIELD YIKES
-      YILLS YINCE YIPES YIRDS YIRRS YIRTH YITES YITIE YLEM'S YLKES YLKS' YOBBO YOBIS YOCKS
-      YODEL YODHS YODLE YOGAS YOGEE YOGHS YOGIC YOGIN YOGIS YOICK YOJANA YOKED YOKEL YOKER
-      YOKES YOLKS YOLKY YOMIM YOMPS YONIC YONIS YONKS YOOHO YOOLS YOOPS YORES YORKS YORUB
-      YOUSE YOUTH YOWED YOWES YOWIE YOWLS YUCCA YUCCH YUCKS YUCKY YUFTS YUFTY YUGAS YUKED
-      YUKES YUKKO YUKOS YULAN YULES YUMMO YUMMY YUMPS YUPON YUPPY YURTA YURTS YUZUS ZAIRE
-      ZAMAK ZAMIA ZANZA ZAPED ZAPES ZAPPY ZARFS ZEALS ZEBEC ZEBRA ZEBUB ZEBUS ZEDAS ZEDOS
-      ZEE'S ZEES' ZEKES ZELOS ZEMIS ZEMOR ZEPAS ZEPEL ZEPPO ZEPPS ZERDA ZEROS ZESTS ZESTY
-      ZETAS ZEXES ZIBET ZIFFS ZILLS ZINCO ZINCS ZINCY ZINED ZINES ZINGS ZINGY ZINKE ZINKS
-      ZIPED ZIPER ZIPES ZIRAM ZITIS ZITTS ZIZEL ZIZIT ZOA'S ZOBOS ZOCKS ZOEAE ZOEAL ZOEAS
-      ZOGEA ZOMBI ZONAE ZONAL ZONED ZONER ZONES ZONKS ZOOEA ZOOID ZOOKS ZOOMS ZOONS ZOOTY
-      ZOPPI ZORIL ZORIS ZOUKS ZOWEE ZUZIM ZYGAL ZYGOS ZYGOT ZYMES ZYMIC ZYMIN ZYMIT ZYMOS
-      ZYMUR ZYTHS
-    `;
+    const WORD_LIST = (
+      "ABOUT ABOVE ABUSE ACTOR ACUTE ADMIT ADOPT ADULT AFTER AGAIN AGENT AGREE AHEAD ALARM ALBUM ALERT ALIEN ALIGN ALIKE ALIVE ALLOW ALONE ALONG ALTER AMBER AMISS AMONG AMPLE ANGEL ANGER ANGLE ANGRY APART APPLE APPLY ARENA ARGUE ARISE ARMOR ARRAY ARROW ASIDE ASSET ATLAS AUDIO AUDIT AVOID AWAKE AWARD AWARE AWFUL " +
+      "BADGE BADLY BAKER BASES BASIC BASIN BASIS BEACH BEARD BEAST BEGAN BEGIN BEING BELLY BELOW BENCH BERRY BIRTH BLACK BLADE BLAME BLANK BLAST BLEED BLEND BLESS BLIND BLINK BLOCK BLOOD BLOOM BLOWN BLUES BOARD BOAST BONUS BOOTH BOUND BRAIN BRAKE BRAND BRASS BRAVE BREAD BREAK BREED BRICK BRIDE BRIEF BRING BROAD BROKE BROOK BROWN BRUSH BUILD BUILT BUNCH BURST BUYER " +
+      "CABIN CABLE CALLS CANAL CANDY CARGO CARRY CARVE CATCH CAUSE CEDAR CHAIN CHAIR CHALK CHAMP CHANT CHAOS CHARM CHART CHASE CHEAP CHEAT CHECK CHEEK CHEER CHESS CHEST CHIEF CHILD CHILL CHIME CHINA CHORD CHOSE CHUNK CIDER CIGAR CLAIM CLASH CLASS CLEAN CLEAR CLERK CLICK CLIFF CLIMB CLING CLOCK CLOSE CLOTH CLOUD CLOWN CLUBS CLUCK CLUES COACH COAST COBRA COLOR COMET COMIC CONDO CORAL COUCH COULD COUNT COURT COVER CRACK CRAFT CRANE CRASH CRATE CRAWL CRAZY CREAM CREEK CREST CRISP CROSS CROWD CROWN CRUDE CRUEL CRUSH CRUST CUBIC CURVE CYCLE " +
+      "DAILY DAIRY DANCE DATED DEALT DEATH DEBUT DECAY DECOR DELAY DELTA DENSE DEPOT DEPTH DERBY DETER DEVIL DIARY DIGIT DINER DIRTY DISCO DITCH DIVER DIZZY DODGE DOING DONOR DOUBT DOUGH DOZEN DRAFT DRAIN DRAMA DRANK DRAPE DRAWN DREAD DREAM DRESS DRIED DRIFT DRILL DRINK DRIVE DROIT DRONE DROVE DROWN DRUMS DRUNK DRYER DULY DUNES DUSTY DWARF DWELL DYING " +
+      "EAGER EAGLE EARLY EARTH EASEL EIGHT ELBOW ELDER ELECT ELITE EMAIL EMBED EMBER EMPTY ENACT ENDOW ENEMY ENJOY ENTER ENTRY EQUAL EQUIP ERASE ERROR ERUPT ESSAY ETHIC EVADE EVENT EVERY EXACT EXALT EXILE EXIST EXTRA FABLE FACET FAITH FALSE FANCY FAULT FAVOR FEAST FEWER FIBER FIELD FIERY FIFTH FIFTY FIGHT FINAL FIRST FIXED FLAME FLANK FLARE FLASH FLASK FLEET FLESH FLICK FLIER FLING FLINT FLOAT FLOCK FLOOD FLOOR FLORA FLOUR FLOWN FLUID FLUKE FLUNG FLUSH FLUTE FOAMY FOCUS FOGGY FOLLY FORCE FORGE FORTH FORTY FORUM FOUND FRAME FRANK FRAUD FREAK FRESH FRIED FRONT FROST FROWN FROZE FRUIT FULLY FUNGI FUNNY " +
+      "GAUGE GHOST GIANT GIVEN GLADE GLAND GLARE GLASS GLAZE GLEAM GLIDE GLINT GLOBE GLOOM GLORY GLOSS GLOVE GLYPH GOING GRACE GRADE GRAIN GRAND GRANT GRAPE GRAPH GRASP GRASS GRATE GRAVE GRAVY GREAT GREED GREEN GREET GRIEF GRILL GRIND GROAN GROOM GROSS GROUP GROVE GROWL GROWN GUARD GUESS GUEST GUIDE GUILD GUILT GUISE " +
+      "HABIT HAPPY HARDY HARSH HASTE HASTY HATCH HAVEN HEADY HEARD HEART HEATH HEAVY HEDGE HEIST HELIX HELLO HENCE HERBS HINGE HIPPO HOARD HOBBY HOIST HONEY HONOR HORDE HORSE HOTEL HOUND HOUSE HOVER HUMAN HUMID HUMOR HURRY HUSKY HYPER ICING IDEAL IDIOM IDIOT IDLER IGLOO IMAGE IMPLY INCUR INDEX INERT INFECT INFER INLET INNER INPUT INTER INTRO IONIC IRATE IRONY ISLET ISSUE ITCHY IVORY " +
+      "JELLY JERKY JEWEL JOINT JOIST JOKER JOLLY JOUST JUDGE JUICE JUICY JUMBO JUMPY JUNKY JUROR KAYAK KEBAB KETCH KHAKI KIOSK KNACK KNEAD KNEEL KNELL KNELT KNIFE KNOCK KNOLL KNOWN KOALA KRILL " +
+      "LABEL LABOR LADEN LADLE LAGER LANCE LANKY LAPSE LARGE LARVA LASER LASSO LATCH LATER LATHE LATTE LAUGH LAYER LEACH LEAFY LEAKY LEANT LEAPT LEARN LEASE LEASH LEAST LEAVE LEDGE LEECH LEGAL LEMON LEMUR LEVEL LEVER LIBEL LIEGE LIGHT LIKEN LILAC LIMBO LIMIT LINEN LINER LINGO LIPID LITHE LIVER LIVID LLAMA LOBBY LOCAL LOCUS LODGE LOFTY LOGIC LOGIN LOOPY LOOSE LORRY LOTUS LOUSY LOUSE LOVER LOWER LOYAL LUCID LUCKY LUMEN LUMPY LUNAR LUNCH LUNGE LURCH LYING LYMPH LYRIC " +
+      "MACHO MACRO MADAM MADLY MAFIA MAGIC MAGMA MAIZE MAJOR MAKER MAMBA MAMBO MAMMA MANGA MANGO MANIA MANIC MANLY MANOR MAPLE MARCH MARRY MARSH MASON MATCH MATTY MAXIM MAYBE MAYOR MEALY MEANT MEATY MEDAL MEDIA MEDIC MELEE MELON MERCY MERGE MERIT MERRY METAL METER METRO MICRO MIDGE MIDST MIGHT MILKY MIMIC MINCE MINER MINIM MINOR MINTY MINUS MIRTH MISER MISTY MITER MIXED MIXER MOCHA MODAL MODEL MODEM MOGUL MOIST MOLAR MOLDY MONEY MONTH MOODY MOOSE MORAL MORPH MOSSY MOTEL MOTIF MOTOR MOTTO MOULT MOUND MOUNT MOURN MOUSE MOUTH MOVER MOVIE MOWER MUCKY MUCUS MUDDY MULCH MUMMY MUNCH MURAL MURKY MUSHY MUSIC MUSKY MUSTY MYRRH MYSTIC " +
+      "NADIR NAIVE NANNY NASAL NASTY NATAL NAVAL NAVEL NEEDY NEIGH NERDY NERVE NEVER NEWER NEWLY NICER NICHE NIECE NIGHT NINJA NINNY NINTH NOBLE NOBLY NOISE NOISY NOMAD NOOSE NORTH NOSEY NOTCH NOVEL NUDGE NURSE NUTTY NYLON NYMPH " +
+      "OAKEN OASIS OCCUR OCEAN OCTAL OCTET ODDER ODDLY OFFAL OFFER OFTEN OLDEN OLDER OLIVE OMBRE OMEGA ONION ONSET OPERA OPINE OPIUM OPTIC ORBIT ORDER ORGAN OTHER OTTER OUGHT OUNCE OUTDO OUTER OUTGO OVERT OVINE OVOID OWING OWNER OXIDE OZONE " +
+      "PADDY PAGAN PAINT PALER PALSY PANEL PANIC PANSY PAPAL PAPER PARER PARKA PARRY PARSE PARTY PASTA PASTE PASTY PATCH PATIO PATSY PATTY PAUSE PAYEE PAYER PEACE PEACH PEARL PECAN PEDAL PENAL PENCE PENNE PENNY PERCH PERIL PERKY PESKY PESTO PETAL PETTY PHASE PHONE PHONY PHOTO PIANO PICKY PIECE PIETY PIGGY PILOT PINCH PINEY PINKY PINTO PIPER PIQUE PITCH PITHY PIVOT PIXEL PIXIE PIZZA PLACE PLAID PLAIN PLAIT PLANE PLANK PLANT PLATE PLAZA PLEAD PLEAT PLIED PLIER PLUCK PLUMB PLUME PLUMP PLUNK PLUSH POESY POINT POISE POKER POLAR POLKA POLYP POOCH POPPY PORCH POSER POSIT POSSE POUCH POUND POUTY POWER PRANK PRAWN PREEN PRESS PRICE PRICK PRIDE PRIED PRIME PRIMO PRINT PRIOR PRISM PRIVY PRIZE PROBE PRONE PRONG PROOF PROSE PROUD PROVE PROWL PROXY PRUDE PRUNE PSALM PUBIC PUDGY PUFFY PULPY PULSE PUNCH PUPAL PUPIL PUPPY PUREE PURER PURGE PURSE PUSHY PUTTY PYGMY " +
+      "QUACK QUAIL QUAKE QUALM QUARK QUART QUASH QUASI QUEEN QUEER QUELL QUERY QUEST QUEUE QUICK QUIET QUILL QUILT QUIRK QUITE QUOTA QUOTE QUOTH " +
+      "RABBI RABID RACER RADAR RADII RADIO RAINY RAISE RAJAH RALLY RALPH RAMEN RANCH RANDY RANGE RAPID RARER RASPY RATIO RATTY RAVEN RAYON RAZOR REACH REACT READY REALM REARM REBAR REBEL REBUS REBUT RECAP RECUR RECUT REEDY REFER REFIT REGAL REHAB REIGN RELAX RELAY RELIC REMIT RENAL RENEW REPAY REPEL REPLY RERUN RESET RESIN RETCH RETRO RETRY REUSE REVEL REVUE RHINO RHYME RIDER RIDGE RIFLE RIGHT RIGID RIGOR RINSE RIPEN RIPER RISEN RISER RISKY RIVAL RIVER RIVET ROACH ROAST ROBIN ROBOT ROCKY RODEO ROGER ROGUE ROOMY ROOST ROTOR ROUGE ROUGH ROUND ROUSE ROUTE ROVER ROWDY ROWER ROYAL RUDDY RUDER RUGBY RULER RUMBA RUMOR RUPEE RURAL RUSTY " +
+      "SADLY SAFER SAINT SALAD SALLY SALON SALSA SALTY SALVE SALVO SANDY SANER SAPPY SASSY SATIN SATYR SAUCE SAUCY SAUNA SAUTE SAVOR SAVOY SAVVY SCALD SCALE SCALP SCALY SCAMP SCANT SCARE SCARF SCARY SCENE SCENT SCION SCOFF SCOLD SCONE SCOOP SCOPE SCORE SCORN SCOUR SCOUT SCOWL SCRAM SCRAP SCREE SCREW SCRUB SCRUM SCUBA SEDAN SEEDY SEGUE SEIZE SEMEN SENSE SEPIA SERIF SERUM SERVE SETUP SEVEN SEVER SEWER SHACK SHADE SHADY SHAFT SHAKE SHAKY SHALE SHALL SHALT SHAME SHANK SHAPE SHARD SHARE SHARK SHARP SHAVE SHAWL SHEAR SHEEN SHEEP SHEER SHEET SHEIK SHELF SHELL SHIED SHIFT SHINE SHINY SHIRE SHIRK SHIRT SHOAL SHOCK SHONE SHOOK SHOOT SHORE SHORN SHORT SHOUT SHOVE SHOWN SHOWY SHREW SHRUB SHRUG SHUCK SHUNT SHUSH SHYLY SIEGE SIEVE SIGHT SIGMA SILKY SILLY SINCE SINEW SINGE SIREN SISSY SIXTH SIXTY SKATE SKIER SKIFF SKILL SKIMP SKIRT SKULK SKULL SKUNK SLACK SLAIN SLANG SLANT SLASH SLATE SLAVE SLEEK SLEEP SLEET SLEPT SLICE SLICK SLIDE SLIME SLIMY SLING SLINK SLOOP SLOPE SLOSH SLOTH SLUMP SLUNG SLUNK SLURP SLUSH SLYLY SMACK SMALL SMART SMASH SMEAR SMELL SMELT SMILE SMIRK SMITE SMITH SMOCK SMOKE SMOKY SMOTE SNACK SNAIL SNAKE SNAKY SNARE SNARL SNEAK SNEER SNIDE SNIFF SNIPE SNOOP SNORE SNORT SNOUT SNOWY SNUCK SNUFF SOAPY SOBER SOGGY SOLAR SOLID SOLVE SONAR SONIC SOOTH SOOTY SORRY SOUND SOUTH SOWER SPACE SPADE SPANK SPARE SPARK SPASM SPAWN SPEAK SPEAR SPECK SPEED SPELL SPELT SPEND SPENT SPERM SPICE SPICY SPIED SPIEL SPIKE SPIKY SPILL SPILT SPINE SPINY SPIRE SPITE SPLAT SPLIT SPOIL SPOKE SPOOF SPOOK SPOOL SPOON SPORE SPORT SPOUT SPRAY SPREE SPRIG SPUNK SPURN SPURT SQUAD SQUAT SQUIB STACK STAFF STAGE STAID STAIN STAIR STAKE STALE STALK STALL STAMP STAND STANK STARE STARK START STASH STATE STAVE STEAD STEAK STEAL STEAM STEED STEEL STEEP STEER STEIN STERN STICK STIFF STILL STILT STING STINK STINT STOCK STOIC STOKE STOLE STOMP STONE STONY STOOD STOOL STOOP STORE STORK STORM STORY STOUT STOVE STRAP STRAW STRAY STRIP STRUT STUCK STUDY STUFF STUMP STUNG STUNK STUNT STYLE SUAVE SUGAR SUING SUITE SULKY SULLY SUMAC SUNNY SUPER SURER SURGE SURLY SUSHI SWAMI SWAMP SWARM SWASH SWATH SWEAR SWEAT SWEEP SWEET SWELL SWEPT SWIFT SWILL SWINE SWING SWIRL SWISH SWOON SWOOP SWORD SWORE SWORN SWUNG SYNOD SYRUP " +
+      "TABBY TABLE TABOO TACIT TACKY TAFFY TAINT TAKEN TAKER TALLY TALON TAMER TANGO TANGY TAPER TAPIR TARDY TAROT TASTE TASTY TATTY TAUNT TAWNY TEACH TEARY TEASE TEDDY TEETH TEMPO TENET TENOR TENSE TENTH TEPEE TEPID TERRA TERSE TESTY THANK THEFT THEIR THEME THERE THESE THETA THICK THIEF THIGH THING THINK THIRD THONG THORN THOSE THREE THREW THROB THROW THRUM THUMB THUMP THYME TIARA TIBIA TIDAL TIGER TIGHT TILDE TIMER TIMID TIPSY TITAN TITHE TITLE TOAST TODAY TODDY TOKEN TONAL TONGA TONIC TOOTH TOPAZ TOPIC TORCH TORSO TORUS TOTAL TOTEM TOUCH TOUGH TOWEL TOWER TOXIC TOXIN TRACE TRACK TRACT TRADE TRAIL TRAIN TRAIT TRAMP TRASH TRAWL TREAD TREAT TREND TRIAD TRIAL TRIBE TRICE TRICK TRIED TRIPE TRITE TROLL TROOP TROPE TROUT TROVE TRUCE TRUCK TRUER TRULY TRUMP TRUNK TRUSS TRUST TRUTH TRYST TUBAL TUBER TULIP TULLE TUMOR TUNIC TURBO TUTOR TWANG TWEAK TWEED TWEET TWICE TWINE TWIRL TWIST TWIXT TYING " +
+      "UDDER ULCER ULTRA UMBRA UNCLE UNCUT UNDER UNDID UNDONE UNFIT UNIFY UNION UNITE UNITY UNLIT UNMET UNSET UNTIE UNTIL UNWED UNZIP UPPER UPSET URBAN URINE USAGE USHER USING USUAL USURP UTILE UTTER VAGUE VALET VALID VALOR VALUE VALVE VAPID VAPOR VAULT VAUNT VEGAN VENOM VENUE VERGE VERSE VERSO VERVE VICAR VIDEO VIGIL VIGOR VILLA VINYL VIOLA VIPER VIRAL VIRUS VISIT VISOR VISTA VITAL VIVID VIXEN VOCAL VODKA VOGUE VOICE VOILA VOMIT VOTER VOUCH VOWEL VYING " +
+      "WACKY WAFER WAGER WAGON WAIST WAIVE WALTZ WARTY WASTE WATCH WATER WAVER WAXEN WEARY WEAVE WEDGE WEEDY WEIGH WEIRD WELCH WELSH WENCH WHACK WHALE WHARF WHEAT WHEEL WHELP WHERE WHICH WHIFF WHILE WHINE WHINY WHIRL WHISK WHITE WHOLE WHOOP WHOSE WIDEN WIDER WIDOW WIDTH WIELD WIGHT WILLY WIMPY WINCE WINCH WINDY WISER WISPY WITCH WITTY WOKEN WOMAN WOMEN WOODY WOOER WOOLY WOOZY WORDY WORLD WORRY WORSE WORST WORTH WOULD WOUND WOVEN WRACK WRATH WREAK WRECK WREST WRING WRIST WRITE WRONG WROTE WRUNG WRYLY " +
+      "YACHT YEARN YEAST YIELD YOUNG YOUTH ZEBRA ZESTY ZONAL"
+    ).split(/\s+/).filter(w => w.length === 5);
 
-    const DICTIONARY = RAW_DICTIONARY
-      .trim()
-      .split(/\s+/)
-      .map(w => w.toUpperCase())
-      .filter(w => /^[A-Z]{5}$/.test(w));
-
-    const UNIQUE_DICT = Array.from(new Set([
-      ...Object.values(CUSTOM_DAILY_WORDS).map(w => String(w).toUpperCase()),
-      ...DICTIONARY
-    ]));
-    const WORD_SET = new Set(UNIQUE_DICT);
-
-    /* Epoch date for calculating "STARLEX #XXX" transmission numbers */
-    const EPOCH_DATE = new Date('2026-01-01T00:00:00Z');
+    const WORDS = Array.from(new Set(WORD_LIST));
+    const WORD_SET = new Set(WORDS);
 
     /* =====================================================================
-       STORAGE KEYS & STATE
+       3. STORAGE, SETTINGS & STATE
        ===================================================================== */
-    const KEYS = {
-      THEME: 'starlex_theme',
-      STRICT: 'starlex_strict',
-      OVERRIDES: 'starlex_custom_overrides',
-      STATS: 'starlex_stats',
-      DAILY_STATE: 'starlex_daily_state'
+    const STORAGE_KEYS = {
+      stats: 'starlex_stats_v4',
+      settings: 'starlex_settings_v4',
+      daily: 'starlex_daily_v4',
+      cookies: 'starlex_cookie_consent_v2'
     };
 
-    const ROWS = 6;
-    const COLS = 5;
-
-    let state = {
-      mode: 'daily',
-      dateKey: getTodayKey(),
-      transmissionNum: 1,
-      solution: '',
-      guesses: [],
-      currentGuess: '',
-      gameStatus: 'playing',
-      isRevealing: false,
-      strictDictionary: false
-    };
-
-    let stats = {
-      played: 0,
-      wins: 0,
-      currentStreak: 0,
-      maxStreak: 0,
-      distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
-      lastWonDist: null
-    };
-
-    let customOverrides = {};
-
-    /* =====================================================================
-       HELPERS
-       ===================================================================== */
-    function getTodayKey() {
+    const EPOCH = new Date('2026-01-01T00:00:00Z');
+    function getTodayInfo() {
       const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+      const utcToday = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+      const diffDays = Math.floor((utcToday - EPOCH.getTime()) / 86400000);
+      const dateKey = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}-${String(now.getUTCDate()).padStart(2, '0')}`;
+      const formatted = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      return { dayNumber: Math.max(1, diffDays + 1), dateKey, formatted };
     }
 
-    function getTransmissionNumber(dateKey) {
-      const [y, m, d] = dateKey.split('-').map(Number);
-      const target = Date.UTC(y, m - 1, d);
-      const diffDays = Math.floor((target - EPOCH_DATE.getTime()) / 86400000);
-      return Math.max(1, diffDays + 1);
+    function getDailyWord(dayNumber) {
+      const idx = Math.abs((dayNumber * 2654435761) >>> 0) % WORDS.length;
+      return WORDS[idx];
     }
 
-    function getMergedSchedule() {
-      return { ...CUSTOM_DAILY_WORDS, ...customOverrides };
-    }
-
-    function getWordForDate(dateKey) {
-      const merged = getMergedSchedule();
-      if (merged[dateKey] && /^[A-Z]{5}$/.test(String(merged[dateKey]).toUpperCase())) {
-        return String(merged[dateKey]).toUpperCase();
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
       }
-      let h = 2166136261 >>> 0;
-      for (let i = 0; i < dateKey.length; i++) {
-        h ^= dateKey.charCodeAt(i);
-        h = Math.imul(h, 16777619) >>> 0;
+    }
+
+    function saveJSON(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    }
+
+    let stats = loadJSON(STORAGE_KEYS.stats, { played: 0, won: 0, streak: 0, maxStreak: 0, dist: [0, 0, 0, 0, 0, 0] });
+    let settings = loadJSON(STORAGE_KEYS.settings, { lightTheme: false, hardMode: false, unlimitedMode: false, highContrast: false });
+
+    const state = {
+      dayInfo: getTodayInfo(),
+      target: '',
+      guesses: [],
+      evaluations: [],
+      current: '',
+      status: 'playing',
+      isRevealing: false,
+      keyStates: {}
+    };
+
+    /* =====================================================================
+       4. UI BUILDERS & HELPERS
+       ===================================================================== */
+    const KB_ROWS = [
+      ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
+      ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
+      ['ENTER', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', 'BACK']
+    ];
+
+    function buildBoard() {
+      const board = document.getElementById('board');
+      board.innerHTML = '';
+      for (let r = 0; r < 6; r++) {
+        const row = document.createElement('div');
+        row.className = 'row';
+        row.id = `row-${r}`;
+        for (let c = 0; c < 5; c++) {
+          const tile = document.createElement('div');
+          tile.className = 'tile';
+          tile.id = `tile-${r}-${c}`;
+          row.appendChild(tile);
+        }
+        board.appendChild(row);
       }
-      return UNIQUE_DICT[h % UNIQUE_DICT.length];
     }
 
-    function getRandomWord(exclude = '') {
-      const pool = UNIQUE_DICT.filter(w => w !== exclude);
-      return pool[Math.floor(Math.random() * pool.length)];
+    function buildKeyboard() {
+      const kb = document.getElementById('keyboard');
+      kb.innerHTML = '';
+      for (const r of KB_ROWS) {
+        const row = document.createElement('div');
+        row.className = 'kb-row';
+        for (const k of r) {
+          const btn = document.createElement('button');
+          btn.className = 'key' + (k.length > 1 ? ' wide' : '');
+          btn.dataset.key = k;
+          btn.textContent = k === 'BACK' ? '⌫' : k;
+          btn.addEventListener('click', () => handleKey(k));
+          row.appendChild(btn);
+        }
+        kb.appendChild(row);
+      }
     }
 
-    function showToast(msg, duration = 1900) {
-      const container = document.getElementById('toast-container');
+    function showToast(msg, duration = 1800) {
+      const container = document.getElementById('toasts');
       const el = document.createElement('div');
       el.className = 'toast';
       el.textContent = msg;
       container.appendChild(el);
-      setTimeout(() => {
-        el.classList.add('fade-out');
-        setTimeout(() => el.remove(), 260);
-      }, duration);
+      setTimeout(() => el.remove(), duration);
     }
 
-    function copyText(text, successMsg = 'Copied to clipboard!') {
-      const fallback = () => {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast(successMsg);
-        } catch (err) {
-          showToast('Could not copy automatically.');
-        }
-        ta.remove();
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(fallback);
-      } else {
-        fallback();
-      }
+    function applySettings() {
+      document.documentElement.classList.toggle('light', !!settings.lightTheme);
+      document.documentElement.classList.toggle('high-contrast', !!settings.highContrast);
+      document.getElementById('toggle-light').checked = !!settings.lightTheme;
+      document.getElementById('toggle-hard').checked = !!settings.hardMode;
+      document.getElementById('toggle-unlimited').checked = !!settings.unlimitedMode;
+      document.getElementById('toggle-contrast').checked = !!settings.highContrast;
+      document.getElementById('mode-badge').textContent = settings.unlimitedMode ? 'UNLIMITED' : 'DAILY';
     }
 
-    /* Two-pass accurate duplicate-letter evaluation */
-    function evaluateGuess(guess, solution) {
-      const result = Array(COLS).fill('absent');
-      const solChars = solution.split('');
-      const guessChars = guess.split('');
-      const remaining = {};
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function isAnyModalOpen() { return document.querySelectorAll('.modal-overlay.open').length > 0; }
+    function isStartOpen() { return !document.getElementById('start-screen').classList.contains('hidden'); }
 
-      for (let i = 0; i < COLS; i++) {
-        if (guessChars[i] === solChars[i]) {
-          result[i] = 'correct';
+    /* =====================================================================
+       5. CORE GAMEPLAY
+       ===================================================================== */
+    function initGame() {
+      state.dayInfo = getTodayInfo();
+      state.current = '';
+      state.keyStates = {};
+      state.isRevealing = false;
+
+      document.getElementById('start-footer').textContent =
+        `Transmission #${state.dayInfo.dayNumber} · ${state.dayInfo.formatted}`;
+
+      if (!settings.unlimitedMode) {
+        state.target = getDailyWord(state.dayInfo.dayNumber);
+        const saved = loadJSON(STORAGE_KEYS.daily, null);
+        if (saved && saved.dateKey === state.dayInfo.dateKey) {
+          state.guesses = saved.guesses || [];
+          state.evaluations = saved.evaluations || [];
+          state.status = saved.status || 'playing';
         } else {
-          remaining[solChars[i]] = (remaining[solChars[i]] || 0) + 1;
+          state.guesses = [];
+          state.evaluations = [];
+          state.status = 'playing';
         }
-      }
-
-      for (let i = 0; i < COLS; i++) {
-        if (result[i] === 'correct') continue;
-        const ch = guessChars[i];
-        if (remaining[ch] > 0) {
-          result[i] = 'present';
-          remaining[ch]--;
-        }
-      }
-      return result;
-    }
-
-    /* =====================================================================
-       PERSISTENCE & MODES
-       ===================================================================== */
-    function loadPreferencesAndData() {
-      const savedTheme = localStorage.getItem(KEYS.THEME);
-      if (savedTheme === 'light') {
-        document.documentElement.classList.add('light');
-        document.getElementById('toggle-light').checked = true;
-      }
-
-      const savedStrict = localStorage.getItem(KEYS.STRICT);
-      if (savedStrict !== null) {
-        state.strictDictionary = savedStrict === 'true';
-        document.getElementById('toggle-strict').checked = state.strictDictionary;
-      }
-
-      try {
-        const rawOverrides = localStorage.getItem(KEYS.OVERRIDES);
-        if (rawOverrides) customOverrides = JSON.parse(rawOverrides);
-      } catch (e) {
-        customOverrides = {};
-      }
-
-      try {
-        const rawStats = localStorage.getItem(KEYS.STATS);
-        if (rawStats) stats = { ...stats, ...JSON.parse(rawStats) };
-      } catch (e) {
-        // ignore corrupt stats
-      }
-    }
-
-    function saveStats() {
-      localStorage.setItem(KEYS.STATS, JSON.stringify(stats));
-    }
-
-    function saveDailyState() {
-      if (state.mode !== 'daily') return;
-      localStorage.setItem(KEYS.DAILY_STATE, JSON.stringify({
-        dateKey: state.dateKey,
-        solution: state.solution,
-        guesses: state.guesses,
-        gameStatus: state.gameStatus
-      }));
-    }
-
-    function loadDailyGame() {
-      state.mode = 'daily';
-      state.dateKey = getTodayKey();
-      state.transmissionNum = getTransmissionNumber(state.dateKey);
-      state.solution = getWordForDate(state.dateKey);
-      state.guesses = [];
-      state.currentGuess = '';
-      state.gameStatus = 'playing';
-
-      try {
-        const raw = localStorage.getItem(KEYS.DAILY_STATE);
-        if (raw) {
-          const saved = JSON.parse(raw);
-          if (saved.dateKey === state.dateKey && saved.solution === state.solution) {
-            state.guesses = saved.guesses || [];
-            state.gameStatus = saved.gameStatus || 'playing';
-          }
-        }
-      } catch (e) {
-        // start fresh
-      }
-
-      updateModeUI();
-      renderBoardAndKeyboard();
-    }
-
-    function startUnlimitedGame() {
-      state.mode = 'unlimited';
-      state.solution = getRandomWord(state.solution);
-      state.guesses = [];
-      state.currentGuess = '';
-      state.gameStatus = 'playing';
-      updateModeUI();
-      renderBoardAndKeyboard();
-      showToast('New Transmission Locked');
-    }
-
-    function updateModeUI() {
-      const badge = document.getElementById('mode-badge');
-      const modeBtn = document.getElementById('btn-mode-toggle');
-      const toggle = document.getElementById('toggle-unlimited');
-      if (state.mode === 'daily') {
-        badge.textContent = `DAILY TRANSMISSION #${state.transmissionNum}`;
-        modeBtn.textContent = 'Daily';
-        toggle.checked = false;
       } else {
-        badge.textContent = 'UNLIMITED SECTOR ∞';
-        modeBtn.textContent = 'Unlimited';
-        toggle.checked = true;
+        state.target = WORDS[Math.floor(Math.random() * WORDS.length)];
+        state.guesses = [];
+        state.evaluations = [];
+        state.status = 'playing';
       }
+
+      renderBoardAndKeyboard();
     }
 
-    /* =====================================================================
-       BOARD & KEYBOARD RENDERING
-       ===================================================================== */
-    function initBoardDOM() {
-      const board = document.getElementById('board');
-      board.innerHTML = '';
-      for (let r = 0; r < ROWS; r++) {
-        const rowEl = document.createElement('div');
-        rowEl.className = 'row';
-        rowEl.dataset.row = r;
-        for (let c = 0; c < COLS; c++) {
-          const tile = document.createElement('div');
-          tile.className = 'tile';
-          tile.dataset.row = r;
-          tile.dataset.col = c;
-          rowEl.appendChild(tile);
+    function evaluateGuess(guess, target) {
+      const res = Array(5).fill('absent');
+      const targetArr = target.split('');
+      const guessArr = guess.split('');
+
+      for (let i = 0; i < 5; i++) {
+        if (guessArr[i] === targetArr[i]) {
+          res[i] = 'correct';
+          targetArr[i] = null;
+          guessArr[i] = null;
         }
-        board.appendChild(rowEl);
+      }
+      for (let i = 0; i < 5; i++) {
+        if (guessArr[i] && targetArr.includes(guessArr[i])) {
+          res[i] = 'present';
+          targetArr[targetArr.indexOf(guessArr[i])] = null;
+        }
+      }
+      return res;
+    }
+
+    function updateKeyState(letter, status) {
+      const rank = { absent: 1, present: 2, correct: 3 };
+      if (!state.keyStates[letter] || rank[status] > rank[state.keyStates[letter]]) {
+        state.keyStates[letter] = status;
       }
     }
 
     function renderBoardAndKeyboard() {
-      document.querySelectorAll('.key[data-key]').forEach(btn => {
-        btn.removeAttribute('data-state');
-      });
-
-      const priority = { correct: 3, present: 2, absent: 1 };
-      const keyStates = {};
-
-      for (let r = 0; r < ROWS; r++) {
-        const rowEl = document.querySelector(`.row[data-row="${r}"]`);
-        rowEl.classList.remove('shake');
-        const tiles = rowEl.querySelectorAll('.tile');
-        const guess = state.guesses[r];
-
-        if (guess) {
-          const evals = evaluateGuess(guess, state.solution);
-          for (let c = 0; c < COLS; c++) {
-            const tile = tiles[c];
-            tile.className = 'tile';
-            tile.textContent = guess[c];
-            tile.setAttribute('data-state', evals[c]);
-
-            const ch = guess[c];
-            if (!keyStates[ch] || priority[evals[c]] > priority[keyStates[ch]]) {
-              keyStates[ch] = evals[c];
-            }
-          }
-        } else if (r === state.guesses.length) {
-          for (let c = 0; c < COLS; c++) {
-            const tile = tiles[c];
-            tile.className = 'tile';
-            const ch = state.currentGuess[c] || '';
-            tile.textContent = ch;
-            if (ch) tile.setAttribute('data-state', 'tbd');
-            else tile.removeAttribute('data-state');
-          }
-        } else {
-          for (let c = 0; c < COLS; c++) {
-            const tile = tiles[c];
-            tile.className = 'tile';
-            tile.textContent = '';
-            tile.removeAttribute('data-state');
-          }
+      buildBoard();
+      state.keyStates = {};
+      for (let r = 0; r < state.guesses.length; r++) {
+        const g = state.guesses[r];
+        const ev = state.evaluations[r];
+        for (let c = 0; c < 5; c++) {
+          const tile = document.getElementById(`tile-${r}-${c}`);
+          tile.textContent = g[c];
+          tile.classList.add(ev[c]);
+          updateKeyState(g[c], ev[c]);
         }
       }
+      updateKeyboardColors();
+    }
 
-      Object.entries(keyStates).forEach(([letter, st]) => {
-        const btn = document.querySelector(`.key[data-key="${letter}"]`);
-        if (btn) btn.setAttribute('data-state', st);
+    function updateKeyboardColors() {
+      document.querySelectorAll('.key').forEach(btn => {
+        const k = btn.dataset.key;
+        if (k.length === 1) {
+          btn.classList.remove('correct', 'present', 'absent');
+          if (state.keyStates[k]) btn.classList.add(state.keyStates[k]);
+        }
       });
     }
 
-    function updateCurrentRowDisplay() {
+    function updateCurrentRow() {
       const r = state.guesses.length;
-      if (r >= ROWS) return;
-      const tiles = document.querySelectorAll(`.row[data-row="${r}"] .tile`);
-      for (let c = 0; c < COLS; c++) {
-        const ch = state.currentGuess[c] || '';
-        tiles[c].textContent = ch;
-        if (ch) tiles[c].setAttribute('data-state', 'tbd');
-        else tiles[c].removeAttribute('data-state');
+      if (r >= 6) return;
+      for (let c = 0; c < 5; c++) {
+        const tile = document.getElementById(`tile-${r}-${c}`);
+        const ch = state.current[c] || '';
+        tile.textContent = ch;
+        tile.classList.toggle('filled', !!ch);
       }
     }
 
-    function updateKeyState(letter, newState) {
-      const priority = { correct: 3, present: 2, absent: 1 };
-      const btn = document.querySelector(`.key[data-key="${letter}"]`);
-      if (!btn) return;
-      const current = btn.getAttribute('data-state');
-      if (!current || priority[newState] > priority[current]) {
-        btn.setAttribute('data-state', newState);
-      }
+    function shakeRow() {
+      const row = document.getElementById(`row-${state.guesses.length}`);
+      if (!row) return;
+      row.classList.remove('shake');
+      void row.offsetWidth;
+      row.classList.add('shake');
     }
 
-    /* =====================================================================
-       INPUT HANDLING
-       ===================================================================== */
-    function handleKey(key) {
-      if (state.isRevealing || state.gameStatus !== 'playing') return;
-      if (isAnyModalOpen()) return;
-
-      const k = key.toUpperCase();
-      if (k === 'BACKSPACE' || k === 'DEL') {
-        if (state.currentGuess.length > 0) {
-          state.currentGuess = state.currentGuess.slice(0, -1);
-          updateCurrentRowDisplay();
+    function checkHardMode(guess) {
+      if (!settings.hardMode || state.guesses.length === 0) return null;
+      const last = state.guesses[state.guesses.length - 1];
+      const ev = state.evaluations[state.guesses.length - 1];
+      for (let i = 0; i < 5; i++) {
+        if (ev[i] === 'correct' && guess[i] !== last[i]) {
+          return `${i + 1}th letter must be ${last[i]}`;
         }
-        return;
       }
-
-      if (k === 'ENTER') {
-        submitGuess();
-        return;
+      for (let i = 0; i < 5; i++) {
+        if (ev[i] === 'present' && !guess.includes(last[i])) {
+          return `Guess must contain ${last[i]}`;
+        }
       }
-
-      if (/^[A-Z]$/.test(k) && state.currentGuess.length < COLS) {
-        state.currentGuess += k;
-        updateCurrentRowDisplay();
-      }
+      return null;
     }
 
-    function shakeRow(rowIndex) {
-      const rowEl = document.querySelector(`.row[data-row="${rowIndex}"]`);
-      if (!rowEl) return;
-      rowEl.classList.remove('shake');
-      void rowEl.offsetWidth;
-      rowEl.classList.add('shake');
+    function saveDailyProgress() {
+      if (settings.unlimitedMode) return;
+      saveJSON(STORAGE_KEYS.daily, {
+        dateKey: state.dayInfo.dateKey,
+        guesses: state.guesses,
+        evaluations: state.evaluations,
+        status: state.status
+      });
+    }
+
+    function recordStats(won, tries) {
+      stats.played += 1;
+      if (won) {
+        stats.won += 1;
+        stats.streak += 1;
+        stats.maxStreak = Math.max(stats.maxStreak, stats.streak);
+        stats.dist[tries - 1] += 1;
+      } else {
+        stats.streak = 0;
+      }
+      saveJSON(STORAGE_KEYS.stats, stats);
     }
 
     function submitGuess() {
+      if (state.current.length !== 5) {
+        shakeRow();
+        showToast('Not enough letters');
+        return;
+      }
+      if (!WORD_SET.has(state.current)) {
+        shakeRow();
+        showToast('Not in word list');
+        return;
+      }
+      const err = checkHardMode(state.current);
+      if (err) {
+        shakeRow();
+        showToast(err);
+        return;
+      }
+
       const rowIndex = state.guesses.length;
-      if (state.currentGuess.length < COLS) {
-        showToast('Need 5 letters');
-        shakeRow(rowIndex);
-        return;
-      }
+      const guess = state.current;
+      const ev = evaluateGuess(guess, state.target);
 
-      const guess = state.currentGuess.toUpperCase();
-      if (state.strictDictionary && !WORD_SET.has(guess) && guess !== state.solution) {
-        showToast('Not in Starlex dictionary');
-        shakeRow(rowIndex);
-        return;
-      }
-
-      const evals = evaluateGuess(guess, state.solution);
       state.guesses.push(guess);
-      state.currentGuess = '';
+      state.evaluations.push(ev);
+      state.current = '';
       state.isRevealing = true;
 
-      const tiles = document.querySelectorAll(`.row[data-row="${rowIndex}"] .tile`);
-      const flipDelay = 270;
-
-      tiles.forEach((tile, i) => {
+      for (let c = 0; c < 5; c++) {
+        const tile = document.getElementById(`tile-${rowIndex}-${c}`);
         setTimeout(() => {
-          tile.classList.add('flip-in');
+          tile.classList.add('flip');
           setTimeout(() => {
-            tile.setAttribute('data-state', evals[i]);
-            tile.classList.remove('flip-in');
-            tile.classList.add('flip-out');
-            updateKeyState(guess[i], evals[i]);
-          }, 235);
-        }, i * flipDelay);
-      });
-
-      const totalTime = COLS * flipDelay + 280;
-      setTimeout(() => {
-        state.isRevealing = false;
-        const won = guess === state.solution;
-        const lost = !won && state.guesses.length >= ROWS;
-
-        if (won) {
-          state.gameStatus = 'won';
-          recordGameResult(true, state.guesses.length);
-          const praises = ['Stellar!', 'Cosmic!', 'Brilliant!', 'Locked In!', 'Decoded!', 'Close Call!'];
-          showToast(praises[state.guesses.length - 1] || 'Decoded!', 2400);
-          tiles.forEach((tile, i) => {
-            setTimeout(() => tile.classList.add('bounce'), i * 95);
-          });
-          setTimeout(() => openStatsModal(), 1600);
-        } else if (lost) {
-          state.gameStatus = 'lost';
-          recordGameResult(false, 0);
-          showToast(`Signal: ${state.solution}`, 3200);
-          setTimeout(() => openStatsModal(), 1700);
-        }
-
-        saveDailyState();
-      }, totalTime);
-    }
-
-    function recordGameResult(won, guessCount) {
-      stats.played++;
-      if (won) {
-        stats.wins++;
-        stats.currentStreak++;
-        stats.maxStreak = Math.max(stats.maxStreak, stats.currentStreak);
-        stats.distribution[guessCount] = (stats.distribution[guessCount] || 0) + 1;
-        stats.lastWonDist = guessCount;
-      } else {
-        stats.currentStreak = 0;
-        stats.lastWonDist = null;
+            tile.classList.remove('filled');
+            tile.classList.add(ev[c]);
+            updateKeyState(guess[c], ev[c]);
+          }, 215);
+        }, c * 200);
       }
-      saveStats();
+
+      setTimeout(() => {
+        updateKeyboardColors();
+        state.isRevealing = false;
+        if (guess === state.target) {
+          state.status = 'won';
+          recordStats(true, state.guesses.length);
+          saveDailyProgress();
+          showToast(['Genius', 'Magnificent', 'Impressive', 'Splendid', 'Great', 'Phew'][state.guesses.length - 1] || 'Solved', 2200);
+          setTimeout(openStatsModal, 1150);
+        } else if (state.guesses.length >= 6) {
+          state.status = 'lost';
+          recordStats(false, 6);
+          saveDailyProgress();
+          showToast(state.target, 3200);
+          setTimeout(openStatsModal, 1350);
+        } else {
+          saveDailyProgress();
+        }
+      }, 5 * 200 + 280);
     }
 
-    /* =====================================================================
-       SHARE EMOJI GRID
-       ===================================================================== */
-    function buildShareText() {
-      const isLight = document.documentElement.classList.contains('light');
-      const absentEmoji = isLight ? '⬜' : '⬛';
-      const label = state.mode === 'daily'
-        ? `STARLEX #${state.transmissionNum}`
-        : `STARLEX ∞`;
-      const score = state.gameStatus === 'won' ? `${state.guesses.length}/6` : 'X/6';
-
-      const rows = state.guesses.map(g => {
-        return evaluateGuess(g, state.solution).map(s => {
-          if (s === 'correct') return '🟩';
-          if (s === 'present') return '🟨';
-          return absentEmoji;
-        }).join('');
-      });
-
-      return `${label} ${score}\n\n${rows.join('\n')}`;
-    }
-
-    /* =====================================================================
-       MODALS
-       ===================================================================== */
-    function isAnyModalOpen() {
-      return document.querySelectorAll('.modal-overlay.open').length > 0;
-    }
-
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
+    function handleKey(key) {
+      if (state.isRevealing || state.status !== 'playing') return;
+      if (isAnyModalOpen() || isStartOpen()) return;
+      const k = key.toUpperCase();
+      if (k === 'ENTER') {
+        submitGuess();
+      } else if (k === 'BACK' || k === 'BACKSPACE') {
+        if (state.current.length > 0) {
+          state.current = state.current.slice(0, -1);
+          updateCurrentRow();
+        }
+      } else if (/^[A-Z]$/.test(k) && state.current.length < 5) {
+        state.current += k;
+        updateCurrentRow();
+      }
     }
 
     function openStatsModal() {
       document.getElementById('stat-played').textContent = stats.played;
-      const pct = stats.played ? Math.round((stats.wins / stats.played) * 100) : 0;
-      document.getElementById('stat-win-pct').textContent = pct;
-      document.getElementById('stat-streak').textContent = stats.currentStreak;
-      document.getElementById('stat-max-streak').textContent = stats.maxStreak;
+      document.getElementById('stat-winpct').textContent = stats.played ? Math.round((stats.won / stats.played) * 100) : 0;
+      document.getElementById('stat-streak').textContent = stats.streak;
+      document.getElementById('stat-max').textContent = stats.maxStreak;
 
       const distEl = document.getElementById('dist-container');
       distEl.innerHTML = '';
-      const maxVal = Math.max(1, ...Object.values(stats.distribution));
-
-      for (let i = 1; i <= 6; i++) {
-        const count = stats.distribution[i] || 0;
-        const widthPct = Math.max(8, Math.round((count / maxVal) * 100));
-        const row = document.createElement('div');
-        row.className = 'dist-row';
-        const highlightClass = (state.gameStatus === 'won' && state.guesses.length === i) ? ' highlight' : '';
-        row.innerHTML = `
-          <div>${i}</div>
-          <div class="dist-bar-wrap">
-            <div class="dist-bar${highlightClass}" style="width:${widthPct}%">${count}</div>
-          </div>
-        `;
-        distEl.appendChild(row);
+      const maxVal = Math.max(1, ...stats.dist);
+      for (let i = 0; i < 6; i++) {
+        const count = stats.dist[i];
+        const width = Math.max(8, Math.round((count / maxVal) * 100));
+        const hi = state.status === 'won' && state.guesses.length === i + 1;
+        distEl.innerHTML += `
+          <div class="dist-row">
+            <div>${i + 1}</div>
+            <div class="dist-bar-wrap">
+              <div class="dist-bar ${hi ? 'highlight' : ''}" style="width:${width}%">${count}</div>
+            </div>
+          </div>`;
       }
-
-      const shareBtn = document.getElementById('btn-share');
-      shareBtn.disabled = state.guesses.length === 0;
-      shareBtn.style.opacity = state.guesses.length === 0 ? '0.5' : '1';
       openModal('modal-stats');
     }
 
-    function buildSnippet() {
-      const merged = getMergedSchedule();
-      const sortedDates = Object.keys(merged).sort();
-      if (sortedDates.length === 0) {
-        return `const CUSTOM_DAILY_WORDS = {\n  // '2026-12-31': 'PARTY'\n};`;
+    function shareResults() {
+      const map = settings.highContrast
+        ? { correct: '🟧', present: '🟦', absent: '⬛' }
+        : { correct: '🟩', present: '🟨', absent: '⬛' };
+      const header = settings.unlimitedMode
+        ? `Starlex Unlimited ${state.status === 'won' ? state.guesses.length : 'X'}/6`
+        : `Starlex #${state.dayInfo.dayNumber} ${state.status === 'won' ? state.guesses.length : 'X'}/6`;
+      const grid = state.evaluations.map(r => r.map(s => map[s]).join('')).join('\n');
+      const text = `${header}\n\n${grid}`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Copied results to clipboard');
+      } catch {
+        showToast('Could not copy results');
       }
-      const lines = sortedDates.map(d => `  '${d}': '${String(merged[d]).toUpperCase()}'`);
-      return `const CUSTOM_DAILY_WORDS = {\n${lines.join(',\n')}\n};`;
-    }
-
-    function renderSchedulerModal() {
-      const list = document.getElementById('schedule-list');
-      list.innerHTML = '';
-      const merged = getMergedSchedule();
-      const today = getTodayKey();
-      const sortedDates = Object.keys(merged).sort();
-
-      if (sortedDates.length === 0) {
-        list.innerHTML = `<div style="padding:12px; font-size:0.8rem; color:var(--fg-muted); text-align:center;">No custom overrides yet. Starlex is using random daily words from its ${UNIQUE_DICT.length}-word dictionary.</div>`;
-      } else {
-        sortedDates.forEach(d => {
-          const item = document.createElement('div');
-          item.className = 'schedule-item';
-          const isOverride = Object.prototype.hasOwnProperty.call(customOverrides, d);
-          const isToday = d === today;
-          const word = String(merged[d]).toUpperCase();
-          item.innerHTML = `
-            <div>
-              <span class="schedule-date">${d}</span>
-              ${isToday ? '<span class="schedule-tag today">Today</span>' : ''}
-              ${isOverride ? '<span class="schedule-tag">Local</span>' : ''}
-            </div>
-            <div style="display:flex; align-items:center; gap:6px;">
-              <span class="schedule-word">${word}</span>
-              ${isOverride ? `<button class="delete-mini" data-del-date="${d}" title="Remove">✕</button>` : ''}
-            </div>
-          `;
-          list.appendChild(item);
-        });
-
-        list.querySelectorAll('[data-del-date]').forEach(btn => {
-          btn.addEventListener('click', () => {
-            const d = btn.getAttribute('data-del-date');
-            delete customOverrides[d];
-            localStorage.setItem(KEYS.OVERRIDES, JSON.stringify(customOverrides));
-            renderSchedulerModal();
-            if (state.mode === 'daily' && d === state.dateKey) loadDailyGame();
-            showToast(`Removed override for ${d}`);
-          });
-        });
-      }
-
-      document.getElementById('code-preview').textContent = buildSnippet();
+      ta.remove();
     }
 
     /* =====================================================================
-       EVENT LISTENERS
+       6. COOKIE CONSENT BANNER
        ===================================================================== */
-    function bindEvents() {
-      window.addEventListener('keydown', (e) => {
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-        if (e.key === 'Escape') {
-          document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
-          return;
-        }
-        handleKey(e.key);
-      });
+    function initCookieBanner() {
+      const banner = document.getElementById('cookie-banner');
+      const saved = loadJSON(STORAGE_KEYS.cookies, null);
+      if (!saved) {
+        setTimeout(() => banner.classList.add('show'), 250);
+      } else {
+        document.getElementById('toggle-cookie-optional').checked = !!saved.optional;
+      }
+    }
 
-      document.getElementById('keyboard').addEventListener('click', (e) => {
-        const btn = e.target.closest('.key');
-        if (!btn) return;
-        handleKey(btn.dataset.key);
+    function saveCookieChoice(optionalAllowed) {
+      saveJSON(STORAGE_KEYS.cookies, {
+        essential: true,
+        optional: !!optionalAllowed,
+        timestamp: new Date().toISOString()
       });
+      document.getElementById('toggle-cookie-optional').checked = !!optionalAllowed;
+      document.getElementById('cookie-banner').classList.remove('show');
+    }
 
+    /* =====================================================================
+       7. EVENTS & BOOTSTRAP
+       ===================================================================== */
+    window.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+        return;
+      }
+      handleKey(e.key);
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applySettings();
+      buildKeyboard();
+      initGame();
+      initCookieBanner();
+
+      // Start Screen & Header Navigation
+      document.getElementById('btn-play-now').addEventListener('click', () => {
+        document.getElementById('start-screen').classList.add('hidden');
+      });
+      document.getElementById('btn-start-settings').addEventListener('click', () => openModal('modal-settings'));
+      document.getElementById('btn-home').addEventListener('click', () => {
+        document.getElementById('start-screen').classList.remove('hidden');
+      });
+      document.getElementById('btn-brand-home').addEventListener('click', () => {
+        document.getElementById('start-screen').classList.remove('hidden');
+      });
       document.getElementById('btn-help').addEventListener('click', () => openModal('modal-help'));
       document.getElementById('btn-stats').addEventListener('click', openStatsModal);
       document.getElementById('btn-settings').addEventListener('click', () => openModal('modal-settings'));
-      document.getElementById('btn-scheduler').addEventListener('click', () => {
-        document.getElementById('sched-date').value = getTodayKey();
-        document.getElementById('sched-word').value = '';
-        renderSchedulerModal();
-        openModal('modal-scheduler');
-      });
 
-      document.getElementById('btn-mode-toggle').addEventListener('click', () => {
-        if (state.mode === 'daily') startUnlimitedGame();
-        else loadDailyGame();
-      });
-
+      // Modal Close Handlers
       document.querySelectorAll('[data-close]').forEach(btn => {
         btn.addEventListener('click', () => closeModal(btn.dataset.close));
       });
-      document.querySelectorAll('.modal-overlay').forEach(overlay => {
-        overlay.addEventListener('click', (e) => {
-          if (e.target === overlay) overlay.classList.remove('open');
+      document.querySelectorAll('.modal-overlay').forEach(ov => {
+        ov.addEventListener('click', (e) => {
+          if (e.target === ov) ov.classList.remove('open');
         });
       });
 
+      // Settings Toggles
       document.getElementById('toggle-light').addEventListener('change', (e) => {
-        document.documentElement.classList.toggle('light', e.target.checked);
-        localStorage.setItem(KEYS.THEME, e.target.checked ? 'light' : 'dark');
+        settings.lightTheme = e.target.checked;
+        saveJSON(STORAGE_KEYS.settings, settings);
+        applySettings();
       });
-
+      document.getElementById('toggle-hard').addEventListener('change', (e) => {
+        settings.hardMode = e.target.checked;
+        saveJSON(STORAGE_KEYS.settings, settings);
+      });
       document.getElementById('toggle-unlimited').addEventListener('change', (e) => {
-        if (e.target.checked) startUnlimitedGame();
-        else loadDailyGame();
+        settings.unlimitedMode = e.target.checked;
+        saveJSON(STORAGE_KEYS.settings, settings);
+        applySettings();
+        initGame();
+        showToast(settings.unlimitedMode ? 'Unlimited Mode enabled' : 'Daily Mode enabled');
+      });
+      document.getElementById('toggle-contrast').addEventListener('change', (e) => {
+        settings.highContrast = e.target.checked;
+        saveJSON(STORAGE_KEYS.settings, settings);
+        applySettings();
       });
 
-      document.getElementById('toggle-strict').addEventListener('change', (e) => {
-        state.strictDictionary = e.target.checked;
-        localStorage.setItem(KEYS.STRICT, String(state.strictDictionary));
-      });
-
-      document.getElementById('btn-share').addEventListener('click', () => {
-        if (state.guesses.length === 0) return;
-        copyText(buildShareText(), 'Copied grid to clipboard!');
-      });
-
+      // Stats Modal Actions
+      document.getElementById('btn-share').addEventListener('click', shareResults);
       document.getElementById('btn-new-unlimited').addEventListener('click', () => {
+        settings.unlimitedMode = true;
+        saveJSON(STORAGE_KEYS.settings, settings);
+        applySettings();
         closeModal('modal-stats');
-        startUnlimitedGame();
+        document.getElementById('start-screen').classList.add('hidden');
+        initGame();
       });
 
-      document.getElementById('btn-sched-save').addEventListener('click', () => {
-        const d = document.getElementById('sched-date').value;
-        const w = document.getElementById('sched-word').value.trim().toUpperCase();
-        if (!d) {
-          showToast('Pick a date first');
-          return;
-        }
-        if (!/^[A-Z]{5}$/.test(w)) {
-          showToast('Word must be exactly 5 letters');
-          return;
-        }
-        customOverrides[d] = w;
-        localStorage.setItem(KEYS.OVERRIDES, JSON.stringify(customOverrides));
-        WORD_SET.add(w);
-        document.getElementById('sched-word').value = '';
-        renderSchedulerModal();
-        if (state.mode === 'daily' && d === state.dateKey) loadDailyGame();
-        showToast(`Set ${d} → ${w}`);
+      // Cookie Banner Actions
+      document.getElementById('btn-cookie-details').addEventListener('click', () => {
+        document.getElementById('cookie-details').classList.toggle('open');
       });
-
-      document.getElementById('btn-copy-snippet').addEventListener('click', () => {
-        copyText(buildSnippet(), 'Copied CUSTOM_DAILY_WORDS snippet!');
+      document.getElementById('btn-cookie-essential').addEventListener('click', () => saveCookieChoice(false));
+      document.getElementById('btn-cookie-accept').addEventListener('click', () => saveCookieChoice(true));
+      document.getElementById('btn-open-cookies').addEventListener('click', () => {
+        closeModal('modal-settings');
+        document.getElementById('cookie-banner').classList.add('show');
       });
-
-      document.getElementById('btn-reset-overrides').addEventListener('click', () => {
-        customOverrides = {};
-        localStorage.removeItem(KEYS.OVERRIDES);
-        renderSchedulerModal();
-        if (state.mode === 'daily') loadDailyGame();
-        showToast('Cleared local overrides');
-      });
-    }
-
-    /* =====================================================================
-       BOOT
-       ===================================================================== */
-    initBoardDOM();
-    loadPreferencesAndData();
-    bindEvents();
-    loadDailyGame();
+    });
   </script>
 </body>
 </html>
