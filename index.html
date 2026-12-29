@@ -165,9 +165,10 @@
     }
 
     .start-title {
+      font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(1.85rem, 6.5vw, 2.35rem);
-      font-weight: 700;
-      letter-spacing: -0.02em;
+      font-weight: 600;
+      letter-spacing: -0.035em;
       line-height: 1.15;
       color: var(--fg);
       margin-bottom: 8px;
@@ -420,19 +421,19 @@
     .tile.correct {
       background: var(--color-correct);
       border-color: var(--color-correct);
-      color: #ffffff;
+      color: var(--tile-entry-fg);
     }
 
     .tile.present {
       background: var(--color-present);
       border-color: var(--color-present);
-      color: #ffffff;
+      color: var(--tile-entry-fg);
     }
 
     .tile.absent {
       background: var(--color-absent);
       border-color: var(--color-absent);
-      color: #ffffff;
+      color: var(--tile-entry-fg);
     }
 
     @keyframes pop {
