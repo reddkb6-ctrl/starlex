@@ -379,7 +379,7 @@
 
     .board {
       display: grid;
-      grid-template-rows: repeat(6, 1fr);
+      grid-template-rows: repeat(8, 1fr);
       gap: 6px;
       width: min(334px, 100%);
       height: min(400px, 100%);
@@ -1018,7 +1018,7 @@
         <button class="close-btn" data-close="modal-help" aria-label="Close">&times;</button>
       </div>
       <p style="font-size:0.88rem; line-height:1.5; color:var(--fg-muted); margin-bottom:14px;">
-        Guess the 5-letter word in 6 attempts. After each guess, the color of the tiles will change to show how close your guess was.
+        Guess the 5-letter word in 8 attempts. After each guess, the color of the tiles will change to show how close your guess was.
       </p>
 
       <div class="example-row">
@@ -1226,7 +1226,7 @@
     })();
 
     /* =====================================================================
-       2. BUILT-IN 5-LETTER DICTIONARY (1,200+ VALID WORDS & ANSWERS)
+       2. BUILT-IN 5-LETTER ANSWER AND GUESS DICTIONARIES
        ===================================================================== */
     const WORD_LIST = (
       "ABOUT ABOVE ABUSE ACTOR ACUTE ADMIT ADOPT ADULT AFTER AGAIN AGENT AGREE AHEAD ALARM ALBUM ALERT ALIEN ALIGN ALIKE ALIVE ALLOW ALONE ALONG ALTER AMBER AMISS AMONG AMPLE ANGEL ANGER ANGLE ANGRY APART APPLE APPLY ARENA ARGUE ARISE ARMOR ARRAY ARROW ASIDE ASSET ATLAS AUDIO AUDIT AVOID AWAKE AWARD AWARE AWFUL " +
@@ -1252,7 +1252,34 @@
     ).split(/\s+/).filter(w => w.length === 5);
 
     const WORDS = Array.from(new Set(WORD_LIST));
-    const WORD_SET = new Set(WORDS);
+    // Keep extra common and UK-English guesses out of the daily answer pool.
+    const EXTRA_GUESSES = (
+      "ABASE ABBEY ABIDE ABODE ABYSS ACORN ACRID ADAGE ADDED ADEPT ADOBE ADORE ADORN AFOOT AGATE AGAVE AGONY AISLE ALLEY ALLOT ALOOF AMEND ANKLE ANNOY ANTIC ANVIL APING APNEA ARBOR ARMED AROMA ARSON ASHES ASKED ATONE AUNTY AVAIL " +
+      "BAGEL BAKED BAKES BALMY BANJO BARON BASED BATCH BATTY BEARS BEETS BELLS BELTS BENDS BIBLE BIKER BINGO BIRCH BISON BLAZE BLEAK BLIMP BLISS BLOKE BLUNT BOATS BOGUS BOILS BOLTS BONES BOOMS BOOTS BORED BOWEL BOXED BOXES BRACE BRAID BRAWL BRIBE BROIL BROOM BROTH BRUNT BUCKS BUDDY BUGGY BUGLE BULKY BULLY BUNNY BURNT BUSHY " +
+      "CARDS CARED CARES CASES CASTS CAVES CHAPS CHATS CHIPS CHORE CHUCK CHUMP CLAMP CLANG CLANK CLAPS CLOVE COILS COINS COMBS COMFY COOKS COOLS CORES CORKS CORNY CREEP CRIES CRISP CUBES CUMIN CURLY CURRY CUTER " +
+      "DADDY DANDY DARES DATED DAZED DEANS DEBIT DEEDS DEITY DELVE DENIM DENTS DIALS DOLLS DOORS DOWNS DOWRY DRIPS DROPS DUSTS " +
+      "EASED EASES EATEN EATER ELATE ELDER ELVES ENDED ENEMA ENROL ERECT ETHER " +
+      "FABLE FAKED FAKES FAKIR FAMED FARES FARMS FATED FATES FEARS FEAST FELLA FELON FEMUR FERNS FIFES FILMS FILTH FINDS FINER FIRED FIRES FIRMS FIVES FIXES FLAKY FLAWS FLEAS FLIES FLIPS FLYER FOLKS FOOLS FORKS FORTS FOURS FUDGE FUELS " +
+      "GAMER GAMES GATES GAUDY GAZED GEARS GENES GEESE GHOST GIDDY GILLS GLADE GLAZE GLEES GLENS GLOWS GLUES GNOME GOATS GOLFS GOOFY GOOSE GORGE GRABS GRACE GRAMS GRAYS GREYS GRINS GRIPS GRITS GROAN GROWN " +
+      "HAILS HAIRS HALLS HALVE HANDS HANGS HARES HATED HATES HAUNT HEADS HEALS HEAPS HEATS HEELS HELPS HERDS HIKER HILLS HINTS HOBBY HOLES HOMES HOODS HOOPS HOPES HOPED HORNS HUGER HULLS HUMPS HUTCH " +
+      "ICIER ICILY IDEAS IDOLS IGLOO IMAGE INANE INBOX INERT INFER INLAY INSET IRONS ITEMS " +
+      "JACKS JAILS JAZZY JEANS JELLY JERKS JOKES JOLTS JUMPS " +
+      "KEEPS KITES KNEES KNOBS KNOTS " +
+      "LABEL LAMPS LANDS LANES LARVA LATCH LEADS LEANS LEAPS LEERS LEFTS LENDS LEPER LIEGE LIFTS LIKES LIMES LINES LIONS LIVED LIVES LOADS LOANS LOCKS LONER LOOKS LOOTS LOUDS LOVES LOVED LUNGS " +
+      "MACHO MAGES MAGIC MANGY MAPLE MARCH MARES MARKS MASON MATCH MATES MATEY MAYBE MEALS MEANS MEATS MELTS MENDS MERCY MERGE METRE MILLS MINCE MINDS MISER MIXES MOANS MOATS MODES MOODS MOONS MOPED MOPES MOTHS MOUNT MOVES MOWED MUCUS MUGGY MULLS " +
+      "NAILS NAMES NASTY NERDS NESTS NINJA NOBLE NODDY NOELS NOISES NORTH NOSED NOSES " +
+      "OAKEN OASIS OBEYS OCCUR ODDLY ODOUR OFTEN OLDER OMEGA ONION OPENS ORALS ORBIT ORDER ORGAN OUGHT OUTER " +
+      "PACES PADDY PAGES PAINS PAIRS PALMS PANTS PARKS PARTS PASTE PASTA PATSY PEARS PEERS PENCE PENCE? PETROL PILES PILLS PINTS PIPES PITCH PIVOT PIXEL PLAYS PLEAS PLOTS PLUGS PLUSH POEMS POETS POKES POOLS POPES PORCH POSES POSTS PRAWN PRAYS PRICE PRIDE PRIZE PROBE PROOF PROSE PROUD PUMPS PUPIL PURSE " +
+      "QUART QUOTE " +
+      "RACES RACKS RADAR RADII RAGES RAISE RAMPS RANKS RANTS RATES RAZOR REACH REACT READS REARS REBEL REEDS REELS REIGN RELAY RIDES RINGS RISKS ROADS ROARS ROCKS ROLLS ROOMS ROOTS ROPES RUGBY RULES RUMOR RUMOUR " +
+      "SAILS SAINT SALTS SANDS SAPPY SCARE SCARY SCENT SCONE SCOOP SCOUT SEALS SEAMS SEATS SEEDS SEEKS SEEMS SELLS SENSES SERVE SEVEN SHEDS SHELF SHIPS SHOPS SHORTS SHOWS SIGHT SIGNS SILKS SINGS SINKS SIZES SKIES SKIPS SLABS SLAMS SLAPS SLASH SLEDS SLEEK SLEPT SLICE SLIPS SLOWS SMALL SMART SMELL SMILE SMOKE SNAIL SNAPS SNEAK SNOWS SOAPS SOCKS SOFAS SOILS SOLAR SOLES SONGS SOOTH SORES SORTS SOUPS SOUTH SPARE SPEAK SPELL SPEND SPICE SPICY SPIES SPINS SPLIT SPOON SPORT SPOTS SQUAD STAGE STAIRS STAMP STAND STARS STEPS STICK STONE STOPS STORE STRAP STRAW STRAY STRIP SUGAR SUITS SUNNY SUPER SWEAR SWELL SWIFT SWIMS SWING " +
+      "TABLE TACKS TAILS TALES TALKS TANKS TAPES TASTE TEARS TEENS TELLY TEMPS TENDS TENTH TERMS THEME THICK THIEF THING THINK THINS THONG THUMB TIGER TILES TILLS TIMES TINNY TIRED TIRES TOADS TOAST TODAY TOILS TOKES TOOLS TOOTH TOPIC TOWEL TRACK TRADE TRAIL TRAIN TREES TRIPS TROTS TRUCK TRULY TUBES TUNES TURNS TWEED " +
+      "UNCLE UNDER UNITE UNITS UNITY UNTIL " +
+      "VALET VALVE VAPOR VAPOUR VEILS VEINS VERGE VERSE VESTS VEXED VIEWS VILLA VISIT VITAL " +
+      "WAGES WAIST WALES WALKS WALLS WANTS WARMS WARNS WASTE WATCH WAVES WEARS WEEKS WEIGH WELLS WELSH WHALE WHEAT WHEEL WIDEN WILLS WINES WINGS WIPES WISER WOMAN WOODS WOOLY WORDS WORKS WORMS WORSE WORST WORTH WOUND WRAPS " +
+      "YACHT YEAST YELLS YOUNG YOUTH ZEBRA"
+    ).split(/\s+/).filter(w => w.length === 5);
+    const WORD_SET = new Set([...WORDS, ...EXTRA_GUESSES]);
 
     /* =====================================================================
        3. STORAGE, SETTINGS & STATE
@@ -1292,7 +1319,9 @@
       try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
     }
 
-    let stats = loadJSON(STORAGE_KEYS.stats, { played: 0, won: 0, streak: 0, maxStreak: 0, dist: [0, 0, 0, 0, 0, 0] });
+    const MAX_GUESSES = 8;
+    let stats = loadJSON(STORAGE_KEYS.stats, { played: 0, won: 0, streak: 0, maxStreak: 0, dist: [0, 0, 0, 0, 0, 0, 0, 0] });
+    stats.dist = Array.from({ length: MAX_GUESSES }, (_, i) => stats.dist?.[i] || 0);
     let settings = loadJSON(STORAGE_KEYS.settings, { lightTheme: false, hardMode: false, unlimitedMode: false, highContrast: false });
 
     const state = {
@@ -1318,7 +1347,7 @@
     function buildBoard() {
       const board = document.getElementById('board');
       board.innerHTML = '';
-      for (let r = 0; r < 6; r++) {
+      for (let r = 0; r < MAX_GUESSES; r++) {
         const row = document.createElement('div');
         row.className = 'row';
         row.id = `row-${r}`;
@@ -1464,7 +1493,7 @@
 
     function updateCurrentRow() {
       const r = state.guesses.length;
-      if (r >= 6) return;
+      if (r >= MAX_GUESSES) return;
       for (let c = 0; c < 5; c++) {
         const tile = document.getElementById(`tile-${r}-${c}`);
         const ch = state.current[c] || '';
@@ -1567,11 +1596,11 @@
           state.status = 'won';
           recordStats(true, state.guesses.length);
           saveDailyProgress();
-          showToast(['Genius', 'Magnificent', 'Impressive', 'Splendid', 'Great', 'Phew'][state.guesses.length - 1] || 'Solved', 2200);
+          showToast(['Genius', 'Magnificent', 'Impressive', 'Splendid', 'Great', 'Nice', 'Close', 'Phew'][state.guesses.length - 1] || 'Solved', 2200);
           setTimeout(openStatsModal, 1150);
-        } else if (state.guesses.length >= 6) {
+        } else if (state.guesses.length >= MAX_GUESSES) {
           state.status = 'lost';
-          recordStats(false, 6);
+          recordStats(false, MAX_GUESSES);
           saveDailyProgress();
           showToast(state.target, 3200);
           setTimeout(openStatsModal, 1350);
@@ -1607,7 +1636,7 @@
       const distEl = document.getElementById('dist-container');
       distEl.innerHTML = '';
       const maxVal = Math.max(1, ...stats.dist);
-      for (let i = 0; i < 6; i++) {
+      for (let i = 0; i < MAX_GUESSES; i++) {
         const count = stats.dist[i];
         const width = Math.max(8, Math.round((count / maxVal) * 100));
         const hi = state.status === 'won' && state.guesses.length === i + 1;
@@ -1627,8 +1656,8 @@
         ? { correct: '🟧', present: '🟦', absent: '⬛' }
         : { correct: '🟩', present: '🟨', absent: '⬛' };
       const header = settings.unlimitedMode
-        ? `Starlex Unlimited ${state.status === 'won' ? state.guesses.length : 'X'}/6`
-        : `Starlex #${state.dayInfo.dayNumber} ${state.status === 'won' ? state.guesses.length : 'X'}/6`;
+        ? `Starlex Unlimited ${state.status === 'won' ? state.guesses.length : 'X'}/${MAX_GUESSES}`
+        : `Starlex #${state.dayInfo.dayNumber} ${state.status === 'won' ? state.guesses.length : 'X'}/${MAX_GUESSES}`;
       const grid = state.evaluations.map(r => r.map(s => map[s]).join('')).join('\n');
       const text = `${header}\n\n${grid}`;
       const ta = document.createElement('textarea');
