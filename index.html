@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Starlex — The Word Guessing Game. Made by Aarav</title>
+  <title>Starlex — Daily Word Game</title>
   <!-- Data-URI SVG Favicon featuring the minimalist orbital Starlex logo -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23e2e5e9'/%3E%3Cstop offset='100%25' stop-color='%236c727c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='%230e0f12'/%3E%3Cg fill='none' stroke='url(%23g)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='50' cy='50' r='19'/%3E%3Ccircle cx='50' cy='50' r='6.5'/%3E%3Cg%3E%3Cpath d='M50 31 L50 18 A32 32 0 0 1 77.5 38'/%3E%3Ccircle cx='81' cy='43' r='6'/%3E%3C/g%3E%3Cg transform='rotate(120 50 50)'%3E%3Cpath d='M50 31 L50 18 A32 32 0 0 1 77.5 38'/%3E%3Ccircle cx='81' cy='43' r='6'/%3E%3C/g%3E%3Cg transform='rotate(240 50 50)'%3E%3Cpath d='M50 31 L50 18 A32 32 0 0 1 77.5 38'/%3E%3Ccircle cx='81' cy='43' r='6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E" />
   <style>
@@ -165,27 +165,26 @@
     }
 
     .start-title {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: clamp(1.85rem, 6.5vw, 2.35rem);
-      font-weight: 600;
-      letter-spacing: -0.035em;
-      line-height: 1.15;
+      font-size: clamp(2.2rem, 7vw, 2.8rem);
+      font-weight: 750;
+      letter-spacing: -0.055em;
+      line-height: 1.05;
       color: var(--fg);
-      margin-bottom: 8px;
+      margin-bottom: 12px;
     }
 
     .start-subtitle {
-      font-size: clamp(0.95rem, 3.6vw, 1.05rem);
+      font-size: clamp(0.95rem, 3.6vw, 1.02rem);
       color: var(--fg-muted);
       font-weight: 400;
-      margin-bottom: 32px;
-      letter-spacing: 0.01em;
+      line-height: 1.55;
+      margin-bottom: 28px;
     }
 
     .start-actions {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       width: 100%;
       max-width: 240px;
       margin-bottom: 32px;
@@ -205,6 +204,11 @@
 
     .pill-btn:active {
       transform: scale(0.985);
+    }
+
+    .pill-btn:focus-visible {
+      outline: 2px solid var(--color-present);
+      outline-offset: 3px;
     }
 
     .pill-btn-primary {
@@ -912,7 +916,7 @@
   <div class="toast-container" id="toasts" aria-live="polite"></div>
 
   <!-- START MENU -->
-  <section class="start-screen" id="start-screen" aria-label="Welcome to Starlex">
+  <section class="start-screen" id="start-screen" aria-label="Starlex main menu">
     <div class="start-content">
       <div class="start-logo-wrap" aria-hidden="true">
         <svg class="orbital-logo orbital-logo-spin" width="84" height="84" viewBox="0 0 100 100" fill="none" stroke="url(#starlex-silver-grad)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
@@ -933,15 +937,16 @@
         </svg>
       </div>
 
-      <h1 class="start-title">Welcome to Starlex</h1>
-      <p class="start-subtitle">The word guessing game.</p>
+      <h1 class="start-title">Starlex</h1>
+      <p class="start-subtitle">A five-letter word game. Solve it in eight guesses.</p>
 
       <div class="start-actions">
         <button class="pill-btn pill-btn-primary" id="btn-play-now">Play Now</button>
+        <button class="pill-btn pill-btn-secondary" id="btn-start-help">How To Play</button>
         <button class="pill-btn pill-btn-secondary" id="btn-start-settings">Settings</button>
       </div>
 
-      <div class="start-footer" id="start-footer">Transmission #363 · Dec 29, 2026</div>
+      <div class="start-footer" id="start-footer">Daily puzzle #363 · Dec 29, 2026</div>
       <div class="start-credit">Made by Aarav P</div>
     </div>
   </section>
@@ -1267,19 +1272,44 @@
       "KEEPS KITES KNEES KNOBS KNOTS " +
       "LABEL LAMPS LANDS LANES LARVA LATCH LEADS LEANS LEAPS LEERS LEFTS LENDS LEPER LIEGE LIFTS LIKES LIMES LINES LIONS LIVED LIVES LOADS LOANS LOCKS LONER LOOKS LOOTS LOUDS LOVES LOVED LUNGS " +
       "MACHO MAGES MAGIC MANGY MAPLE MARCH MARES MARKS MASON MATCH MATES MATEY MAYBE MEALS MEANS MEATS MELTS MENDS MERCY MERGE METRE MILLS MINCE MINDS MISER MIXES MOANS MOATS MODES MOODS MOONS MOPED MOPES MOTHS MOUNT MOVES MOWED MUCUS MUGGY MULLS " +
-      "NAILS NAMES NASTY NERDS NESTS NINJA NOBLE NODDY NOELS NOISES NORTH NOSED NOSES " +
+      "NAILS NAMES NASTY NERDS NESTS NINJA NOBLE NODDY NOELS NORTH NOSED NOSES " +
       "OAKEN OASIS OBEYS OCCUR ODDLY ODOUR OFTEN OLDER OMEGA ONION OPENS ORALS ORBIT ORDER ORGAN OUGHT OUTER " +
-      "PACES PADDY PAGES PAINS PAIRS PALMS PANTS PARKS PARTS PASTE PASTA PATSY PEARS PEERS PENCE PENCE? PETROL PILES PILLS PINTS PIPES PITCH PIVOT PIXEL PLAYS PLEAS PLOTS PLUGS PLUSH POEMS POETS POKES POOLS POPES PORCH POSES POSTS PRAWN PRAYS PRICE PRIDE PRIZE PROBE PROOF PROSE PROUD PUMPS PUPIL PURSE " +
+      "PACES PADDY PAGES PAINS PAIRS PALMS PANTS PARKS PARTS PASTE PASTA PATSY PEARS PEERS PENCE PILES PILLS PINTS PIPES PITCH PIVOT PIXEL PLAYS PLEAS PLOTS PLUGS PLUSH POEMS POETS POKES POOLS POPES PORCH POSES POSTS PRAWN PRAYS PRICE PRIDE PRIZE PROBE PROOF PROSE PROUD PUMPS PUPIL PURSE " +
       "QUART QUOTE " +
-      "RACES RACKS RADAR RADII RAGES RAISE RAMPS RANKS RANTS RATES RAZOR REACH REACT READS REARS REBEL REEDS REELS REIGN RELAY RIDES RINGS RISKS ROADS ROARS ROCKS ROLLS ROOMS ROOTS ROPES RUGBY RULES RUMOR RUMOUR " +
-      "SAILS SAINT SALTS SANDS SAPPY SCARE SCARY SCENT SCONE SCOOP SCOUT SEALS SEAMS SEATS SEEDS SEEKS SEEMS SELLS SENSES SERVE SEVEN SHEDS SHELF SHIPS SHOPS SHORTS SHOWS SIGHT SIGNS SILKS SINGS SINKS SIZES SKIES SKIPS SLABS SLAMS SLAPS SLASH SLEDS SLEEK SLEPT SLICE SLIPS SLOWS SMALL SMART SMELL SMILE SMOKE SNAIL SNAPS SNEAK SNOWS SOAPS SOCKS SOFAS SOILS SOLAR SOLES SONGS SOOTH SORES SORTS SOUPS SOUTH SPARE SPEAK SPELL SPEND SPICE SPICY SPIES SPINS SPLIT SPOON SPORT SPOTS SQUAD STAGE STAIRS STAMP STAND STARS STEPS STICK STONE STOPS STORE STRAP STRAW STRAY STRIP SUGAR SUITS SUNNY SUPER SWEAR SWELL SWIFT SWIMS SWING " +
+      "RACES RACKS RADAR RADII RAGES RAISE RAMPS RANKS RANTS RATES RAZOR REACH REACT READS REARS REBEL REEDS REELS REIGN RELAY RIDES RINGS RISKS ROADS ROARS ROCKS ROLLS ROOMS ROOTS ROPES RUGBY RULES RUMOR " +
+      "SAILS SAINT SALTS SANDS SAPPY SCARE SCARY SCENT SCONE SCOOP SCOUT SEALS SEAMS SEATS SEEDS SEEKS SEEMS SELLS SENSE SERVE SEVEN SHEDS SHELF SHIPS SHOPS SHORT SHOWS SIGHT SIGNS SILKS SINGS SINKS SIZES SKIES SKIPS SLABS SLAMS SLAPS SLASH SLEDS SLEEK SLEPT SLICE SLIPS SLOWS SMALL SMART SMELL SMILE SMOKE SNAIL SNAPS SNEAK SNOWS SOAPS SOCKS SOFAS SOILS SOLAR SOLES SONGS SOOTH SORES SORTS SOUPS SOUTH SPARE SPEAK SPELL SPEND SPICE SPICY SPIES SPINS SPLIT SPOON SPORT SPOTS SQUAD STAGE STAIR STAMP STAND STARS STEPS STICK STONE STOPS STORE STRAP STRAW STRAY STRIP SUGAR SUITS SUNNY SUPER SWEAR SWELL SWIFT SWIMS SWING " +
       "TABLE TACKS TAILS TALES TALKS TANKS TAPES TASTE TEARS TEENS TELLY TEMPS TENDS TENTH TERMS THEME THICK THIEF THING THINK THINS THONG THUMB TIGER TILES TILLS TIMES TINNY TIRED TIRES TOADS TOAST TODAY TOILS TOKES TOOLS TOOTH TOPIC TOWEL TRACK TRADE TRAIL TRAIN TREES TRIPS TROTS TRUCK TRULY TUBES TUNES TURNS TWEED " +
       "UNCLE UNDER UNITE UNITS UNITY UNTIL " +
       "VALET VALVE VAPOR VAPOUR VEILS VEINS VERGE VERSE VESTS VEXED VIEWS VILLA VISIT VITAL " +
       "WAGES WAIST WALES WALKS WALLS WANTS WARMS WARNS WASTE WATCH WAVES WEARS WEEKS WEIGH WELLS WELSH WHALE WHEAT WHEEL WIDEN WILLS WINES WINGS WIPES WISER WOMAN WOODS WOOLY WORDS WORKS WORMS WORSE WORST WORTH WOUND WRAPS " +
       "YACHT YEAST YELLS YOUNG YOUTH ZEBRA"
     ).split(/\s+/).filter(w => w.length === 5);
-    const WORD_SET = new Set([...WORDS, ...EXTRA_GUESSES]);
+    const COMMON_GUESSES = (
+      "ABACK ABASH ABATE ABBOT ABHOR ABORT ABUTS ACHED AFFIX AFIRE AGILE AGLOW AIDED ALOFT AMUSE ANISE ANNEX ANODE APACE APHID ASPEN ASSAY ASTER AWAIT AXIOM " +
+      "BAGGY BARGE BARKS BASER BATHS BEADS BEANS BEATS BEGAT BEGUN BELCH BEEFY BERTH BIKES BILLS BIRDS BITES BLARE BLEAT BLOAT BLURB BOGEY BONNY BORAX BORES BORNE BOSOM BOUTS BOWED BOWER BOWLS BOXER BRASH BRINY BROOD BURLY " +
+      "CABBY CAGED CAGES CAKES CALMS CANED CANES CAPER CARER CAROL CASED CATER CEDES CHAFE CHARS CHEWS CHIDE CHILI CHIME CHINK CHIRP CHOCK CHOMP CHOPS CHORE CHUBS CHURN COALS COATS CODER CODES COPED COPES CORNS COVES COWER CRABS CRAMP CREWS CRIED CROAK CROOK CROPS CURLS " +
+      "DALLY DARED DAZED DEBIT DEEDS DEITY DELVE DENIM DENTS DIALS DOSED DWELT " +
+      "EARED EVENS EXERT " +
+      "FACED FACES FIBRE FUGUE FUMES " +
+      "GAMUT GASES GAWKY GAZER GELID GENTS GLOAT GOOEY GRAFT GRATE GRAVE GRAVY GREET GRIEF GROAN GROPE GROUT GRUEL " +
+      "HAILS HALVE HARES HAUNT HEALS HEAPS HEATS HELMS HERDS HIKER HILLS HINTS HOLES HOODS HOOPS HOPED HORNS HULLS HUMPS HUTCH " +
+      "INBOX INLAY INSET IRATE IRONS ITEMS " +
+      "JACKS JAILS JELTS JOLTS " +
+      "KEELS KICKS KILLS KILNS KNEAD KNEEL KNITS KNOCK " +
+      "LANKY LATCH LEERS LEPER LIEGE LITRE LOOTS LONER LUNGS " +
+      "MAMBO MANGY MARES MATES MELTS MENDS METRE MOATS MOULD MOPED MOPES MOTHS MULLS " +
+      "NAILS NERDS NESTS NOELS NOSED NOSES " +
+      "OAKEN OBEYS ODDLY ODOUR ORALS OUGHT " +
+      "PACES PAGES PAIRS PALMS PANTS PARKS PARTS PEARS PEERS PILES PINTS PIPES PLEAS PLUGS POEMS POETS POKES POPES POSES POSTS PRAYS PUMPS " +
+      "RACKS RAGES RAMPS RANKS RANTS READS REARS REEDS REELS RIDES RISKS ROADS ROARS ROCKS ROLLS ROOTS ROPES RULES " +
+      "SAILS SALTS SANDS SCONE SCOOP SCOUT SEALS SEAMS SEATS SEEDS SELLS SHEDS SHIPS SHOPS SILKS SINKS SKIES SKIPS SLABS SLAMS SLEDS SLIPS SNAPS SNOWS SOCKS SOFAS SOLES SORES SORTS SOUPS SPINS SPOTS STARS STEPS STOPS SUITS SWIMS " +
+      "TACKS TAILS TALES TALKS TANKS TAPES TEARS TEENS TEMPS TENDS TERMS THINS TILES TILLS TIMES TINNY TIRED TIRES TOADS TOILS TOKES TOOLS TROTS TUBES TUNES TURNS TYRES " +
+      "UNCLE UNITS " +
+      "SABRE VALET VEILS VEINS VESTS VEXED VIEWS " +
+      "WAGES WALES WALKS WALLS WARMS WARNS WEARS WEEKS WELLS WILLS WINES WINGS WIPES WOODS WORDS WORKS WORMS WRAPS " +
+      "YELLS"
+    ).split(/\s+/).filter(w => w.length === 5);
+    const WORD_SET = new Set([...WORDS, ...EXTRA_GUESSES, ...COMMON_GUESSES]);
 
     /* =====================================================================
        3. STORAGE, SETTINGS & STATE
@@ -1412,8 +1442,9 @@
       state.keyStates = {};
       state.isRevealing = false;
 
-      document.getElementById('start-footer').textContent =
-        `Transmission #${state.dayInfo.dayNumber} · ${state.dayInfo.formatted}`;
+      document.getElementById('start-footer').textContent = settings.unlimitedMode
+        ? 'Unlimited mode · Random words'
+        : `Daily puzzle #${state.dayInfo.dayNumber} · ${state.dayInfo.formatted}`;
 
       if (!settings.unlimitedMode) {
         state.target = getDailyWord(state.dayInfo.dayNumber);
@@ -1512,16 +1543,31 @@
 
     function checkHardMode(guess) {
       if (!settings.hardMode || state.guesses.length === 0) return null;
-      const last = state.guesses[state.guesses.length - 1];
-      const ev = state.evaluations[state.guesses.length - 1];
-      for (let i = 0; i < 5; i++) {
-        if (ev[i] === 'correct' && guess[i] !== last[i]) {
-          return `${i + 1}th letter must be ${last[i]}`;
+      const requiredCounts = {};
+      for (let r = 0; r < state.guesses.length; r++) {
+        const previous = state.guesses[r];
+        const evaluation = state.evaluations[r];
+        const revealedCounts = {};
+        for (let i = 0; i < 5; i++) {
+          if (evaluation[i] === 'correct' && guess[i] !== previous[i]) {
+            return `Position ${i + 1} must be ${previous[i]}`;
+          }
+          if (evaluation[i] !== 'absent') {
+            revealedCounts[previous[i]] = (revealedCounts[previous[i]] || 0) + 1;
+          }
+        }
+        for (const [letter, count] of Object.entries(revealedCounts)) {
+          requiredCounts[letter] = Math.max(requiredCounts[letter] || 0, count);
         }
       }
-      for (let i = 0; i < 5; i++) {
-        if (ev[i] === 'present' && !guess.includes(last[i])) {
-          return `Guess must contain ${last[i]}`;
+
+      const guessCounts = {};
+      for (const letter of guess) {
+        guessCounts[letter] = (guessCounts[letter] || 0) + 1;
+      }
+      for (const [letter, count] of Object.entries(requiredCounts)) {
+        if ((guessCounts[letter] || 0) < count) {
+          return `Guess must contain at least ${count} ${letter}${count > 1 ? 's' : ''}`;
         }
       }
       return null;
@@ -1721,6 +1767,7 @@
         document.getElementById('start-screen').classList.add('hidden');
       });
       document.getElementById('btn-start-settings').addEventListener('click', () => openModal('modal-settings'));
+      document.getElementById('btn-start-help').addEventListener('click', () => openModal('modal-help'));
       document.getElementById('btn-home').addEventListener('click', () => {
         document.getElementById('start-screen').classList.remove('hidden');
       });
