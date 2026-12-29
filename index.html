@@ -1,0 +1,1901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>STARLEX — Daily Transmission</title>
+  <!-- Google Fonts: Space Grotesk (Logo/Headings) & Libre Franklin (Classic Wordle-style Tiles/Keys) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =====================================================================
+       STARLEX COSMIC THEME PALETTES (Dark Default + Daylight Observatory)
+       ===================================================================== */
+    :root {
+      /* Cosmic Dark Mode (Default) */
+      --bg-base: #080c16;
+      --bg-radial: radial-gradient(ellipse at 50% 0%, #16203d 0%, #0d1326 48%, #080c16 100%);
+      --fg: #f1f5f9;
+      --fg-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --border: #25304d;
+      --border-active: #38bdf8;
+      --tile-bg-empty: rgba(15, 23, 42, 0.55);
+      --tile-text-empty: #f8fafc;
+      --tile-text-filled: #ffffff;
+      --key-bg: #1e293b;
+      --key-bg-hover: #2d3c56;
+      --key-fg: #f1f5f9;
+      --modal-bg: #0f172a;
+      --modal-border: #293656;
+      --modal-overlay: rgba(5, 8, 17, 0.78);
+      --toast-bg: #f1f5f9;
+      --toast-fg: #080c16;
+      --header-border: rgba(56, 189, 248, 0.16);
+      --surface-subtle: #141e33;
+      --star-opacity: 0.75;
+
+      /* Feedback Colors */
+      --color-correct: #10b981;
+      --color-correct-glow: rgba(16, 185, 129, 0.38);
+      --color-present: #f59e0b;
+      --color-present-glow: rgba(245, 158, 11, 0.28);
+      --color-absent: #232b42;
+    }
+
+    html.light {
+      /* Daylight Observatory Mode */
+      --bg-base: #f1f5f9;
+      --bg-radial: radial-gradient(ellipse at 50% 0%, #e0f2fe 0%, #f1f5f9 55%, #e2e8f0 100%);
+      --fg: #0f172a;
+      --fg-muted: #475569;
+      --accent: #0284c7;
+      --accent-glow: rgba(2, 132, 199, 0.18);
+      --border: #cbd5e1;
+      --border-active: #0284c7;
+      --tile-bg-empty: rgba(255, 255, 255, 0.85);
+      --tile-text-empty: #0f172a;
+      --tile-text-filled: #ffffff;
+      --key-bg: #e2e8f0;
+      --key-bg-hover: #cbd5e1;
+      --key-fg: #0f172a;
+      --modal-bg: #ffffff;
+      --modal-border: #cbd5e1;
+      --modal-overlay: rgba(241, 245, 249, 0.78);
+      --toast-bg: #0f172a;
+      --toast-fg: #f8fafc;
+      --header-border: #cbd5e1;
+      --surface-subtle: #f8fafc;
+      --star-opacity: 0;
+
+      /* Feedback Colors */
+      --color-correct: #059669;
+      --color-correct-glow: rgba(5, 150, 105, 0.15);
+      --color-present: #d97706;
+      --color-present-glow: rgba(217, 119, 6, 0.15);
+      --color-absent: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background-color: var(--bg-base);
+      background-image: var(--bg-radial);
+      background-attachment: fixed;
+      color: var(--fg);
+      font-family: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
+      transition: background-color 0.25s ease, color 0.25s ease;
+      overflow-x: hidden;
+    }
+
+    /* Subtle CSS Twinkling Starfield */
+    .starfield {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: var(--star-opacity);
+      transition: opacity 0.3s ease;
+      overflow: hidden;
+    }
+
+    .stars-layer {
+      position: absolute;
+      inset: 0;
+      background-repeat: repeat;
+    }
+
+    .stars-1 {
+      background-image:
+        radial-gradient(1.2px 1.2px at 14% 18%, rgba(255,255,255,0.9), transparent),
+        radial-gradient(1px 1px at 32% 44%, rgba(186,230,253,0.8), transparent),
+        radial-gradient(1.5px 1.5px at 56% 12%, rgba(255,255,255,0.85), transparent),
+        radial-gradient(1px 1px at 78% 28%, rgba(125,211,252,0.75), transparent),
+        radial-gradient(1.2px 1.2px at 88% 66%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1px 1px at 22% 76%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1.3px 1.3px at 64% 82%, rgba(186,230,253,0.75), transparent),
+        radial-gradient(1px 1px at 42% 91%, rgba(255,255,255,0.6), transparent);
+      background-size: 320px 320px;
+      animation: twinkle 6s ease-in-out infinite alternate;
+    }
+
+    .stars-2 {
+      background-image:
+        radial-gradient(1px 1px at 8% 62%, rgba(255,255,255,0.65), transparent),
+        radial-gradient(1.4px 1.4px at 48% 26%, rgba(167,243,208,0.6), transparent),
+        radial-gradient(1px 1px at 71% 52%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.2px 1.2px at 92% 14%, rgba(253,230,138,0.55), transparent),
+        radial-gradient(1px 1px at 18% 36%, rgba(255,255,255,0.5), transparent),
+        radial-gradient(1.2px 1.2px at 82% 88%, rgba(186,230,253,0.65), transparent);
+      background-size: 460px 460px;
+      animation: twinkle 9s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; }
+      100% { opacity: 1; }
+    }
+
+    .app {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      max-height: 100dvh;
+      width: 100%;
+      align-items: center;
+    }
+
+    /* Header */
+    header {
+      width: 100%;
+      height: 62px;
+      border-bottom: 1px solid var(--header-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      position: relative;
+      flex-shrink: 0;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .header-left, .header-right {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      z-index: 2;
+    }
+
+    .title-wrap {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+    }
+
+    .title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.35rem, 4.6vw, 1.95rem);
+      letter-spacing: 0.22em;
+      text-indent: 0.22em;
+      line-height: 1;
+      color: var(--fg);
+      text-shadow: 0 0 18px var(--accent-glow);
+    }
+
+    .mode-badge {
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--fg);
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background-color: rgba(148, 163, 184, 0.18);
+      color: var(--accent);
+    }
+
+    .icon-btn svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .mode-btn {
+      font-family: inherit;
+      font-size: 0.64rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      color: var(--fg);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      margin-left: 3px;
+    }
+
+    .mode-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Toast Notifications */
+    #toast-container {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background-color: var(--toast-bg);
+      color: var(--toast-fg);
+      padding: 11px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      opacity: 1;
+      transition: opacity 0.25s ease;
+      text-align: center;
+    }
+
+    .toast.fade-out {
+      opacity: 0;
+    }
+
+    /* Main Board Area */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 500px;
+      padding: 8px 10px 4px;
+      min-height: 0;
+    }
+
+    .board-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+    }
+
+    .board {
+      display: grid;
+      grid-template-rows: repeat(6, 1fr);
+      grid-gap: 6px;
+      width: min(332px, 86vw, 48dvh);
+      aspect-ratio: 5 / 6;
+      padding: 4px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-gap: 6px;
+    }
+
+    .tile {
+      width: 100%;
+      height: 100%;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Libre Franklin', sans-serif;
+      font-size: clamp(1.5rem, 6vw, 2rem);
+      font-weight: 800;
+      line-height: 1;
+      text-transform: uppercase;
+      user-select: none;
+      border-radius: 6px;
+      border: 2px solid var(--border);
+      background-color: var(--tile-bg-empty);
+      color: var(--tile-text-empty);
+      transition: border-color 0.1s ease, box-shadow 0.2s ease;
+    }
+
+    .tile[data-state="tbd"] {
+      border-color: var(--border-active);
+      box-shadow: 0 0 10px var(--accent-glow);
+      animation: pop 0.1s ease-in-out;
+    }
+
+    .tile[data-state="correct"] {
+      background-color: var(--color-correct);
+      border-color: var(--color-correct);
+      color: var(--tile-text-filled);
+      box-shadow: 0 0 14px var(--color-correct-glow);
+    }
+
+    .tile[data-state="present"] {
+      background-color: var(--color-present);
+      border-color: var(--color-present);
+      color: var(--tile-text-filled);
+      box-shadow: 0 0 12px var(--color-present-glow);
+    }
+
+    .tile[data-state="absent"] {
+      background-color: var(--color-absent);
+      border-color: var(--color-absent);
+      color: var(--tile-text-filled);
+      box-shadow: none;
+    }
+
+    /* Animations */
+    @keyframes pop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .row.shake {
+      animation: shake 0.45s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes shake {
+      10%, 90% { transform: translateX(-2px); }
+      20%, 80% { transform: translateX(4px); }
+      30%, 50%, 70% { transform: translateX(-6px); }
+      40%, 60% { transform: translateX(6px); }
+    }
+
+    .tile.flip-in {
+      animation: flipIn 0.24s ease-in forwards;
+    }
+
+    .tile.flip-out {
+      animation: flipOut 0.24s ease-out forwards;
+    }
+
+    @keyframes flipIn {
+      0% { transform: rotateX(0deg); }
+      100% { transform: rotateX(-90deg); }
+    }
+
+    @keyframes flipOut {
+      0% { transform: rotateX(-90deg); }
+      100% { transform: rotateX(0deg); }
+    }
+
+    .tile.bounce {
+      animation: bounce 0.9s ease forwards;
+    }
+
+    @keyframes bounce {
+      0%, 20% { transform: translateY(0); }
+      40% { transform: translateY(-22px); }
+      50% { transform: translateY(4px); }
+      60% { transform: translateY(-12px); }
+      80% { transform: translateY(2px); }
+      100% { transform: translateY(0); }
+    }
+
+    /* Keyboard */
+    .keyboard {
+      width: 100%;
+      max-width: 500px;
+      padding: 6px 8px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .kb-row {
+      display: flex;
+      width: 100%;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .kb-spacer {
+      flex: 0.5;
+    }
+
+    .key {
+      font-family: 'Libre Franklin', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.75rem, 3.2vw, 0.88rem);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      padding: 0;
+      height: clamp(46px, 7.2dvh, 56px);
+      border-radius: 6px;
+      cursor: pointer;
+      background-color: var(--key-bg);
+      color: var(--key-fg);
+      flex: 1;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-transform: uppercase;
+      transition: background-color 0.2s ease, color 0.2s ease, transform 0.05s ease, border-color 0.2s ease;
+    }
+
+    .key:hover {
+      background-color: var(--key-bg-hover);
+    }
+
+    .key:active {
+      transform: scale(0.95);
+    }
+
+    .key.wide {
+      flex: 1.5;
+      font-size: clamp(0.62rem, 2.5vw, 0.76rem);
+      letter-spacing: 0.04em;
+    }
+
+    .key[data-state="correct"] {
+      background-color: var(--color-correct);
+      border-color: var(--color-correct);
+      color: #ffffff;
+    }
+
+    .key[data-state="present"] {
+      background-color: var(--color-present);
+      border-color: var(--color-present);
+      color: #ffffff;
+    }
+
+    .key[data-state="absent"] {
+      background-color: var(--color-absent);
+      border-color: transparent;
+      color: #94a3b8;
+    }
+
+    html.light .key[data-state="absent"] {
+      color: #ffffff;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: var(--modal-overlay);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 500;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal {
+      background-color: var(--modal-bg);
+      color: var(--fg);
+      width: 100%;
+      max-width: 460px;
+      max-height: 90dvh;
+      overflow-y: auto;
+      border-radius: 12px;
+      border: 1px solid var(--modal-border);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.4);
+      padding: 22px 24px 24px;
+      position: relative;
+      animation: modalIn 0.18s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: var(--fg-muted);
+      cursor: pointer;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    .modal-close:hover {
+      color: var(--fg);
+      background: rgba(148, 163, 184, 0.16);
+    }
+
+    .modal h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      text-align: center;
+      margin-bottom: 14px;
+      color: var(--fg);
+    }
+
+    .modal p, .modal li {
+      font-size: 0.87rem;
+      line-height: 1.5;
+      margin-bottom: 8px;
+      color: var(--fg);
+    }
+
+    .modal ul {
+      padding-left: 18px;
+      margin-bottom: 12px;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 14px 0;
+    }
+
+    /* Help Examples */
+    .example-row {
+      display: flex;
+      gap: 5px;
+      margin: 10px 0 6px;
+    }
+
+    .example-tile {
+      width: 38px;
+      height: 38px;
+      border-radius: 5px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Libre Franklin', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      border: 2px solid var(--border);
+      color: var(--fg);
+      background-color: var(--tile-bg-empty);
+    }
+
+    .example-tile.correct { background: var(--color-correct); border-color: var(--color-correct); color: #fff; }
+    .example-tile.present { background: var(--color-present); border-color: var(--color-present); color: #fff; }
+    .example-tile.absent { background: var(--color-absent); border-color: var(--color-absent); color: #fff; }
+
+    /* Stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      color: var(--fg-muted);
+      margin-top: 3px;
+    }
+
+    .dist-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      text-align: center;
+      color: var(--fg-muted);
+    }
+
+    .dist-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .dist-bar-wrap {
+      flex: 1;
+      display: flex;
+    }
+
+    .dist-bar {
+      background-color: var(--color-absent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      min-width: 24px;
+      text-align: right;
+      border-radius: 3px;
+      transition: width 0.3s ease;
+    }
+
+    .dist-bar.highlight {
+      background-color: var(--color-correct);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-primary, .btn-secondary {
+      flex: 1;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 11px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      transition: opacity 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--color-correct);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background-color: var(--key-bg);
+      color: var(--key-fg);
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary:hover, .btn-secondary:hover { opacity: 0.9; }
+    .btn-primary:active, .btn-secondary:active { transform: scale(0.98); }
+
+    /* Scheduler Modal */
+    .scheduler-form {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0 12px;
+      flex-wrap: wrap;
+    }
+
+    .input-field {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 9px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+      color: var(--fg);
+    }
+
+    .input-date {
+      flex: 1.2;
+      min-width: 140px;
+    }
+
+    .input-word {
+      flex: 1;
+      min-width: 100px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 800;
+    }
+
+    .schedule-list {
+      max-height: 150px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background-color: var(--surface-subtle);
+      margin-bottom: 12px;
+    }
+
+    .schedule-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+
+    .schedule-item:last-child {
+      border-bottom: none;
+    }
+
+    .schedule-date {
+      font-weight: 600;
+      color: var(--fg-muted);
+    }
+
+    .schedule-word {
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .schedule-tag {
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: var(--color-present);
+      color: #fff;
+      margin-left: 6px;
+    }
+
+    .schedule-tag.today {
+      background-color: var(--color-correct);
+    }
+
+    .delete-mini {
+      background: transparent;
+      border: none;
+      color: var(--fg-muted);
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .delete-mini:hover {
+      color: #f87171;
+      background: rgba(248, 113, 113, 0.12);
+    }
+
+    .code-preview {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px;
+      white-space: pre;
+      overflow-x: auto;
+      max-height: 120px;
+      color: var(--fg);
+      margin-top: 6px;
+    }
+
+    /* Settings Row */
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .setting-row:last-child {
+      border-bottom: none;
+    }
+
+    .setting-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .setting-desc {
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      margin-top: 2px;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .switch input { opacity: 0; width: 0; height: 0; }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #475569;
+      border-radius: 24px;
+      transition: 0.2s;
+    }
+
+    .slider:before {
+      content: "";
+      position: absolute;
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    input:checked + .slider {
+      background-color: var(--color-correct);
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(18px);
+    }
+
+    @media (max-width: 400px) {
+      .mode-btn { display: none; }
+      .icon-btn { width: 32px; height: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Subtle Cosmic Starfield -->
+  <div class="starfield" aria-hidden="true">
+    <div class="stars-layer stars-1"></div>
+    <div class="stars-layer stars-2"></div>
+  </div>
+
+  <div class="app">
+    <!-- HEADER -->
+    <header>
+      <div class="header-left">
+        <button class="icon-btn" id="btn-help" title="How to Decode" aria-label="How to Play">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-scheduler" title="Transmission Scheduler (Admin)" aria-label="Word Scheduler">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <path d="M9 16l2 2 4-4"></path>
+          </svg>
+        </button>
+        <button class="mode-btn" id="btn-mode-toggle" title="Switch Daily / Unlimited Mode">Daily</button>
+      </div>
+
+      <div class="title-wrap">
+        <h1 class="title">STARLEX</h1>
+        <span class="mode-badge" id="mode-badge">DAILY TRANSMISSION</span>
+      </div>
+
+      <div class="header-right">
+        <button class="icon-btn" id="btn-stats" title="Telemetry & Stats" aria-label="Statistics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-settings" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- TOASTS -->
+    <div id="toast-container"></div>
+
+    <!-- BOARD -->
+    <main>
+      <div class="board-container">
+        <div class="board" id="board"></div>
+      </div>
+    </main>
+
+    <!-- KEYBOARD -->
+    <div class="keyboard" id="keyboard">
+      <div class="kb-row">
+        <button class="key" data-key="Q">Q</button>
+        <button class="key" data-key="W">W</button>
+        <button class="key" data-key="E">E</button>
+        <button class="key" data-key="R">R</button>
+        <button class="key" data-key="T">T</button>
+        <button class="key" data-key="Y">Y</button>
+        <button class="key" data-key="U">U</button>
+        <button class="key" data-key="I">I</button>
+        <button class="key" data-key="O">O</button>
+        <button class="key" data-key="P">P</button>
+      </div>
+      <div class="kb-row">
+        <div class="kb-spacer"></div>
+        <button class="key" data-key="A">A</button>
+        <button class="key" data-key="S">S</button>
+        <button class="key" data-key="D">D</button>
+        <button class="key" data-key="F">F</button>
+        <button class="key" data-key="G">G</button>
+        <button class="key" data-key="H">H</button>
+        <button class="key" data-key="J">J</button>
+        <button class="key" data-key="K">K</button>
+        <button class="key" data-key="L">L</button>
+        <div class="kb-spacer"></div>
+      </div>
+      <div class="kb-row">
+        <button class="key wide" data-key="ENTER">Enter</button>
+        <button class="key" data-key="Z">Z</button>
+        <button class="key" data-key="X">X</button>
+        <button class="key" data-key="C">C</button>
+        <button class="key" data-key="V">V</button>
+        <button class="key" data-key="B">B</button>
+        <button class="key" data-key="N">N</button>
+        <button class="key" data-key="M">M</button>
+        <button class="key wide" data-key="BACKSPACE" aria-label="Backspace">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"></path>
+            <line x1="18" y1="9" x2="12" y2="15"></line>
+            <line x1="12" y1="9" x2="18" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: HOW TO PLAY -->
+  <div class="modal-overlay" id="modal-help">
+    <div class="modal">
+      <button class="modal-close" data-close="modal-help" aria-label="Close">✕</button>
+      <h2>How To Decode</h2>
+      <p>Decode the 5-letter <strong>STARLEX</strong> transmission in 6 attempts.</p>
+      <ul>
+        <li>Every daily transmission is picked from our curated star-lexicon dictionary.</li>
+        <li>After each guess, the signal tiles shift color to reveal how close you are.</li>
+      </ul>
+      <hr class="divider" />
+      <p><strong>Signal Examples</strong></p>
+      <div class="example-row">
+        <div class="example-tile correct">S</div>
+        <div class="example-tile">T</div>
+        <div class="example-tile">A</div>
+        <div class="example-tile">R</div>
+        <div class="example-tile">S</div>
+      </div>
+      <p><strong>S</strong> is locked in the correct orbital slot.</p>
+      <div class="example-row">
+        <div class="example-tile">C</div>
+        <div class="example-tile present">O</div>
+        <div class="example-tile">M</div>
+        <div class="example-tile">E</div>
+        <div class="example-tile">T</div>
+      </div>
+      <p><strong>O</strong> is in the transmission, but in a different position.</p>
+      <div class="example-row">
+        <div class="example-tile">L</div>
+        <div class="example-tile">U</div>
+        <div class="example-tile">N</div>
+        <div class="example-tile absent">A</div>
+        <div class="example-tile">R</div>
+      </div>
+      <p><strong>A</strong> is not detected in any position.</p>
+    </div>
+  </div>
+
+  <!-- MODAL: WORD SCHEDULER (ADMIN) -->
+  <div class="modal-overlay" id="modal-scheduler">
+    <div class="modal">
+      <button class="modal-close" data-close="modal-scheduler" aria-label="Close">✕</button>
+      <h2>Transmission Scheduler</h2>
+      <p style="font-size:0.8rem; color:var(--fg-muted);">
+        By default, Starlex picks a random word every day from its built-in dictionary. Want to override a specific date? Add it here to preview locally, then copy the snippet into <code>CUSTOM_DAILY_WORDS</code> in your GitHub/Fusion file.
+      </p>
+
+      <div class="scheduler-form">
+        <input type="date" id="sched-date" class="input-field input-date" />
+        <input type="text" id="sched-word" class="input-field input-word" maxlength="5" placeholder="WORD" />
+        <button class="btn-primary" id="btn-sched-save" style="flex:0.8;">Save</button>
+      </div>
+
+      <div class="dist-title" style="text-align:left;">Custom Overrides</div>
+      <div class="schedule-list" id="schedule-list"></div>
+
+      <div class="dist-title" style="text-align:left;">Export Snippet (for GitHub / Fusion)</div>
+      <div class="code-preview" id="code-preview"></div>
+
+      <div class="btn-row">
+        <button class="btn-primary" id="btn-copy-snippet">Copy Snippet</button>
+        <button class="btn-secondary" id="btn-reset-overrides">Reset Local</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: STATISTICS -->
+  <div class="modal-overlay" id="modal-stats">
+    <div class="modal">
+      <button class="modal-close" data-close="modal-stats" aria-label="Close">✕</button>
+      <h2>Telemetry</h2>
+      <div class="stats-grid">
+        <div>
+          <div class="stat-num" id="stat-played">0</div>
+          <div class="stat-label">Played</div>
+        </div>
+        <div>
+          <div class="stat-num" id="stat-win-pct">0</div>
+          <div class="stat-label">Win %</div>
+        </div>
+        <div>
+          <div class="stat-num" id="stat-streak">0</div>
+          <div class="stat-label">Streak</div>
+        </div>
+        <div>
+          <div class="stat-num" id="stat-max-streak">0</div>
+          <div class="stat-label">Max</div>
+        </div>
+      </div>
+
+      <div class="dist-title">Decode Distribution</div>
+      <div id="dist-container"></div>
+
+      <div class="btn-row">
+        <button class="btn-primary" id="btn-share">Share Grid</button>
+        <button class="btn-secondary" id="btn-new-unlimited">New Transmission</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: SETTINGS -->
+  <div class="modal-overlay" id="modal-settings">
+    <div class="modal">
+      <button class="modal-close" data-close="modal-settings" aria-label="Close">✕</button>
+      <h2>Settings</h2>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">Daylight Observatory</div>
+          <div class="setting-desc">Switch from Cosmic Dark mode to crisp light mode.</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-light" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">Unlimited Sector</div>
+          <div class="setting-desc">Decode random words anytime instead of today's daily signal.</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-unlimited" />
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-row">
+        <div>
+          <div class="setting-title">Strict Dictionary</div>
+          <div class="setting-desc">Only accept guesses that exist in Starlex's built-in word list.</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="toggle-strict" />
+          <span class="slider"></span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       ★ OPTIONAL MANUAL OVERRIDES (EDIT FOR GITHUB / FUSION) ★
+       ---------------------------------------------------------------------
+       Leave empty to let Starlex automatically pick a random word from the
+       built-in dictionary every day (seeded by date so everyone gets the
+       same Daily Transmission). Add 'YYYY-MM-DD': 'WORD' to force a word.
+       ===================================================================== */
+    const CUSTOM_DAILY_WORDS = {
+      // '2026-12-31': 'PARTY',
+      // '2027-01-01': 'ORBIT'
+    };
+
+    /* =====================================================================
+       CURATED BUILT-IN GAME DICTIONARY (240+ fun, everyday 5-letter words)
+       ===================================================================== */
+    const DICTIONARY = [
+      'ABOUT','ABOVE','ACTOR','ACUTE','ADMIT','ADOPT','ADULT','AFTER','AGAIN','AGENT',
+      'AGREE','AHEAD','ALARM','ALBUM','ALERT','ALIEN','ALIGN','ALIKE','ALIVE','ALLOW',
+      'ALONE','ALONG','ALTER','AMBER','ANGEL','ANGER','ANGLE','ANGRY','APART','APPLE',
+      'APPLY','ARENA','ARGUE','ARISE','ARROW','ASIDE','ASSET','AUDIO','AVOID','AWAKE',
+      'AWARD','AWARE','BADGE','BASIC','BEACH','BEGIN','BENCH','BERRY','BIRTH','BLACK',
+      'BLADE','BLAME','BLANK','BLAST','BLAZE','BLINK','BLOCK','BLOOM','BOARD','BOOST',
+      'BRAIN','BRAND','BRAVE','BREAD','BREAK','BRICK','BRIEF','BRING','BROAD','BROWN',
+      'BRUSH','BUILD','BURST','CABIN','CABLE','CANDY','CARGO','CARRY','CATCH','CAUSE',
+      'CHAIN','CHAIR','CHALK','CHARM','CHART','CHASE','CHEAP','CHECK','CHESS','CHEST',
+      'CHIEF','CHILD','CHILL','CHIME','CHOICE'.slice(0,5),'CHORD','CIVIC','CLAIM','CLASS','CLEAN',
+      'CLEAR','CLICK','CLIFF','CLIMB','CLOCK','CLOSE','CLOUD','COACH','COAST','COLOR',
+      'COMET','CORAL','COULD','COUNT','COURT','COVER','CRAFT','CRANE','CRASH','CRAWL',
+      'CRAZY','CREAM','CRISP','CROSS','CROWD','CROWN','CRUSH','CURVE','CYCLE','DAILY',
+      'DANCE','DATED','DEALT','DEPTH','DIRTY','DOUBT','DOZEN','DRAFT','DRAMA','DREAM',
+      'DRESS','DRIFT','DRINK','DRIVE','EAGER','EARLY','EARTH','EIGHT','ELITE','EMPTY',
+      'ENEMY','ENJOY','ENTER','ENTRY','EQUAL','ERROR','EVENT','EXACT','EXIST','EXTRA',
+      'FAITH','FALSE','FANCY','FASTER'.slice(0,5),'FAULT','FEAST','FIBER','FIELD','FIFTH','FIGHT',
+      'FINAL','FIRST','FLAME','FLASH','FLEET','FLOAT','FLOOR','FLUID','FOCUS','FORCE',
+      'FORGE','FOUND','FRAME','FRESH','FRONT','FROST','FRUIT','FUNNY','GHOST','GIANT',
+      'GLASS','GLOBE','GLORY','GLOVE','GRACE','GRADE','GRAIN','GRAND','GRANT','GRAPE',
+      'GRAPH','GRASP','GRASS','GREAT','GREEN','GREET','GRIEF','GRILL','GROUP','GUARD',
+      'GUESS','GUEST','GUIDE','HAPPY','HEART','HEAVY','HONEY','HORSE','HOTEL','HOUSE',
+      'HUMAN','HUMOR','IDEAL','IMAGE','INDEX','INNER','INPUT','ISSUE','IVORY','JELLY',
+      'JEWEL','JOINT','JUDGE','JUICE','KNIFE','KNOCK','KNOWN','LABEL','LARGE','LASER',
+      'LATER','LAUGH','LAYER','LEARN','LEMON','LEVEL','LIGHT','LIMIT','LOCAL','LOGIC',
+      'LOOSE','LUCKY','LUNAR','LUNCH','MAGIC','MAJOR','MAKER','MAPLE','MARCH','MATCH',
+      'MAYBE','MEDAL','MEDIA','METAL','MIGHT','MINOR','MODEL','MONEY','MONTH','MORAL',
+      'MOTOR','MOUNT','MOUSE','MOUTH','MOVIE','MUSIC','NAVAL','NERVE','NEVER','NIGHT',
+      'NOBLE','NOISE','NORTH','NOVEL','NURSE','OCEAN','OFFER','OFTEN','ONION','OPERA',
+      'ORBIT','ORDER','OTHER','OUTER','OWNER','PAINT','PANEL','PAPER','PARTY','PATCH',
+      'PAUSE','PEACE','PEACH','PEARL','PHASE','PHONE','PHOTO','PIANO','PIECE','PILOT',
+      'PITCH','PIXEL','PLACE','PLAIN','PLANE','PLANT','PLATE','PLAZA','POINT','POKER',
+      'POLAR','POWER','PRESS','PRICE','PRIDE','PRIME','PRINT','PRIOR','PRIZE','PROOF',
+      'PROUD','PROVE','PULSE','PUNCH','QUEEN','QUEST','QUICK','QUIET','QUITE','RADAR',
+      'RADIO','RAISE','RANGE','RAPID','RATIO','REACH','REACT','READY','REALM','REBEL',
+      'REPLY','RIDER','RIDGE','RIGHT','RIVER','ROBIN','ROBOT','ROCKET'.slice(0,5),'ROUGE','ROUGH',
+      'ROUND','ROUTE','ROYAL','RULER','RURAL','SAINT','SALAD','SCALE','SCARE','SCENE',
+      'SCOPE','SCORE','SCOUT','SEIZE','SENSE','SERVE','SEVEN','SHADE','SHAKE','SHAPE',
+      'SHARE','SHARK','SHARP','SHEEP','SHELF','SHELL','SHIFT','SHINE','SHIRT','SHOCK',
+      'SHOOT','SHORT','SHOUT','SIGHT','SILLY','SINCE','SKILL','SLEEP','SLICE','SLIDE',
+      'SMALL','SMART','SMILE','SMOKE','SNAKE','SOLID','SOLAR','SOLVE','SOUND','SOUTH',
+      'SPACE','SPARE','SPARK','SPEAK','SPEED','SPELL','SPEND','SPICE','SPINE','SPLIT',
+      'SPOON','SPORT','SQUAD','STACK','STAFF','STAGE','STAIR','STAMP','STAND','STARE',
+      'START','STATE','STEAM','STEEL','STICK','STILL','STONE','STORM','STORY','STUDY',
+      'STYLE','SUGAR','SUNNY','SUPER','SWEET','SWIFT','SWING','TABLE','TASTE','TEACH',
+      'THEME','THICK','THING','THINK','THREE','THROW','TIGER','TIGHT','TIMER','TITLE',
+      'TODAY','TOKEN','TOPIC','TORCH','TOTAL','TOUCH','TOUGH','TOWER','TRACE','TRACK',
+      'TRADE','TRAIL','TRAIN','TREAT','TREND','TRIAL','TRICK','TROOP','TRUCK','TRUST',
+      'TRUTH','TWICE','UNCLE','UNDER','UNION','UNITY','UPPER','URBAN','USAGE','USUAL',
+      'VALID','VALUE','VALVE','VAULT','VIDEO','VIRUS','VISIT','VITAL','VIVID','VOCAL',
+      'VOICE','WATCH','WATER','WAVE','WHEEL','WHERE','WHICH','WHILE','WHITE','WHOLE',
+      'WOMAN','WORLD','WORRY','WORTH','WRITE','WRONG','YOUTH','ZEBRA'
+    ].filter(w => w.length === 5 && /^[A-Z]+$/.test(w));
+
+    const UNIQUE_DICT = Array.from(new Set([
+      ...Object.values(CUSTOM_DAILY_WORDS),
+      ...DICTIONARY
+    ]));
+    const WORD_SET = new Set(UNIQUE_DICT);
+
+    /* Epoch date for calculating "STARLEX #XXX" transmission numbers */
+    const EPOCH_DATE = new Date('2026-01-01T00:00:00Z');
+
+    /* =====================================================================
+       STORAGE KEYS & STATE
+       ===================================================================== */
+    const KEYS = {
+      THEME: 'starlex_theme',
+      STRICT: 'starlex_strict',
+      OVERRIDES: 'starlex_custom_overrides',
+      STATS: 'starlex_stats',
+      DAILY_STATE: 'starlex_daily_state'
+    };
+
+    const ROWS = 6;
+    const COLS = 5;
+
+    let state = {
+      mode: 'daily',           // 'daily' | 'unlimited'
+      dateKey: getTodayKey(),  // YYYY-MM-DD
+      transmissionNum: 1,
+      solution: '',
+      guesses: [],
+      currentGuess: '',
+      gameStatus: 'playing',   // 'playing' | 'won' | 'lost'
+      isRevealing: false,
+      strictDictionary: false
+    };
+
+    let stats = {
+      played: 0,
+      wins: 0,
+      currentStreak: 0,
+      maxStreak: 0,
+      distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
+      lastWonDist: null
+    };
+
+    let customOverrides = {};
+
+    /* =====================================================================
+       HELPERS
+       ===================================================================== */
+    function getTodayKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getTransmissionNumber(dateKey) {
+      const [y, m, d] = dateKey.split('-').map(Number);
+      const target = Date.UTC(y, m - 1, d);
+      const diffDays = Math.floor((target - EPOCH_DATE.getTime()) / 86400000);
+      return Math.max(1, diffDays + 1);
+    }
+
+    function getMergedSchedule() {
+      return { ...CUSTOM_DAILY_WORDS, ...customOverrides };
+    }
+
+    /* Deterministic hash from date string -> consistent daily random word */
+    function getWordForDate(dateKey) {
+      const merged = getMergedSchedule();
+      if (merged[dateKey] && /^[A-Z]{5}$/.test(merged[dateKey])) {
+        return merged[dateKey];
+      }
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < dateKey.length; i++) {
+        h ^= dateKey.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      return UNIQUE_DICT[h % UNIQUE_DICT.length];
+    }
+
+    function getRandomWord(exclude = '') {
+      const pool = UNIQUE_DICT.filter(w => w !== exclude);
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function showToast(msg, duration = 1900) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.classList.add('fade-out');
+        setTimeout(() => el.remove(), 260);
+      }, duration);
+    }
+
+    function copyText(text, successMsg = 'Copied to clipboard!') {
+      const fallback = () => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Could not copy automatically.');
+        }
+        ta.remove();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    /* Two-pass accurate Wordle duplicate-letter evaluation */
+    function evaluateGuess(guess, solution) {
+      const result = Array(COLS).fill('absent');
+      const solChars = solution.split('');
+      const guessChars = guess.split('');
+      const remaining = {};
+
+      for (let i = 0; i < COLS; i++) {
+        if (guessChars[i] === solChars[i]) {
+          result[i] = 'correct';
+        } else {
+          remaining[solChars[i]] = (remaining[solChars[i]] || 0) + 1;
+        }
+      }
+
+      for (let i = 0; i < COLS; i++) {
+        if (result[i] === 'correct') continue;
+        const ch = guessChars[i];
+        if (remaining[ch] > 0) {
+          result[i] = 'present';
+          remaining[ch]--;
+        }
+      }
+      return result;
+    }
+
+    /* =====================================================================
+       PERSISTENCE & MODES
+       ===================================================================== */
+    function loadPreferencesAndData() {
+      const savedTheme = localStorage.getItem(KEYS.THEME);
+      if (savedTheme === 'light') {
+        document.documentElement.classList.add('light');
+        document.getElementById('toggle-light').checked = true;
+      }
+
+      const savedStrict = localStorage.getItem(KEYS.STRICT);
+      if (savedStrict !== null) {
+        state.strictDictionary = savedStrict === 'true';
+        document.getElementById('toggle-strict').checked = state.strictDictionary;
+      }
+
+      try {
+        const rawOverrides = localStorage.getItem(KEYS.OVERRIDES);
+        if (rawOverrides) customOverrides = JSON.parse(rawOverrides);
+      } catch (e) {
+        customOverrides = {};
+      }
+
+      try {
+        const rawStats = localStorage.getItem(KEYS.STATS);
+        if (rawStats) stats = { ...stats, ...JSON.parse(rawStats) };
+      } catch (e) {
+        // ignore corrupt stats
+      }
+    }
+
+    function saveStats() {
+      localStorage.setItem(KEYS.STATS, JSON.stringify(stats));
+    }
+
+    function saveDailyState() {
+      if (state.mode !== 'daily') return;
+      localStorage.setItem(KEYS.DAILY_STATE, JSON.stringify({
+        dateKey: state.dateKey,
+        solution: state.solution,
+        guesses: state.guesses,
+        gameStatus: state.gameStatus
+      }));
+    }
+
+    function loadDailyGame() {
+      state.mode = 'daily';
+      state.dateKey = getTodayKey();
+      state.transmissionNum = getTransmissionNumber(state.dateKey);
+      state.solution = getWordForDate(state.dateKey);
+      state.guesses = [];
+      state.currentGuess = '';
+      state.gameStatus = 'playing';
+
+      try {
+        const raw = localStorage.getItem(KEYS.DAILY_STATE);
+        if (raw) {
+          const saved = JSON.parse(raw);
+          if (saved.dateKey === state.dateKey && saved.solution === state.solution) {
+            state.guesses = saved.guesses || [];
+            state.gameStatus = saved.gameStatus || 'playing';
+          }
+        }
+      } catch (e) {
+        // start fresh
+      }
+
+      updateModeUI();
+      renderBoardAndKeyboard();
+    }
+
+    function startUnlimitedGame() {
+      state.mode = 'unlimited';
+      state.solution = getRandomWord(state.solution);
+      state.guesses = [];
+      state.currentGuess = '';
+      state.gameStatus = 'playing';
+      updateModeUI();
+      renderBoardAndKeyboard();
+      showToast('New Transmission Locked');
+    }
+
+    function updateModeUI() {
+      const badge = document.getElementById('mode-badge');
+      const modeBtn = document.getElementById('btn-mode-toggle');
+      const toggle = document.getElementById('toggle-unlimited');
+      if (state.mode === 'daily') {
+        badge.textContent = `DAILY TRANSMISSION #${state.transmissionNum}`;
+        modeBtn.textContent = 'Daily';
+        toggle.checked = false;
+      } else {
+        badge.textContent = 'UNLIMITED SECTOR ∞';
+        modeBtn.textContent = 'Unlimited';
+        toggle.checked = true;
+      }
+    }
+
+    /* =====================================================================
+       BOARD & KEYBOARD RENDERING
+       ===================================================================== */
+    function initBoardDOM() {
+      const board = document.getElementById('board');
+      board.innerHTML = '';
+      for (let r = 0; r < ROWS; r++) {
+        const rowEl = document.createElement('div');
+        rowEl.className = 'row';
+        rowEl.dataset.row = r;
+        for (let c = 0; c < COLS; c++) {
+          const tile = document.createElement('div');
+          tile.className = 'tile';
+          tile.dataset.row = r;
+          tile.dataset.col = c;
+          rowEl.appendChild(tile);
+        }
+        board.appendChild(rowEl);
+      }
+    }
+
+    function renderBoardAndKeyboard() {
+      document.querySelectorAll('.key[data-key]').forEach(btn => {
+        btn.removeAttribute('data-state');
+      });
+
+      const priority = { correct: 3, present: 2, absent: 1 };
+      const keyStates = {};
+
+      for (let r = 0; r < ROWS; r++) {
+        const rowEl = document.querySelector(`.row[data-row="${r}"]`);
+        rowEl.classList.remove('shake');
+        const tiles = rowEl.querySelectorAll('.tile');
+        const guess = state.guesses[r];
+
+        if (guess) {
+          const evals = evaluateGuess(guess, state.solution);
+          for (let c = 0; c < COLS; c++) {
+            const tile = tiles[c];
+            tile.className = 'tile';
+            tile.textContent = guess[c];
+            tile.setAttribute('data-state', evals[c]);
+
+            const ch = guess[c];
+            if (!keyStates[ch] || priority[evals[c]] > priority[keyStates[ch]]) {
+              keyStates[ch] = evals[c];
+            }
+          }
+        } else if (r === state.guesses.length) {
+          for (let c = 0; c < COLS; c++) {
+            const tile = tiles[c];
+            tile.className = 'tile';
+            const ch = state.currentGuess[c] || '';
+            tile.textContent = ch;
+            if (ch) tile.setAttribute('data-state', 'tbd');
+            else tile.removeAttribute('data-state');
+          }
+        } else {
+          for (let c = 0; c < COLS; c++) {
+            const tile = tiles[c];
+            tile.className = 'tile';
+            tile.textContent = '';
+            tile.removeAttribute('data-state');
+          }
+        }
+      }
+
+      Object.entries(keyStates).forEach(([letter, st]) => {
+        const btn = document.querySelector(`.key[data-key="${letter}"]`);
+        if (btn) btn.setAttribute('data-state', st);
+      });
+    }
+
+    function updateCurrentRowDisplay() {
+      const r = state.guesses.length;
+      if (r >= ROWS) return;
+      const tiles = document.querySelectorAll(`.row[data-row="${r}"] .tile`);
+      for (let c = 0; c < COLS; c++) {
+        const ch = state.currentGuess[c] || '';
+        tiles[c].textContent = ch;
+        if (ch) tiles[c].setAttribute('data-state', 'tbd');
+        else tiles[c].removeAttribute('data-state');
+      }
+    }
+
+    function updateKeyState(letter, newState) {
+      const priority = { correct: 3, present: 2, absent: 1 };
+      const btn = document.querySelector(`.key[data-key="${letter}"]`);
+      if (!btn) return;
+      const current = btn.getAttribute('data-state');
+      if (!current || priority[newState] > priority[current]) {
+        btn.setAttribute('data-state', newState);
+      }
+    }
+
+    /* =====================================================================
+       INPUT HANDLING
+       ===================================================================== */
+    function handleKey(key) {
+      if (state.isRevealing || state.gameStatus !== 'playing') return;
+      if (isAnyModalOpen()) return;
+
+      const k = key.toUpperCase();
+      if (k === 'BACKSPACE' || k === 'DEL') {
+        if (state.currentGuess.length > 0) {
+          state.currentGuess = state.currentGuess.slice(0, -1);
+          updateCurrentRowDisplay();
+        }
+        return;
+      }
+
+      if (k === 'ENTER') {
+        submitGuess();
+        return;
+      }
+
+      if (/^[A-Z]$/.test(k) && state.currentGuess.length < COLS) {
+        state.currentGuess += k;
+        updateCurrentRowDisplay();
+      }
+    }
+
+    function shakeRow(rowIndex) {
+      const rowEl = document.querySelector(`.row[data-row="${rowIndex}"]`);
+      if (!rowEl) return;
+      rowEl.classList.remove('shake');
+      void rowEl.offsetWidth;
+      rowEl.classList.add('shake');
+    }
+
+    function submitGuess() {
+      const rowIndex = state.guesses.length;
+      if (state.currentGuess.length < COLS) {
+        showToast('Need 5 letters');
+        shakeRow(rowIndex);
+        return;
+      }
+
+      const guess = state.currentGuess.toUpperCase();
+      if (state.strictDictionary && !WORD_SET.has(guess) && guess !== state.solution) {
+        showToast('Not in Starlex dictionary');
+        shakeRow(rowIndex);
+        return;
+      }
+
+      const evals = evaluateGuess(guess, state.solution);
+      state.guesses.push(guess);
+      state.currentGuess = '';
+      state.isRevealing = true;
+
+      const tiles = document.querySelectorAll(`.row[data-row="${rowIndex}"] .tile`);
+      const flipDelay = 270;
+
+      tiles.forEach((tile, i) => {
+        setTimeout(() => {
+          tile.classList.add('flip-in');
+          setTimeout(() => {
+            tile.setAttribute('data-state', evals[i]);
+            tile.classList.remove('flip-in');
+            tile.classList.add('flip-out');
+            updateKeyState(guess[i], evals[i]);
+          }, 235);
+        }, i * flipDelay);
+      });
+
+      const totalTime = COLS * flipDelay + 280;
+      setTimeout(() => {
+        state.isRevealing = false;
+        const won = guess === state.solution;
+        const lost = !won && state.guesses.length >= ROWS;
+
+        if (won) {
+          state.gameStatus = 'won';
+          recordGameResult(true, state.guesses.length);
+          const praises = ['Stellar!', 'Cosmic!', 'Brilliant!', 'Locked In!', 'Decoded!', 'Close Call!'];
+          showToast(praises[state.guesses.length - 1] || 'Decoded!', 2400);
+          tiles.forEach((tile, i) => {
+            setTimeout(() => tile.classList.add('bounce'), i * 95);
+          });
+          setTimeout(() => openStatsModal(), 1600);
+        } else if (lost) {
+          state.gameStatus = 'lost';
+          recordGameResult(false, 0);
+          showToast(`Signal: ${state.solution}`, 3200);
+          setTimeout(() => openStatsModal(), 1700);
+        }
+
+        saveDailyState();
+      }, totalTime);
+    }
+
+    function recordGameResult(won, guessCount) {
+      stats.played++;
+      if (won) {
+        stats.wins++;
+        stats.currentStreak++;
+        stats.maxStreak = Math.max(stats.maxStreak, stats.currentStreak);
+        stats.distribution[guessCount] = (stats.distribution[guessCount] || 0) + 1;
+        stats.lastWonDist = guessCount;
+      } else {
+        stats.currentStreak = 0;
+        stats.lastWonDist = null;
+      }
+      saveStats();
+    }
+
+    /* =====================================================================
+       SHARE EMOJI GRID
+       ===================================================================== */
+    function buildShareText() {
+      const isLight = document.documentElement.classList.contains('light');
+      const absentEmoji = isLight ? '⬜' : '⬛';
+      const label = state.mode === 'daily'
+        ? `STARLEX #${state.transmissionNum}`
+        : `STARLEX ∞`;
+      const score = state.gameStatus === 'won' ? `${state.guesses.length}/6` : 'X/6';
+
+      const rows = state.guesses.map(g => {
+        return evaluateGuess(g, state.solution).map(s => {
+          if (s === 'correct') return '🟩';
+          if (s === 'present') return '🟨';
+          return absentEmoji;
+        }).join('');
+      });
+
+      return `${label} ${score}\n\n${rows.join('\n')}`;
+    }
+
+    /* =====================================================================
+       MODALS
+       ===================================================================== */
+    function isAnyModalOpen() {
+      return document.querySelectorAll('.modal-overlay.open').length > 0;
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function openStatsModal() {
+      document.getElementById('stat-played').textContent = stats.played;
+      const pct = stats.played ? Math.round((stats.wins / stats.played) * 100) : 0;
+      document.getElementById('stat-win-pct').textContent = pct;
+      document.getElementById('stat-streak').textContent = stats.currentStreak;
+      document.getElementById('stat-max-streak').textContent = stats.maxStreak;
+
+      const distEl = document.getElementById('dist-container');
+      distEl.innerHTML = '';
+      const maxVal = Math.max(1, ...Object.values(stats.distribution));
+
+      for (let i = 1; i <= 6; i++) {
+        const count = stats.distribution[i] || 0;
+        const widthPct = Math.max(8, Math.round((count / maxVal) * 100));
+        const row = document.createElement('div');
+        row.className = 'dist-row';
+        const highlightClass = (state.gameStatus === 'won' && state.guesses.length === i) ? ' highlight' : '';
+        row.innerHTML = `
+          <div>${i}</div>
+          <div class="dist-bar-wrap">
+            <div class="dist-bar${highlightClass}" style="width:${widthPct}%">${count}</div>
+          </div>
+        `;
+        distEl.appendChild(row);
+      }
+
+      const shareBtn = document.getElementById('btn-share');
+      shareBtn.disabled = state.guesses.length === 0;
+      shareBtn.style.opacity = state.guesses.length === 0 ? '0.5' : '1';
+      openModal('modal-stats');
+    }
+
+    /* Scheduler Modal */
+    function buildSnippet() {
+      const merged = getMergedSchedule();
+      const sortedDates = Object.keys(merged).sort();
+      if (sortedDates.length === 0) {
+        return `const CUSTOM_DAILY_WORDS = {\n  // '2026-12-31': 'PARTY'\n};`;
+      }
+      const lines = sortedDates.map(d => `  '${d}': '${merged[d]}'`);
+      return `const CUSTOM_DAILY_WORDS = {\n${lines.join(',\n')}\n};`;
+    }
+
+    function renderSchedulerModal() {
+      const list = document.getElementById('schedule-list');
+      list.innerHTML = '';
+      const merged = getMergedSchedule();
+      const today = getTodayKey();
+      const sortedDates = Object.keys(merged).sort();
+
+      if (sortedDates.length === 0) {
+        list.innerHTML = `<div style="padding:12px; font-size:0.8rem; color:var(--fg-muted); text-align:center;">No custom overrides yet. Starlex is using random daily words from the built-in dictionary.</div>`;
+      } else {
+        sortedDates.forEach(d => {
+          const item = document.createElement('div');
+          item.className = 'schedule-item';
+          const isOverride = Object.prototype.hasOwnProperty.call(customOverrides, d);
+          const isToday = d === today;
+          item.innerHTML = `
+            <div>
+              <span class="schedule-date">${d}</span>
+              ${isToday ? '<span class="schedule-tag today">Today</span>' : ''}
+              ${isOverride ? '<span class="schedule-tag">Local</span>' : ''}
+            </div>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="schedule-word">${merged[d]}</span>
+              ${isOverride ? `<button class="delete-mini" data-del-date="${d}" title="Remove">✕</button>` : ''}
+            </div>
+          `;
+          list.appendChild(item);
+        });
+
+        list.querySelectorAll('[data-del-date]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const d = btn.getAttribute('data-del-date');
+            delete customOverrides[d];
+            localStorage.setItem(KEYS.OVERRIDES, JSON.stringify(customOverrides));
+            renderSchedulerModal();
+            if (state.mode === 'daily' && d === state.dateKey) loadDailyGame();
+            showToast(`Removed override for ${d}`);
+          });
+        });
+      }
+
+      document.getElementById('code-preview').textContent = buildSnippet();
+    }
+
+    /* =====================================================================
+       EVENT LISTENERS
+       ===================================================================== */
+    function bindEvents() {
+      window.addEventListener('keydown', (e) => {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+          return;
+        }
+        handleKey(e.key);
+      });
+
+      document.getElementById('keyboard').addEventListener('click', (e) => {
+        const btn = e.target.closest('.key');
+        if (!btn) return;
+        handleKey(btn.dataset.key);
+      });
+
+      document.getElementById('btn-help').addEventListener('click', () => openModal('modal-help'));
+      document.getElementById('btn-stats').addEventListener('click', openStatsModal);
+      document.getElementById('btn-settings').addEventListener('click', () => openModal('modal-settings'));
+      document.getElementById('btn-scheduler').addEventListener('click', () => {
+        document.getElementById('sched-date').value = getTodayKey();
+        document.getElementById('sched-word').value = '';
+        renderSchedulerModal();
+        openModal('modal-scheduler');
+      });
+
+      document.getElementById('btn-mode-toggle').addEventListener('click', () => {
+        if (state.mode === 'daily') startUnlimitedGame();
+        else loadDailyGame();
+      });
+
+      document.querySelectorAll('[data-close]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.close));
+      });
+      document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', (e) => {
+          if (e.target === overlay) overlay.classList.remove('open');
+        });
+      });
+
+      document.getElementById('toggle-light').addEventListener('change', (e) => {
+        document.documentElement.classList.toggle('light', e.target.checked);
+        localStorage.setItem(KEYS.THEME, e.target.checked ? 'light' : 'dark');
+      });
+
+      document.getElementById('toggle-unlimited').addEventListener('change', (e) => {
+        if (e.target.checked) startUnlimitedGame();
+        else loadDailyGame();
+      });
+
+      document.getElementById('toggle-strict').addEventListener('change', (e) => {
+        state.strictDictionary = e.target.checked;
+        localStorage.setItem(KEYS.STRICT, String(state.strictDictionary));
+      });
+
+      document.getElementById('btn-share').addEventListener('click', () => {
+        if (state.guesses.length === 0) return;
+        copyText(buildShareText(), 'Copied grid to clipboard!');
+      });
+
+      document.getElementById('btn-new-unlimited').addEventListener('click', () => {
+        closeModal('modal-stats');
+        startUnlimitedGame();
+      });
+
+      document.getElementById('btn-sched-save').addEventListener('click', () => {
+        const d = document.getElementById('sched-date').value;
+        const w = document.getElementById('sched-word').value.trim().toUpperCase();
+        if (!d) {
+          showToast('Pick a date first');
+          return;
+        }
+        if (!/^[A-Z]{5}$/.test(w)) {
+          showToast('Word must be exactly 5 letters');
+          return;
+        }
+        customOverrides[d] = w;
+        localStorage.setItem(KEYS.OVERRIDES, JSON.stringify(customOverrides));
+        WORD_SET.add(w);
+        document.getElementById('sched-word').value = '';
+        renderSchedulerModal();
+        if (state.mode === 'daily' && d === state.dateKey) loadDailyGame();
+        showToast(`Set ${d} → ${w}`);
+      });
+
+      document.getElementById('btn-copy-snippet').addEventListener('click', () => {
+        copyText(buildSnippet(), 'Copied CUSTOM_DAILY_WORDS snippet!');
+      });
+
+      document.getElementById('btn-reset-overrides').addEventListener('click', () => {
+        customOverrides = {};
+        localStorage.removeItem(KEYS.OVERRIDES);
+        renderSchedulerModal();
+        if (state.mode === 'daily') loadDailyGame();
+        showToast('Cleared local overrides');
+      });
+    }
+
+    /* =====================================================================
+       BOOT
+       ===================================================================== */
+    initBoardDOM();
+    loadPreferencesAndData();
+    bindEvents();
+    loadDailyGame();
+  </script>
+</body>
+</html>
