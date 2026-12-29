@@ -19,6 +19,7 @@
       --fg-muted: #8b929e;
       --border: #2a2d35;
       --border-strong: #464b57;
+      --tile-entry-fg: #ffffff;
 
       /* Matte Cosmic Tile Palette */
       --color-correct: #2f9e6f;
@@ -51,6 +52,7 @@
       --fg-muted: #5c6370;
       --border: #d8dce3;
       --border-strong: #9aa2b1;
+      --tile-entry-fg: #000000;
 
       --color-correct: #2b8a62;
       --color-present: #c48e20;
@@ -232,6 +234,17 @@
       letter-spacing: 0.03em;
     }
 
+    .start-credit,
+    .game-footer {
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .start-credit {
+      margin-top: 8px;
+    }
+
     /* =====================================================================
        4. MAIN IN-GAME SHELL
        ===================================================================== */
@@ -390,7 +403,7 @@
       border-radius: 7px;
       border: 1.5px solid var(--border);
       background: rgba(22, 24, 29, 0.55);
-      color: var(--fg);
+      color: var(--tile-entry-fg);
       user-select: none;
       transition: border-color 0.12s ease, background-color 0.12s ease;
     }
@@ -452,11 +465,17 @@
     /* On-Screen Keyboard */
     .keyboard {
       flex-shrink: 0;
-      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      padding-bottom: 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
       user-select: none;
+    }
+
+    .game-footer {
+      flex-shrink: 0;
+      padding: 0 0 max(8px, env(safe-area-inset-bottom));
+      text-align: center;
     }
 
     .kb-row {
@@ -922,6 +941,7 @@
       </div>
 
       <div class="start-footer" id="start-footer">Transmission #363 · Dec 29, 2026</div>
+      <div class="start-credit">Made by Aarav P</div>
     </div>
   </section>
 
@@ -986,6 +1006,7 @@
     </main>
 
     <div class="keyboard" id="keyboard" aria-label="On-screen Keyboard"></div>
+    <footer class="game-footer">Made by Aarav P</footer>
   </div>
 
   <!-- HOW TO PLAY MODAL -->
