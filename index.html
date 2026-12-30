@@ -698,6 +698,11 @@
       font-weight: 700;
     }
 
+    .calendar-empty {
+      border: 0;
+      background: transparent;
+    }
+
     .calendar-day.won {
       border-color: var(--color-correct);
       background: var(--color-correct);
@@ -2040,7 +2045,7 @@
       const history = getDailyHistory();
       const dailyWins = getDailyWinCount(history);
       const playedDays = getDailyPlayedCount(history);
-      const bestStreak = Math.max(Number(stats.maxStreak) || 0, getBestDailyStreak(history));
+      const bestStreak = getBestDailyStreak(history);
       const firstGuessWins = Object.values(history).filter(entry =>
         entry && entry.status === 'won' && Number(entry.guesses) === 1
       ).length;
@@ -2491,6 +2496,7 @@
       state.evaluations.push(ev);
       state.current = '';
       state.isRevealing = true;
+      saveDailyProgress();
 
       for (let c = 0; c < 5; c++) {
         const tile = document.getElementById(`tile-${rowIndex}-${c}`);
