@@ -415,10 +415,51 @@
       display: grid;
       place-items: center;
       border: 1px solid var(--border-strong);
-      border-radius: 11px;
+      border-radius: 7px;
+      background: var(--surface);
       color: var(--fg);
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 0.9rem;
+      font-weight: 800;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    .home-mini-card:first-child .home-mini-icon {
+      background: var(--color-correct);
+      border-color: var(--color-correct);
+      color: #fff;
+    }
+
+    .home-mini-card:nth-child(2) .home-mini-icon {
+      background: var(--color-present);
+      border-color: var(--color-present);
+      color: #fff;
+    }
+
+    .home-feature-icon {
+      width: 29px;
+      height: 29px;
+      flex: 0 0 29px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      background: var(--surface-elevated);
+      color: var(--fg);
+      font-size: 0.78rem;
+      font-weight: 800;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    .home-feature-btn:first-child .home-feature-icon {
+      background: var(--color-correct);
+      border-color: var(--color-correct);
+      color: #fff;
+    }
+
+    .home-feature-btn:nth-child(2) .home-feature-icon {
+      background: var(--color-present);
+      border-color: var(--color-present);
+      color: #fff;
     }
 
     .home-mini-copy {
@@ -579,16 +620,25 @@
       display: grid;
       place-items: center;
       border: 1px solid var(--border-strong);
-      border-radius: 11px;
+      border-radius: 7px;
+      background: var(--surface);
       color: var(--fg);
-      font-size: 1.1rem;
+      font-size: 0.78rem;
       font-weight: 800;
+      letter-spacing: -0.04em;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12);
     }
 
     .achievement-card.unlocked .achievement-icon {
       background: var(--color-correct);
       border-color: var(--color-correct);
       color: #fff;
+    }
+
+    .achievement-card.locked:nth-child(2n) .achievement-icon {
+      background: var(--surface-elevated);
+      border-color: var(--color-present);
+      color: var(--fg);
     }
 
     .achievement-copy {
@@ -1490,7 +1540,7 @@
 
       <div class="home-progress-grid">
         <div class="home-mini-card">
-          <div class="home-mini-icon" aria-hidden="true">✦</div>
+          <div class="home-mini-icon" aria-hidden="true">3</div>
           <div class="home-mini-copy">
             <span class="home-mini-label">Current streak</span>
             <strong class="home-mini-value"><span id="home-streak">0</span> days</strong>
@@ -1498,7 +1548,7 @@
           </div>
         </div>
         <div class="home-mini-card">
-          <div class="home-mini-icon" aria-hidden="true">◈</div>
+          <div class="home-mini-icon" aria-hidden="true">✓</div>
           <div class="home-mini-copy">
             <span class="home-mini-label">Daily wins</span>
             <strong class="home-mini-value" id="home-daily-wins">0</strong>
@@ -1509,6 +1559,7 @@
 
       <div class="home-feature-grid">
         <button class="home-feature-btn" id="btn-start-achievements" type="button">
+          <span class="home-feature-icon" aria-hidden="true">★</span>
           <span class="home-feature-copy">
             <span class="home-feature-title">Achievements</span>
             <span class="home-feature-note" id="achievement-count">0 / 6 unlocked</span>
@@ -1516,6 +1567,7 @@
           <span class="home-feature-arrow" aria-hidden="true">→</span>
         </button>
         <button class="home-feature-btn" id="btn-start-calendar" type="button">
+          <span class="home-feature-icon" aria-hidden="true">7</span>
           <span class="home-feature-copy">
             <span class="home-feature-title">Streak calendar</span>
             <span class="home-feature-note">See your daily progress</span>
@@ -2051,12 +2103,12 @@
       ).length;
 
       return [
-        { id: 'first-win', icon: '✦', title: 'First Light', description: 'Win your first daily puzzle.', value: dailyWins, goal: 1 },
-        { id: 'three-streak', icon: '◎', title: 'In Orbit', description: 'Build a 3-day daily winning streak.', value: bestStreak, goal: 3 },
-        { id: 'five-streak', icon: '✧', title: 'Solar System', description: 'Reach a 5-day daily winning streak.', value: bestStreak, goal: 5 },
-        { id: 'ten-wins', icon: '◆', title: 'Word Collector', description: 'Solve 10 daily puzzles.', value: dailyWins, goal: 10 },
-        { id: 'one-shot', icon: '↟', title: 'One Shot', description: 'Solve a daily puzzle in one guess.', value: firstGuessWins, goal: 1 },
-        { id: 'twenty-days', icon: '⌖', title: 'Regular Visitor', description: 'Complete 20 daily puzzles.', value: playedDays, goal: 20 }
+        { id: 'first-win', icon: '1', title: 'First Light', description: 'Win your first daily puzzle.', value: dailyWins, goal: 1 },
+        { id: 'three-streak', icon: '3', title: 'In Orbit', description: 'Build a 3-day daily winning streak.', value: bestStreak, goal: 3 },
+        { id: 'five-streak', icon: '5', title: 'Solar System', description: 'Reach a 5-day daily winning streak.', value: bestStreak, goal: 5 },
+        { id: 'ten-wins', icon: '10', title: 'Word Collector', description: 'Solve 10 daily puzzles.', value: dailyWins, goal: 10 },
+        { id: 'one-shot', icon: '1×', title: 'One Shot', description: 'Solve a daily puzzle in one guess.', value: firstGuessWins, goal: 1 },
+        { id: 'twenty-days', icon: '20', title: 'Regular Visitor', description: 'Complete 20 daily puzzles.', value: playedDays, goal: 20 }
       ];
     }
 
