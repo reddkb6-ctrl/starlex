@@ -143,7 +143,7 @@
     }
 
     .start-screen,
-    .start-screen button {
+    .start-screen * {
       font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
 
@@ -311,8 +311,470 @@
       margin-top: 7px;
     }
 
+
+    /* STARLEX HOME EXPERIENCE — flat surfaces, no gradients */
+    .start-screen, .start-screen * {
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .start-content {
+      max-width: 500px;
+      padding: 30px 30px 26px;
+      border-radius: 26px;
+      box-shadow: 0 22px 64px rgba(0, 0, 0, 0.28);
+    }
+
+    .start-topline {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 22px;
+      color: var(--fg-muted);
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .start-topline-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--color-correct);
+      box-shadow: 0 0 0 4px rgba(47, 158, 111, 0.12);
+    }
+
+    .start-topline-divider {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .start-logo-wrap {
+      margin-bottom: 18px;
+      width: 70px;
+      height: 70px;
+      border-radius: 21px;
+    }
+
+    .start-kicker {
+      margin-bottom: 9px;
+      letter-spacing: 0.2em;
+    }
+
+    .start-title {
+      font-size: clamp(2.8rem, 10vw, 3.65rem);
+      letter-spacing: -0.075em;
+      margin-bottom: 12px;
+    }
+
+    .start-subtitle {
+      max-width: 330px;
+      margin-bottom: 20px;
+    }
+
+    .start-preview {
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .start-preview-tile {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+    }
+
+    .home-progress-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      margin: 2px 0 12px;
+    }
+
+    .home-mini-card {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 12px;
+      text-align: left;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface-elevated);
+    }
+
+    .home-mini-icon {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      color: var(--fg);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .home-mini-copy {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .home-mini-label {
+      color: var(--fg-muted);
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+    }
+
+    .home-mini-value {
+      color: var(--fg);
+      font-size: 1.12rem;
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.04em;
+    }
+
+    .home-mini-note {
+      color: var(--fg-muted);
+      font-size: 0.62rem;
+      line-height: 1.35;
+    }
+
+    .home-feature-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 0 0 20px;
+    }
+
+    .home-feature-btn {
+      min-width: 0;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--fg);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .home-feature-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-elevated);
+      transform: translateY(-2px);
+    }
+
+    .home-feature-btn:focus-visible {
+      outline: 2px solid var(--color-present);
+      outline-offset: 3px;
+    }
+
+    .home-feature-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .home-feature-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .home-feature-note {
+      color: var(--fg-muted);
+      font-size: 0.61rem;
+      line-height: 1.35;
+    }
+
+    .home-feature-arrow {
+      flex: 0 0 auto;
+      color: var(--fg-muted);
+      font-size: 1.15rem;
+    }
+
+    .start-actions {
+      margin-bottom: 18px;
+    }
+
+    .start-actions .pill-btn-primary {
+      min-height: 48px;
+      font-weight: 800;
+    }
+
+    .start-footer {
+      font-weight: 700;
+      letter-spacing: 0.045em;
+    }
+
+    /* ACHIEVEMENTS AND STREAK CALENDAR */
+    .modal.progress-modal {
+      max-width: 540px;
+    }
+
+    .achievement-summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 0 0 14px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-elevated);
+      color: var(--fg-muted);
+      font-size: 0.76rem;
+    }
+
+    .achievement-summary strong {
+      color: var(--fg);
+      font-size: 0.85rem;
+    }
+
+    .achievement-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .achievement-card {
+      min-width: 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: var(--surface-elevated);
+    }
+
+    .achievement-card.locked {
+      opacity: 0.72;
+    }
+
+    .achievement-card.unlocked {
+      border-color: var(--color-correct);
+    }
+
+    .achievement-icon {
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      color: var(--fg);
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .achievement-card.unlocked .achievement-icon {
+      background: var(--color-correct);
+      border-color: var(--color-correct);
+      color: #fff;
+    }
+
+    .achievement-copy {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .achievement-name {
+      color: var(--fg);
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-bottom: 3px;
+    }
+
+    .achievement-description {
+      color: var(--fg-muted);
+      font-size: 0.65rem;
+      line-height: 1.4;
+      min-height: 30px;
+    }
+
+    .achievement-status {
+      margin-top: 8px;
+      color: var(--fg-muted);
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .achievement-card.unlocked .achievement-status {
+      color: var(--color-correct);
+    }
+
+    .achievement-track {
+      height: 4px;
+      margin-top: 7px;
+      overflow: hidden;
+      border-radius: 99px;
+      background: var(--border);
+    }
+
+    .achievement-track-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: var(--color-correct);
+    }
+
+    .calendar-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 14px;
+    }
+
+    .calendar-month {
+      color: var(--fg);
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .calendar-nav {
+      width: 34px;
+      height: 34px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      color: var(--fg);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .calendar-nav:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .calendar-weekday {
+      padding: 5px 0;
+      color: var(--fg-muted);
+      text-align: center;
+      font-size: 0.59rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .calendar-day,
+    .calendar-empty {
+      min-width: 0;
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      background: var(--surface-elevated);
+      color: var(--fg-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .calendar-day.won {
+      border-color: var(--color-correct);
+      background: var(--color-correct);
+      color: #fff;
+    }
+
+    .calendar-day.lost {
+      border-color: var(--color-present);
+      background: var(--color-present);
+      color: #fff;
+    }
+
+    .calendar-day.playing {
+      border-color: var(--border-strong);
+      color: var(--fg);
+    }
+
+    .calendar-day.today {
+      outline: 2px solid var(--fg);
+      outline-offset: 2px;
+    }
+
+    .calendar-day.future,
+    .calendar-day.before-launch {
+      opacity: 0.28;
+    }
+
+    .calendar-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 16px;
+      color: var(--fg-muted);
+      font-size: 0.65rem;
+    }
+
+    .calendar-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .calendar-legend-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      background: var(--border-strong);
+    }
+
+    .calendar-legend-dot.won { background: var(--color-correct); }
+    .calendar-legend-dot.lost { background: var(--color-present); }
+
+    @media (max-width: 520px) {
+      .start-content { padding: 25px 18px 22px; }
+      .home-progress-grid { gap: 7px; }
+      .home-mini-card { padding: 11px 9px; gap: 8px; }
+      .home-feature-grid { gap: 7px; }
+      .home-feature-btn { padding: 11px; }
+      .achievement-list { grid-template-columns: 1fr; }
+      .calendar-grid { gap: 4px; }
+      .calendar-day, .calendar-empty { border-radius: 7px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .home-feature-btn,
+      .pill-btn,
+      .start-screen {
+        transition: none !important;
+      }
+      .home-feature-btn:hover {
+        transform: none;
+      }
+    }
+
+
     @media (max-width: 420px) {
-      .start-content { padding: 28px 20px 24px; }
+      .start-content { padding: 24px 16px 20px; }
       .start-preview-tile { width: 38px; height: 38px; }
     }
 
@@ -984,6 +1446,7 @@
   <!-- START MENU -->
   <section class="start-screen" id="start-screen" aria-label="Starlex main menu">
     <div class="start-content">
+      <div class="start-topline"><span class="start-topline-dot"></span><span>Daily word challenge</span><span class="start-topline-divider"></span><span id="home-date">TODAY</span></div>
       <div class="start-logo-wrap" aria-hidden="true">
         <svg class="orbital-logo" width="60" height="60" viewBox="0 0 100 100" fill="none" stroke="#c6ced8" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="50" cy="50" r="19" />
@@ -1020,7 +1483,43 @@
         <button class="pill-btn pill-btn-secondary" id="btn-start-settings">Settings</button>
       </div>
 
-      <div class="start-footer" id="start-footer">Daily puzzle #363 · Dec 29, 2026</div>
+      <div class="home-progress-grid">
+        <div class="home-mini-card">
+          <div class="home-mini-icon" aria-hidden="true">✦</div>
+          <div class="home-mini-copy">
+            <span class="home-mini-label">Current streak</span>
+            <strong class="home-mini-value"><span id="home-streak">0</span> days</strong>
+            <span class="home-mini-note" id="home-streak-note">Your next win starts it</span>
+          </div>
+        </div>
+        <div class="home-mini-card">
+          <div class="home-mini-icon" aria-hidden="true">◈</div>
+          <div class="home-mini-copy">
+            <span class="home-mini-label">Daily wins</span>
+            <strong class="home-mini-value" id="home-daily-wins">0</strong>
+            <span class="home-mini-note">Puzzles solved so far</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="home-feature-grid">
+        <button class="home-feature-btn" id="btn-start-achievements" type="button">
+          <span class="home-feature-copy">
+            <span class="home-feature-title">Achievements</span>
+            <span class="home-feature-note" id="achievement-count">0 / 6 unlocked</span>
+          </span>
+          <span class="home-feature-arrow" aria-hidden="true">→</span>
+        </button>
+        <button class="home-feature-btn" id="btn-start-calendar" type="button">
+          <span class="home-feature-copy">
+            <span class="home-feature-title">Streak calendar</span>
+            <span class="home-feature-note">See your daily progress</span>
+          </span>
+          <span class="home-feature-arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div class="start-footer" id="start-footer" id="start-footer">Daily puzzle #363 · Dec 29, 2026</div>
       <div class="start-credit">Made by Aarav P</div>
     </div>
   </section>
@@ -1216,6 +1715,45 @@
     </div>
   </div>
 
+
+  <!-- ACHIEVEMENTS MODAL -->
+  <div class="modal-overlay" id="modal-achievements" role="dialog" aria-modal="true" aria-labelledby="achievements-title">
+    <div class="modal progress-modal">
+      <div class="modal-header">
+        <div class="modal-title" id="achievements-title">Achievements</div>
+        <button class="close-btn" data-close="modal-achievements" aria-label="Close">&times;</button>
+      </div>
+      <div class="achievement-summary">
+        <span>Milestones collected</span>
+        <strong id="achievement-unlocked-count">0 / 6</strong>
+      </div>
+      <div class="achievement-list" id="achievement-list"></div>
+    </div>
+  </div>
+
+  <!-- STREAK CALENDAR MODAL -->
+  <div class="modal-overlay" id="modal-calendar" role="dialog" aria-modal="true" aria-labelledby="calendar-title">
+    <div class="modal progress-modal">
+      <div class="modal-header">
+        <div class="modal-title" id="calendar-title">Streak calendar</div>
+        <button class="close-btn" data-close="modal-calendar" aria-label="Close">&times;</button>
+      </div>
+      <div class="calendar-toolbar">
+        <button class="calendar-nav" id="btn-calendar-prev" type="button" aria-label="Previous month">‹</button>
+        <div class="calendar-month" id="calendar-month-label">Month 2026</div>
+        <button class="calendar-nav" id="btn-calendar-next" type="button" aria-label="Next month">›</button>
+      </div>
+      <div class="calendar-grid" id="calendar-grid">
+        <div class="calendar-weekday">Mon</div><div class="calendar-weekday">Tue</div><div class="calendar-weekday">Wed</div><div class="calendar-weekday">Thu</div><div class="calendar-weekday">Fri</div><div class="calendar-weekday">Sat</div><div class="calendar-weekday">Sun</div>
+      </div>
+      <div class="calendar-legend">
+        <span class="calendar-legend-item"><span class="calendar-legend-dot won"></span>Won</span>
+        <span class="calendar-legend-item"><span class="calendar-legend-dot lost"></span>Played</span>
+        <span class="calendar-legend-item"><span class="calendar-legend-dot"></span>Not played</span>
+      </div>
+    </div>
+  </div>
+
   <!-- COOKIE CONSENT BANNER -->
   <div class="cookie-banner" id="cookie-banner" role="region" aria-label="Cookie preferences">
     <div class="cookie-main">
@@ -1392,7 +1930,8 @@
       stats: 'starlex_stats_v4',
       settings: 'starlex_settings_v4',
       daily: 'starlex_daily_v4',
-      cookies: 'starlex_cookie_consent_v2'
+      cookies: 'starlex_cookie_consent_v2',
+      history: 'starlex_daily_history_v1'
     };
 
     const EPOCH = new Date('2026-01-01T00:00:00Z');
@@ -1438,6 +1977,235 @@
       isRevealing: false,
       keyStates: {}
     };
+
+
+    let calendarCursor = null;
+
+    function getDailyHistory() {
+      const saved = loadJSON(STORAGE_KEYS.history, {});
+      return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+    }
+
+    function getDateKeyUTC(date) {
+      return date.getUTCFullYear() + '-' +
+        String(date.getUTCMonth() + 1).padStart(2, '0') + '-' +
+        String(date.getUTCDate()).padStart(2, '0');
+    }
+
+    function getDailyWinCount(history) {
+      return Object.values(history).filter(entry => entry && entry.status === 'won').length;
+    }
+
+    function getDailyPlayedCount(history) {
+      return Object.values(history).filter(entry => entry && (entry.status === 'won' || entry.status === 'lost')).length;
+    }
+
+    function getCurrentDailyStreak(history) {
+      const todayKey = getTodayInfo().dateKey;
+      const todayEntry = history[todayKey];
+      if (todayEntry && todayEntry.status === 'lost') return 0;
+
+      const cursor = new Date(todayKey + 'T00:00:00Z');
+      if (!todayEntry || todayEntry.status !== 'won') cursor.setUTCDate(cursor.getUTCDate() - 1);
+
+      let streak = 0;
+      while (history[getDateKeyUTC(cursor)] && history[getDateKeyUTC(cursor)].status === 'won') {
+        streak += 1;
+        cursor.setUTCDate(cursor.getUTCDate() - 1);
+      }
+      return streak;
+    }
+
+    function getBestDailyStreak(history) {
+      const winningDays = Object.keys(history)
+        .filter(key => history[key] && history[key].status === 'won')
+        .sort();
+      let current = 0;
+      let best = 0;
+      let previous = null;
+
+      for (const key of winningDays) {
+        const date = new Date(key + 'T00:00:00Z');
+        const prior = new Date(date);
+        prior.setUTCDate(prior.getUTCDate() - 1);
+        if (previous === getDateKeyUTC(prior)) current += 1;
+        else current = 1;
+        best = Math.max(best, current);
+        previous = key;
+      }
+      return best;
+    }
+
+    function getAchievementDefinitions() {
+      const history = getDailyHistory();
+      const dailyWins = getDailyWinCount(history);
+      const playedDays = getDailyPlayedCount(history);
+      const bestStreak = Math.max(Number(stats.maxStreak) || 0, getBestDailyStreak(history));
+      const firstGuessWins = Object.values(history).filter(entry =>
+        entry && entry.status === 'won' && Number(entry.guesses) === 1
+      ).length;
+
+      return [
+        { id: 'first-win', icon: '✦', title: 'First Light', description: 'Win your first daily puzzle.', value: dailyWins, goal: 1 },
+        { id: 'three-streak', icon: '◎', title: 'In Orbit', description: 'Build a 3-day daily winning streak.', value: bestStreak, goal: 3 },
+        { id: 'five-streak', icon: '✧', title: 'Solar System', description: 'Reach a 5-day daily winning streak.', value: bestStreak, goal: 5 },
+        { id: 'ten-wins', icon: '◆', title: 'Word Collector', description: 'Solve 10 daily puzzles.', value: dailyWins, goal: 10 },
+        { id: 'one-shot', icon: '↟', title: 'One Shot', description: 'Solve a daily puzzle in one guess.', value: firstGuessWins, goal: 1 },
+        { id: 'twenty-days', icon: '⌖', title: 'Regular Visitor', description: 'Complete 20 daily puzzles.', value: playedDays, goal: 20 }
+      ];
+    }
+
+    function updateHomeProgress() {
+      const history = getDailyHistory();
+      const streak = getCurrentDailyStreak(history);
+      const wins = getDailyWinCount(history);
+      const achievements = getAchievementDefinitions();
+      const unlocked = achievements.filter(item => item.value >= item.goal).length;
+
+      const dateEl = document.getElementById('home-date');
+      const streakEl = document.getElementById('home-streak');
+      const streakNoteEl = document.getElementById('home-streak-note');
+      const winsEl = document.getElementById('home-daily-wins');
+      const countEl = document.getElementById('achievement-count');
+      if (dateEl) dateEl.textContent = getTodayInfo().formatted.toUpperCase();
+      if (streakEl) streakEl.textContent = streak;
+      if (streakNoteEl) {
+        const today = history[getTodayInfo().dateKey];
+        streakNoteEl.textContent = today && today.status === 'lost'
+          ? 'A new streak starts tomorrow'
+          : streak > 0 ? 'Keep your orbit going' : 'Your next win starts it';
+      }
+      if (winsEl) winsEl.textContent = wins;
+      if (countEl) countEl.textContent = unlocked + ' / ' + achievements.length + ' unlocked';
+    }
+
+    function renderAchievements() {
+      const list = document.getElementById('achievement-list');
+      const summary = document.getElementById('achievement-unlocked-count');
+      if (!list || !summary) return;
+
+      const items = getAchievementDefinitions();
+      const unlocked = items.filter(item => item.value >= item.goal).length;
+      summary.textContent = unlocked + ' / ' + items.length;
+      list.replaceChildren();
+
+      for (const item of items) {
+        const isUnlocked = item.value >= item.goal;
+        const card = document.createElement('article');
+        card.className = 'achievement-card ' + (isUnlocked ? 'unlocked' : 'locked');
+
+        const icon = document.createElement('div');
+        icon.className = 'achievement-icon';
+        icon.textContent = item.icon;
+
+        const copy = document.createElement('div');
+        copy.className = 'achievement-copy';
+
+        const title = document.createElement('div');
+        title.className = 'achievement-name';
+        title.textContent = item.title;
+
+        const description = document.createElement('div');
+        description.className = 'achievement-description';
+        description.textContent = item.description;
+
+        const status = document.createElement('div');
+        status.className = 'achievement-status';
+        status.textContent = isUnlocked ? 'Unlocked' : item.value + ' / ' + item.goal;
+
+        const track = document.createElement('div');
+        track.className = 'achievement-track';
+        const fill = document.createElement('div');
+        fill.className = 'achievement-track-fill';
+        fill.style.width = Math.min(100, Math.round((item.value / item.goal) * 100)) + '%';
+        track.appendChild(fill);
+
+        copy.append(title, description, status, track);
+        card.append(icon, copy);
+        list.appendChild(card);
+      }
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById('calendar-grid');
+      const label = document.getElementById('calendar-month-label');
+      if (!grid || !label || !calendarCursor) return;
+
+      const year = calendarCursor.getUTCFullYear();
+      const month = calendarCursor.getUTCMonth();
+      const firstDay = new Date(Date.UTC(year, month, 1));
+      const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+      const mondayOffset = (firstDay.getUTCDay() + 6) % 7;
+      const history = getDailyHistory();
+      const todayKey = getTodayInfo().dateKey;
+      const today = new Date(todayKey + 'T00:00:00Z');
+      const launch = new Date(EPOCH);
+      const maxMonth = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
+
+      label.textContent = firstDay.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+      document.getElementById('btn-calendar-next').disabled =
+        calendarCursor.getTime() >= maxMonth.getTime();
+
+      grid.replaceChildren();
+      for (const dayName of ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']) {
+        const weekday = document.createElement('div');
+        weekday.className = 'calendar-weekday';
+        weekday.textContent = dayName;
+        grid.appendChild(weekday);
+      }
+
+      for (let i = 0; i < mondayOffset; i++) {
+        const empty = document.createElement('div');
+        empty.className = 'calendar-empty';
+        empty.setAttribute('aria-hidden', 'true');
+        grid.appendChild(empty);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const date = new Date(Date.UTC(year, month, day));
+        const key = getDateKeyUTC(date);
+        const entry = history[key];
+        const cell = document.createElement('div');
+        let className = 'calendar-day';
+        if (entry && entry.status === 'won') className += ' won';
+        else if (entry && entry.status === 'lost') className += ' lost';
+        else if (entry && entry.status === 'playing') className += ' playing';
+        if (key === todayKey) className += ' today';
+        if (date.getTime() > today.getTime()) className += ' future';
+        if (date.getTime() < launch.getTime()) className += ' before-launch';
+        cell.className = className;
+        cell.textContent = String(day);
+
+        let labelText = key + ': not played';
+        if (entry && entry.status === 'won') labelText = key + ': won in ' + entry.guesses + ' guesses';
+        else if (entry && entry.status === 'lost') labelText = key + ': played, not solved';
+        else if (entry && entry.status === 'playing') labelText = key + ': puzzle in progress';
+        cell.setAttribute('aria-label', labelText);
+        grid.appendChild(cell);
+      }
+    }
+
+    function openAchievementsModal() {
+      renderAchievements();
+      openModal('modal-achievements');
+    }
+
+    function openCalendarModal() {
+      const today = new Date(getTodayInfo().dateKey + 'T00:00:00Z');
+      calendarCursor = new Date(Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), 1));
+      renderCalendar();
+      openModal('modal-calendar');
+    }
+
+    function moveCalendarMonth(amount) {
+      if (!calendarCursor) return;
+      calendarCursor = new Date(Date.UTC(
+        calendarCursor.getUTCFullYear(),
+        calendarCursor.getUTCMonth() + amount,
+        1
+      ));
+      renderCalendar();
+    }
 
     /* =====================================================================
        4. UI BUILDERS & HELPERS
@@ -1524,9 +2292,18 @@
         state.target = getDailyWord(state.dayInfo.dayNumber);
         const saved = loadJSON(STORAGE_KEYS.daily, null);
         if (saved && saved.dateKey === state.dayInfo.dateKey) {
-          state.guesses = saved.guesses || [];
-          state.evaluations = saved.evaluations || [];
+          state.guesses = Array.isArray(saved.guesses) ? saved.guesses : [];
+          state.evaluations = Array.isArray(saved.evaluations) ? saved.evaluations : [];
           state.status = saved.status || 'playing';
+          const history = getDailyHistory();
+          if (state.guesses.length) {
+            history[state.dayInfo.dateKey] = {
+              status: state.status,
+              guesses: state.guesses.length,
+              dayNumber: state.dayInfo.dayNumber
+            };
+            saveJSON(STORAGE_KEYS.history, history);
+          }
         } else {
           state.guesses = [];
           state.evaluations = [];
@@ -1540,6 +2317,7 @@
       }
 
       renderBoardAndKeyboard();
+      updateHomeProgress();
     }
 
     function evaluateGuess(guess, target) {
@@ -1649,22 +2427,39 @@
 
     function saveDailyProgress() {
       if (settings.unlimitedMode) return;
-      saveJSON(STORAGE_KEYS.daily, {
+      const savedGame = {
         dateKey: state.dayInfo.dateKey,
         guesses: state.guesses,
         evaluations: state.evaluations,
         status: state.status
-      });
+      };
+      saveJSON(STORAGE_KEYS.daily, savedGame);
+
+      const history = getDailyHistory();
+      history[state.dayInfo.dateKey] = {
+        status: state.status,
+        guesses: state.guesses.length,
+        dayNumber: state.dayInfo.dayNumber
+      };
+      saveJSON(STORAGE_KEYS.history, history);
+      updateHomeProgress();
     }
 
     function recordStats(won, tries) {
       stats.played += 1;
       if (won) {
         stats.won += 1;
-        stats.streak += 1;
-        stats.maxStreak = Math.max(stats.maxStreak, stats.streak);
+        if (!settings.unlimitedMode) {
+          const previousDate = new Date(state.dayInfo.dateKey + 'T00:00:00Z');
+          previousDate.setUTCDate(previousDate.getUTCDate() - 1);
+          const previousEntry = getDailyHistory()[getDateKeyUTC(previousDate)];
+          stats.streak = previousEntry && previousEntry.status === 'won'
+            ? (Number(stats.streak) || 0) + 1
+            : 1;
+          stats.maxStreak = Math.max(Number(stats.maxStreak) || 0, stats.streak);
+        }
         stats.dist[tries - 1] += 1;
-      } else {
+      } else if (!settings.unlimitedMode) {
         stats.streak = 0;
       }
       saveJSON(STORAGE_KEYS.stats, stats);
@@ -1835,6 +2630,7 @@
       buildKeyboard();
       initGame();
       initCookieBanner();
+      updateHomeProgress();
 
       // Start Screen & Header Navigation
       document.getElementById('btn-play-now').addEventListener('click', () => {
@@ -1842,10 +2638,16 @@
       });
       document.getElementById('btn-start-settings').addEventListener('click', () => openModal('modal-settings'));
       document.getElementById('btn-start-help').addEventListener('click', () => openModal('modal-help'));
+      document.getElementById('btn-start-achievements').addEventListener('click', openAchievementsModal);
+      document.getElementById('btn-start-calendar').addEventListener('click', openCalendarModal);
+      document.getElementById('btn-calendar-prev').addEventListener('click', () => moveCalendarMonth(-1));
+      document.getElementById('btn-calendar-next').addEventListener('click', () => moveCalendarMonth(1));
       document.getElementById('btn-home').addEventListener('click', () => {
+        updateHomeProgress();
         document.getElementById('start-screen').classList.remove('hidden');
       });
       document.getElementById('btn-brand-home').addEventListener('click', () => {
+        updateHomeProgress();
         document.getElementById('start-screen').classList.remove('hidden');
       });
       document.getElementById('btn-help').addEventListener('click', () => openModal('modal-help'));
